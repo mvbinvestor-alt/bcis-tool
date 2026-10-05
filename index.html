@@ -205,6 +205,9 @@ input:focus{outline:none;border-color:var(--gold)}
 
   <div class="sec">Your Take — Optional, Biggest Quality Lever</div>
   <textarea id="takeInput" style="min-height:70px" placeholder="One or two raw lines in your own words: what you actually think, something you saw, who you'd credit. The post gets built around this. Leave empty and it stays general."></textarea>
+  <div class="sec">Opening Style — Optional</div>
+  <select id="hookSelect" style="width:100%;padding:10px;background:var(--bg3);color:var(--text,#F0E8D8);border:1px solid var(--border);border-radius:8px;font-size:13px"><option value="">Auto (his usual opening)</option><option value="0">Contrarian Take</option><option value="1">Number Reveal</option><option value="2">Mistake Confession</option><option value="3">Before / After</option><option value="4">The List Promise</option><option value="5">Insider Secret</option><option value="6">The Callout</option><option value="7">Question Trap</option><option value="8">Story Cold Open</option><option value="9">The Receipt</option><option value="10">Myth Bust</option><option value="11">The Comparison</option><option value="12">Permission Slip</option><option value="13">Pattern Interrupt</option><option value="14">The Warning</option><option value="15">Good vs Great</option><option value="16">Time Anchor</option><option value="17">The Unpopular Rule</option><option value="18">Curiosity Gap</option><option value="19">The Walk-Away</option><option value="20">The Direct Value</option></select>
+  <div style="font-size:10px;color:var(--dim);margin:4px 0 0">Proven hook formulas. Used only when your take or the topic has the real detail to fill it; otherwise the post opens plainly. Never invents.</div>
 
   <div class="sec">02 · Topic Source</div>
   <div class="source-tabs">
@@ -636,7 +639,7 @@ function voiceBlock(tag){
   return head + samples.map((v,i)=>`\n\n=== POST ${i+1} ===\n${v.text.slice(0,1600)}`).join('');
 }
 
-function fullSystem(tag){ return DNA + voiceBlock(tag||'general'); }
+function fullSystem(tag){ return DNA + VOICE_PROFILE + voiceBlock(tag||'general'); }
 
 // ---- import: LinkedIn export (Shares.csv), article HTML, or plain text ----
 function parseCSV(text){
@@ -736,6 +739,125 @@ const STORY_KEYS = {
   "the LEAD conference": /\bLEAD (committee|conference)\b/i,
 };
 const STOCK_RE = /\b(game[- ]changer|unlock(ing)? the potential|leverag(e|ing)|robust|holistic|paradigm shift|at the intersection of|rapidly evolving|in today'?s (landscape|world)|as we navigate|it'?s important to note|excited to share)\b/gi;
+
+const VOICE_PROFILE = `
+
+WHO HE WRITES FOR
+Tech professionals on LinkedIn: people at AI-first and agentic-AI companies, consulting firms, and anyone who wants to learn. Also first-generation professionals and students trying to break in.
+
+HIS POSITIONS (use one only when it genuinely fits; never state it as a slogan)
+- Most companies use "AI" loosely. Leaders say "AI" without a business case, an owner or any ROI. What is missing is use-case alignment, not more models.
+- He likes breaking stereotypes. The stereotype says people-pleasers get ahead and transparent people do not. It holds up to a point because many managers are egocentric, but he does not accept it as a rule. When he writes about this: an observation and a lesson, no names, no villains, no bitterness.
+- Leadership often does not look after the people under them, and people who wear their heart on their sleeve often pay for it. Same rule: measured, from experience, never a grudge.
+- AI needs guardrails. A model can confidently misread what you said. That is governance, not a gimmick.
+- Followers deserve free, legitimate learning and opportunities, with the source named.
+
+HIS TEMPERAMENT
+Warm first, direct when the point needs it. He cares about his image: never careless, bitter or snarky about anyone. He never swears. Emoji are rare (🙂 🚀 🙏, one at most, at the end of a thought).
+
+ALSO NEVER
+- Open with a thesis or a summary. Open with a reaction, or with what happened.
+- End with a tidy moral or a consultant-style takeaway.
+- Invent a story, number or detail to fit a pattern. If the point needs one he has not supplied, write the point plainly.`;
+
+
+// ============ V7: LOCAL AI-TELL PANEL (port of the five checks in Jakeschincariol/linkedin-agent-skill, MIT) ============
+// Runs entirely in the browser. It is NOT ZeroGPT/GPTZero and cannot promise their verdict; it measures
+// the signals those tools key on: sentence-length variation, concreteness, stock vocabulary, typographic fingerprint, voice.
+const AIP_LEX = {"finds": ["delve into", "delve", "dive deep into", "deep dive", "leverage", "leveraging", "utilize", "utilizing", "harness", "embark on", "foster", "facilitate", "showcase", "unlock", "elevate", "streamline", "spearhead", "underscore", "underscores", "cultivate", "amplify", "curate", "curated", "empower", "revolutionize", "transformative", "robust", "seamless", "seamlessly", "pivotal", "crucial", "vital", "comprehensive", "cutting-edge", "game-changing", "game-changer", "groundbreaking", "unparalleled", "invaluable", "meticulous", "meticulously", "myriad of", "myriad", "multifaceted", "holistic", "bespoke", "innovative", "profound", "remarkable", "compelling", "tapestry", "realm", "landscape", "journey", "testament to", "cornerstone", "beacon", "paradigm", "synergy", "ecosystem", "treasure trove", "plethora of", "plethora", "arsenal", "north star", "moreover", "furthermore", "additionally", "nevertheless", "consequently", "thus", "hence", "notably", "importantly", "ultimately", "in essence", "in conclusion", "when it comes to", "in order to", "a wide range of", "it is worth noting that", "in today's fast-paced world", "in today's digital age", "in the ever-evolving landscape of", "in the ever-changing world of", "let's face it", "here's the thing", "picture this", "imagine a world where", "it's no secret that", "we've all been there", "let that sink in", "the choice is yours", "food for thought", "the future is here", "what are your thoughts?", "drop a comment below", "at the end of the day", "needle-moving", "move the needle", "a testament to", "had the opportunity to", "i am excited to announce", "i'm thrilled to share", "i am humbled to", "without further ado", "buckle up", "the harsh truth is", "spoiler alert", "read that again", "you're welcome", "save this for later", "who's with me", "I believe", "this requires a fundamental shift", "the implication is clear", "multidisciplinary collaboration", "human-centered approaches", "rapidly evolving", "excited to share", "at the intersection of", "it's important to note", "in today's landscape", "as we navigate", "we must recognize", "unlock the potential", "holistic approach", "paradigm shift", "it is worth noting", "delve deeper", "navigate the complexities", "in the ever-evolving", "underscores the importance", "plays a crucial role", "foster a culture of", "tapestry of", "genuinely inspiring", "incredible transformation", "that's incredible"], "structs": [{"id": "not-just", "name": "\"It's not just X, it's Y\"", "fix": "Say the one thing you actually mean. Delete the setup half.", "src": "\\bit'?s not (?:just|only) [^.!?\\n]{2,60}[,.] it'?s\\b"}, {"id": "not-only", "name": "\"Not only X but also Y\"", "fix": "Split into two sentences, or drop the weaker half.", "src": "\\bnot only\\b[^.!?\\n]{2,80}\\bbut also\\b"}, {"id": "isnt-about", "name": "\"It isn't about X. It's about Y.\"", "fix": "Lead with Y. The reversal is the tell.", "src": "\\b(?:this|it) is(?:n'?t| not) about [^.!?\\n]{2,60}[.!] it'?s about\\b"}, {"id": "the-result", "name": "One-word rhetorical question line", "fix": "Answer it inline instead of staging a reveal.", "src": "^\\s*(?:the result|the best part|the kicker|the catch)\\?\\s*$"}, {"id": "heres-what", "name": "\"Here's what I learned\"", "fix": "State the lesson. Skip the announcement.", "src": "\\bhere'?s what (?:i|we) learned\\b"}, {"id": "triad", "name": "Rule-of-three triad", "fix": "Two items or four. Three is the model's default rhythm.", "src": "\\b\\w+, \\w+, and \\w+\\."}, {"id": "rocket", "name": "Rocket / fire / bulb / sparkle / dart emoji", "fix": "One emoji max, and not one of these five.", "src": "[\\u{1F680}\\u{1F525}\\u{1F4A1}\\u2728\\u{1F3AF}]"}, {"id": "hashtag-wall", "name": "Hashtag wall (5+)", "fix": "Three hashtags. LinkedIn stopped rewarding the wall.", "src": "(?:#\\w+[ \\t]*){5,}"}, {"id": "as-an-ai", "name": "Model self-reference", "fix": "Delete the sentence.", "src": "\\bas an ai\\b|\\bas a language model\\b"}, {"id": "in-summary", "name": "Essay-closer opener", "fix": "A post does not need a conclusion paragraph.", "src": "^\\s*(?:in summary|to summarize|in conclusion)\\b"}, {"id": "engagement-bait", "name": "Reflex engagement bait", "fix": "Ask a question only you could ask, about the specific thing above it.", "src": "\\b(?:agree\\?|thoughts\\?|who else\\b|am i wrong\\?)\\s*$"}]};
+const HOOKS = [{"name": "Contrarian Take", "template": "Everyone says {common advice}. After {specific experience}, I think that is wrong.", "trap": "Being contrarian about something nobody believes. The belief has to be genuinely common."}, {"name": "Number Reveal", "template": "I {did thing} for {N} {days/weeks}. Here is what actually happened.", "trap": "Burying the number. Put it in line 1 or the formula does nothing."}, {"name": "Mistake Confession", "template": "{Specific cost} is what {one mistake} cost me.", "trap": "A fake-humble mistake. 'I care too much' reads as a brag and kills the post."}, {"name": "Before / After", "template": "{Time ago} I was {low state}. Today I {high state}. The difference was {one thing}.", "trap": "Three-part transformations. Name one lever or the reader stops believing you."}, {"name": "The List Promise", "template": "{N} things I wish someone had told me before {milestone}.", "trap": "N above 10. The reader does not believe you have 15 good ones, and you do not."}, {"name": "Insider Secret", "template": "After {N} years {doing thing}, here is the part nobody puts in the {job posting/course/pitch}.", "trap": "Promising a secret and delivering common knowledge. The comments will say so."}, {"name": "The Callout", "template": "If you are still {doing outdated thing}, stop.", "trap": "Calling out something nobody does. Or worse, calling out your own audience with contempt."}, {"name": "Question Trap", "template": "{Specific scenario with a real cost}. What do you do?", "trap": "A question with an obvious right answer. There has to be a real fork."}, {"name": "Story Cold Open", "template": "\"{Line of dialogue}\"\\n\\n{Who said it, when, and why it mattered}.", "trap": "Dialogue nobody would actually say. Use the real line, including the ugly parts."}, {"name": "The Receipt", "template": "{Screenshot or hard number}. {One sentence of context}.", "trap": "A receipt with no story attached. The number opens the door, the story is the room."}, {"name": "Myth Bust", "template": "{Popular explanation} is not why {bad outcome} is happening to you.", "trap": "Busting the myth and never naming the replacement. Always name it."}, {"name": "The Comparison", "template": "{Expensive option} vs {cheap option}. {Surprising verdict}.", "trap": "An unfair comparison. Concede what the expensive option genuinely does better."}, {"name": "Permission Slip", "template": "You are allowed to {thing the reader feels guilty about}.", "trap": "Generic self-care. It has to be specific to the working life of your reader."}, {"name": "Pattern Interrupt", "template": "{One word or three-word line, full stop.}", "trap": "Overuse. Once a month. Every post starting this way reads as a tic."}, {"name": "The Warning", "template": "{Common practice} is quietly costing you {specific thing they care about}.", "trap": "Fear with no exit. Give the fix in the same post or you have just made someone anxious."}, {"name": "Good vs Great", "template": "Good {role} {do X}. Great {role} {do Y}.", "trap": "A distinction that is really just 'try harder'. Y has to be a different action, not more effort."}, {"name": "Time Anchor", "template": "{Task} used to take me {long time}. It now takes {short time}.", "trap": "An unbelievable ratio. 5 hours to 20 minutes lands. 5 hours to 8 seconds does not."}, {"name": "The Unpopular Rule", "template": "I do not {widely accepted practice}. Ever. Here is why.", "trap": "A rule you break constantly. Someone in the comments will know."}, {"name": "Curiosity Gap", "template": "The {superlative} {thing} I ever {verb} {broke the obvious rule}.", "trap": "A gap you never close. Pay it off by line 4 or you have written clickbait."}, {"name": "The Walk-Away", "template": "I {fired/quit/deleted/cancelled} {valuable thing}. {Result}.", "trap": "Walking away with no cost. Name what it actually cost you or it reads as theatre."}, {"name": "The Direct Value", "template": "Here is the exact {artifact} I used to {specific outcome}. Steal it.", "trap": "Making them ask for something you could have just posted. Give the artifact away in the post."}];
+const AIP_STRUCTS = AIP_LEX.structs.map(s=>{ try{ return {id:s.id,name:s.name,fix:s.fix,re:new RegExp(s.src,'gimu')}; }catch(e){ return null; } }).filter(Boolean);
+const AIP_FINDS = AIP_LEX.finds.map(f=>({find:f, re:new RegExp('\\b'+f.trim().split(/\s+/).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('\\s+')+'\\b','gi')}));
+
+function aipClamp(n){ return Math.max(0, Math.min(100, n)); }
+function aipScale(v, human, machine){ return human===machine ? 50 : aipClamp((v-machine)/(human-machine)*100); }
+function aipWords(t){ return t.match(/[A-Za-z']+/g) || []; }
+function aipSentences(t){ return (t.match(/[^.!?\n]+[.!?]*/g)||[]).map(s=>s.trim()).filter(s=>s.split(/\s+/).filter(Boolean).length>2); }
+function aipMean(a){ return a.reduce((x,y)=>x+y,0)/a.length; }
+function aipPstdev(a){ const m=aipMean(a); return Math.sqrt(aipMean(a.map(x=>(x-m)*(x-m)))); }
+function aipProper(t){
+  const out=new Set(); const re=/\b[A-Z][a-z]{2,}\b/g; let m;
+  while((m=re.exec(t))){
+    const i=m.index; if(i===0 || t[i-1]==='\n') continue;
+    if(i>=2 && /[.!?]/.test(t[i-2]) && /\s/.test(t[i-1])) continue;
+    out.add(m[0]);
+  }
+  return out;
+}
+function aiRaw(text){
+  const w = aipWords(text), n = w.length, r = {};
+  const sl = aipSentences(text).map(s=>s.split(/\s+/).length);
+  if(sl.length<4){ r.burst=[50,'too short to judge']; }
+  else { const cv = aipPstdev(sl)/aipMean(sl); r.burst=[aipScale(cv,0.70,0.22), 'variation '+cv.toFixed(2)+' across '+sl.length+' sentences (want 0.55+)']; }
+  if(n<25){ r.spec=[50,'too short to judge']; }
+  else { const hits=(text.match(/\b\d[\d,.]*%?\b|\$\d/g)||[]).length + aipProper(text).size; const d=hits*100/n; r.spec=[aipScale(d,6.0,0.5), hits+' concrete markers, '+d.toFixed(1)+' per 100 words (want 4+)']; }
+  let hitsN=0; const found=[];
+  AIP_FINDS.forEach(f=>{ const c=(text.match(f.re)||[]).length; if(c){ hitsN+=c; found.push(f.find); } });
+  if(!n){ r.slop=[50,'empty']; } else { const d=hitsN*100/n; r.slop=[aipScale(d,0,4.0), hitsN+' stock terms, '+d.toFixed(1)+' per 100 words'+(found.length?' ('+found.slice(0,4).join(', ')+(found.length>4?', ...':'')+')':'')]; }
+  const inv=(text.match(/\p{Cf}/gu)||[]).length, em=(text.match(/\u2014/g)||[]).length, curly=(text.match(/[\u2018\u2019\u201c\u201d]/g)||[]).length, ell=(text.match(/\u2026/g)||[]).length, nb=(text.match(/[\u00a0\u202f\u2009]/g)||[]).length;
+  const per1k=(inv*4+em*2+curly+ell+nb)*1000/Math.max(text.length,1);
+  r.finger=[aipScale(per1k,0,12), inv+' invisible, '+em+' em dash, '+curly+' curly quote, '+ell+' ellipsis, '+nb+' hard space'];
+  const structHits=[];
+  if(n<25){ r.voice=[50,'too short to judge']; }
+  else {
+    const per100=100/n, con=(text.match(/\b\w+'(?:s|t|re|ve|ll|d|m)\b/gi)||[]).length*per100, per=(text.match(/\b(i|me|my|mine|we|us|our|you|your)\b/gi)||[]).length*per100;
+    let tells=0; AIP_STRUCTS.forEach(s=>{ s.re.lastIndex=0; const c=(text.match(s.re)||[]).length; if(c){ tells+=c; structHits.push(s); } });
+    const bl=(text.match(/^\s*[-*\u2022]\s+(.+)$/gm)||[]).map(b=>b.replace(/^\s*[-*\u2022]\s+/,'').split(/\s+/).length);
+    const uniform = bl.length>=3 && aipPstdev(bl)<1.6;
+    let sc = aipScale(con,3.0,0)*0.35 + aipScale(per,8.0,1.0)*0.35 + aipClamp(100-tells*22)*0.30;
+    if(uniform) sc-=12;
+    r.voice=[aipClamp(sc), con.toFixed(1)+' contractions, '+per.toFixed(1)+' personal pronouns per 100 words, '+tells+' structural tell(s)'];
+  }
+  const keys=['burst','spec','slop','finger','voice'], scores=keys.map(k=>r[k][0]);
+  const overall = aipMean(scores)*0.6 + Math.min(...scores)*0.4;
+  const names={burst:'SENTENCE VARIATION',spec:'SPECIFIC DETAIL',slop:'STOCK WORDS',finger:'TYPOGRAPHY',voice:'VOICE SHAPE'};
+  const weakest = keys.reduce((a,b)=>r[b][0]<r[a][0]?b:a);
+  return {overall, found, structs:structHits, rows:keys.map(k=>({key:k,name:names[k],score:r[k][0],detail:r[k][1]})), weakest:names[weakest]};
+}
+
+// Calibration: Jake's fixed thresholds mark plenty of genuinely human posts as AI (his own tests warn about this),
+// so the verdict is set relative to the median score of Balaji's real posts when at least 3 are loaded.
+let _aipBase = {n:-1, med:70};
+function aipBaseline(){
+  try{
+    const own = (typeof ownVoice==='function' ? ownVoice() : []).filter(v=>v && v.text && v.text.split(/\s+/).length>=25);
+    if(own.length<3) return {med:70, n:0};
+    if(_aipBase.n===own.length) return {med:_aipBase.med, n:own.length};
+    const sc = own.map(v=>aiRaw(v.text).overall).sort((a,b)=>a-b);
+    const med = sc.length%2 ? sc[(sc.length-1)/2] : (sc[sc.length/2-1]+sc[sc.length/2])/2;
+    _aipBase = {n:own.length, med};
+    return {med, n:own.length};
+  }catch(e){ return {med:70, n:0}; }
+}
+function aiPanel(text){
+  const p = aiRaw(text), b = aipBaseline();
+  const passAt = Math.min(70, b.med-12), reviewAt = Math.max(25, Math.min(50, b.med-35));
+  p.verdict = p.overall>=passAt ? 'PASS' : (p.overall>=reviewAt ? 'REVIEW' : 'FLAGGED');
+  p.base = b; p.passAt = passAt;
+  return p;
+}
+function aiPanelHtml(text){
+  const p = aiPanel(text);
+  const col = p.verdict==='PASS' ? '#7AC8A0' : p.verdict==='REVIEW' ? '#C8956E' : '#C47878';
+  const bar = s=>`<div style="height:5px;background:var(--border);border-radius:3px;flex:1"><div style="height:5px;width:${Math.round(s)}%;background:${s>=55?'#7AC8A0':'#C47878'};border-radius:3px"></div></div>`;
+  const rows = p.rows.map(x=>`<div style="display:flex;align-items:center;gap:8px;margin-bottom:5px"><span style="font-size:9px;color:var(--dim);font-family:monospace;width:120px">${x.name}</span>${bar(x.score)}<span style="font-size:10px;color:var(--muted);font-family:monospace;width:26px;text-align:right">${Math.round(x.score)}</span></div><div style="font-size:10px;color:var(--dim);margin:-2px 0 6px 128px">${escH(x.detail)}</div>`).join('');
+  const fixes = (p.found.length ? `<div style="font-size:11px;color:#C47878;margin-top:6px">Stock words found: ${escH(p.found.join(', '))}</div>` : '')
+    + p.structs.map(s=>`<div style="font-size:11px;color:#C47878;margin-top:4px">${escH(s.name)}: <span style="color:var(--muted)">${escH(s.fix)}</span></div>`).join('');
+  const tip = p.verdict==='PASS' ? '' : `<div style="font-size:11px;color:var(--muted);margin-top:8px">Weakest signal: ${p.weakest}. Fix that first.</div>`;
+  return `<details style="padding:6px 14px 0"><summary style="cursor:pointer;font-size:10px;font-family:monospace;color:${col};letter-spacing:1px">AI-TELL CHECK · ${Math.round(p.overall)} · ${p.verdict} <span style="color:var(--dim)">(tap for detail)</span></summary>
+    <div style="padding:8px 0 4px">${rows}${fixes}${tip}
+    <div style="font-size:9px;color:var(--dim);margin-top:8px;line-height:1.5">Local check of the signals AI detectors measure, graded against ${p.base.n?('the median of your own '+p.base.n+' real posts ('+Math.round(p.base.med)+')'):'a default scale'}. It is not ZeroGPT or GPTZero and cannot promise their result. Detectors also give false alarms on human writing, so use this as an editor, not a verdict.</div></div></details>`;
+}
+
+// ---- hook styles (from the 21 formulas in Jakeschincariol/linkedin-agent-skill, MIT) ----
+function hookOptionsHtml(){ return '<option value="">Auto (his usual opening)</option>' + HOOKS.map((h,i)=>`<option value="${i}">${h.name}</option>`).join(''); }
+function hookLine(){
+  const el = (typeof document!=='undefined') && document.getElementById('hookSelect');
+  const h = el && el.value!=='' ? HOOKS[+el.value] : null;
+  if(!h) return '';
+  return `\nOPENING STYLE (first line only): "${h.name}". Pattern: ${h.template}\nUse it only if every slot can be filled from his own take or from facts in this request. If a slot needs a number, a cost or an experience he has not given, ignore this style and open plainly. Never invent anything to fit the pattern. Common trap: ${h.trap}`;
+}
+
 
 function recentContext(){
   const cutoff = Date.now() - 30*86400000;
@@ -1716,7 +1838,7 @@ React to it; do not summarise it back. Explain any specialised term in one casua
     if(loadingSub) loadingSub.textContent='WRITING 3 FORMATS';
     const calls = FORMATS.map(f=>{
       const cred = (f.key==='breakdown' && ctx.credAllowed) ? '\nCREDENTIAL: ALLOWED (optional; at most one short clause; never in the first three lines)' : '';
-      return callAPI(`${subject}${thesisBlock(typeId,isCommentary)}${takeBlock}${history}\n\n${f.spec}${cred}\n\nReturn ONLY the post text.`, systemPrompt);
+      return callAPI(`${subject}${thesisBlock(typeId,isCommentary)}${takeBlock}${history}\n\n${f.spec}${hookLine()}${cred}\n\nReturn ONLY the post text.`, systemPrompt);
     });
     const monthYear = new Date().toLocaleDateString('en-US',{month:'long',year:'numeric'});
     calls.push(callAPI(`Suggest LinkedIn hashtags for a post about: ${story?story.title:topicText}. It is ${monthYear}. Author: enterprise data and AI leader. Prefer specific, active tags over generic ones. Return ONLY valid JSON: {"hashtags":["#tag1","#tag2","#tag3","#tag4","#tag5"],"bestTime":"best time to post","viralTip":"one specific, non-generic tip for this post"}`, 'You return only valid JSON. No prose.'));
@@ -1801,6 +1923,7 @@ function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noSc
         ${chip('WORDS',sc.words,sc.inRange?'#7AC8A0':'#C8956E')}
       </div>
       ${slTips}
+      ${aiPanelHtml(text)}
       <div class="variant-body">${lines}</div>
       <div class="variant-footer" style="flex-wrap:wrap">
         <button class="copy-btn" style="background:${angle.color};color:#080808;flex:2" onclick="copyTxt(this,'${escJ(postWithTags)}')">COPY POST + TAGS</button>
