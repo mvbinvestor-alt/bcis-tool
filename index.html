@@ -146,7 +146,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <button class="pill timeframe-pill" data-tf="week" onclick="setNewsTimeframe('week',this)">This Week</button>
     <button class="pill timeframe-pill" data-tf="month" onclick="setNewsTimeframe('month',this)">This Month</button>
   </div>
-  <div style="font-size:10px;color:var(--dim);font-family:monospace;margin-bottom:14px;line-height:1.6">Week/Month sort by popularity over that window (NewsAPI, Reddit, Dev.to). HackerNews always shows its current front page — it has no week/month filter available.</div>
+  <div style="font-size:10px;color:var(--dim);font-family:monospace;margin-bottom:14px;line-height:1.6">Week/Month sort by popularity over that window (NewsAPI, Reddit). HackerNews always shows its current front page — it has no week/month filter available.</div>
 
   <div class="sec">Filter by Pillar</div>
   <div class="pill-row" id="newsPillarRow">
@@ -164,7 +164,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <span class="source-badge" style="background:#1a0a20;color:#9B8EC8;border:1px solid #9B8EC833">📰 NewsAPI</span>
     <span class="source-badge" style="background:#0a1520;color:#7EB8D4;border:1px solid #7EB8D433">🔥 HackerNews</span>
     <span class="source-badge" style="background:#0a1a0a;color:#7AC8A0;border:1px solid #7AC8A033">💬 Reddit</span>
-    <span class="source-badge" style="background:#1a1000;color:#C8A96E;border:1px solid #C8A96E33">⚡ Dev.to</span>
+    <label class="source-badge" style="background:#1a1000;color:#C8A96E;border:1px solid #C8A96E33;cursor:pointer"><input type="checkbox" id="devtoToggle" onchange="toggleDevto(this)" style="width:auto;padding:0;margin:0 4px 0 0;vertical-align:middle"> ⚡ Dev.to (off by default, mostly tutorials)</label>
     <span class="source-badge" style="background:#0a1a1a;color:#7EB8B8;border:1px solid #7EB8B833">🛂 Immigration (NewsAPI+Reddit)</span>
     <span class="source-badge" style="background:#1a1a0a;color:#C8A96E;border:1px solid #C8A96E33">🏛️ USCIS Official (best effort)</span>
   </div>
@@ -173,14 +173,33 @@ input:focus{outline:none;border-color:var(--gold)}
   <div id="newsLoading" class="loading-center" style="display:none">
     <div class="dots" style="justify-content:center"><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span></div>
     <div style="font-size:10px;color:var(--dim);font-family:monospace;letter-spacing:3px;margin-top:12px">FETCHING LIVE NEWS...</div>
-    <div style="font-size:10px;color:var(--faint);font-family:monospace;margin-top:4px">NewsAPI · HackerNews · Reddit · Dev.to</div>
+    <div style="font-size:10px;color:var(--faint);font-family:monospace;margin-top:4px">NewsAPI · HackerNews · Reddit</div>
   </div>
   <div id="newsGrid"></div>
 </div>
 
 <!-- ======== POST ENGINE ======== -->
 <div class="page" id="page-engine">
-  <div class="sec">01 · Content Pillar</div>
+  <div class="sec">01 · How do you want to start?</div>
+  <div class="source-tabs">
+    <button class="source-tab active" onclick="setSrcTab('edit',this)">✍ YOUR TAKE</button>
+    <button class="source-tab" onclick="setSrcTab('seeds',this)">◈ POWER TOPICS</button>
+    <button class="source-tab" onclick="setSrcTab('custom',this)">✎ BRAIN DUMP</button>
+    <button class="source-tab" onclick="setSrcTab('live',this)">🔴 FROM LIVE NEWS</button>
+  </div>
+
+  <div id="srcEdit">
+    <div style="background:#0a1a0a;border:1px solid #1a3a1a;border-radius:6px;padding:12px;margin-bottom:10px;font-size:11px;color:var(--muted);font-family:monospace;line-height:1.8">
+      Best results come from your own words. Say it or type it the way you would tell a colleague (on iPhone, tap the mic on the keyboard). BCIS fixes typos and filler only and shows you every change. It does not rewrite you.
+    </div>
+    <textarea id="editInput" style="min-height:160px" placeholder="Your post, in your own words. Rough is fine."></textarea>
+    <select id="editLevel" style="width:100%;padding:10px;margin:8px 0;background:var(--bg3);color:var(--text,#F0E8D8);border:1px solid var(--border);border-radius:8px;font-size:13px"><option value="light">Light: typos, filler and grammar only</option><option value="tight">Tighter: also cut repeated points</option></select>
+    <button class="btn btn-gold btn-full" onclick="runLightEdit()">→ CLEAN IT UP, KEEP MY WORDS</button>
+    <div id="editOut"></div>
+  </div>
+
+  <div id="genOptions" style="display:none">
+  <div class="sec">Content Pillar</div>
   <div class="pill-row" id="pillarRow">
     <button class="pill" style="border-color:#444;color:#F0E8D8;background:#1a1a1a" onclick="setPillar(null,this)">ALL</button>
     <button class="pill" onclick="setPillar('operator',this)">◈ Operator</button>
@@ -203,20 +222,15 @@ input:focus{outline:none;border-color:var(--gold)}
     <button class="pill company-pill" data-company="hallmark" onclick="setCompany('hallmark',this)">Hallmark / Xoriant</button>
   </div>
 
-  <div class="sec">Your Take — Optional, Biggest Quality Lever</div>
-  <textarea id="takeInput" style="min-height:70px" placeholder="One or two raw lines in your own words: what you actually think, something you saw, who you'd credit. The post gets built around this. Leave empty and it stays general."></textarea>
+  <div class="sec">Your Take — Required For Power Topics And News</div>
+  <textarea id="takeInput" style="min-height:70px" placeholder="One or two raw lines in your own words: what you actually think, something you saw, who you'd credit. The post is built around this."></textarea>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:11px;color:var(--dim);font-family:monospace;line-height:1.5"><input type="checkbox" id="allowDraft" style="margin-top:2px;width:auto;flex:none;padding:0"> Let the AI draft without my take. Usually reads as AI and costs reach.</label>
   <div class="sec">Opening Style — Optional</div>
   <select id="hookSelect" style="width:100%;padding:10px;background:var(--bg3);color:var(--text,#F0E8D8);border:1px solid var(--border);border-radius:8px;font-size:13px"><option value="">Auto (his usual opening)</option><option value="0">Contrarian Take</option><option value="1">Number Reveal</option><option value="2">Mistake Confession</option><option value="3">Before / After</option><option value="4">The List Promise</option><option value="5">Insider Secret</option><option value="6">The Callout</option><option value="7">Question Trap</option><option value="8">Story Cold Open</option><option value="9">The Receipt</option><option value="10">Myth Bust</option><option value="11">The Comparison</option><option value="12">Permission Slip</option><option value="13">Pattern Interrupt</option><option value="14">The Warning</option><option value="15">Good vs Great</option><option value="16">Time Anchor</option><option value="17">The Unpopular Rule</option><option value="18">Curiosity Gap</option><option value="19">The Walk-Away</option><option value="20">The Direct Value</option></select>
   <div style="font-size:10px;color:var(--dim);margin:4px 0 0">Proven hook formulas. Used only when your take or the topic has the real detail to fill it; otherwise the post opens plainly. Never invents.</div>
-
-  <div class="sec">02 · Topic Source</div>
-  <div class="source-tabs">
-    <button class="source-tab active" onclick="setSrcTab('seeds',this)">◈ POWER TOPICS</button>
-    <button class="source-tab" onclick="setSrcTab('custom',this)">✎ BRAIN DUMP</button>
-    <button class="source-tab" onclick="setSrcTab('live',this)">🔴 FROM LIVE NEWS</button>
   </div>
 
-  <div id="srcSeeds"><div class="seeds-grid" id="seedsGrid"></div></div>
+  <div id="srcSeeds" style="display:none"><div class="seeds-grid" id="seedsGrid"></div></div>
 
   <div id="srcCustom" style="display:none">
     <textarea id="customInput" placeholder="Brain dump. Raw thought. Meeting frustration. Observation from this week. Real experience only — no fabrication. Have a real stat or source (Gartner, McKinsey, a report you read)? Paste it exactly and I'll use it — I won't invent one."></textarea>
@@ -225,16 +239,19 @@ input:focus{outline:none;border-color:var(--gold)}
 
   <div id="srcLive" style="display:none">
     <div style="background:#0a1a0a;border:1px solid #1a3a1a;border-radius:6px;padding:12px;margin-bottom:12px;font-size:11px;color:var(--muted);font-family:monospace;line-height:1.8">
-      Go to <span style="color:var(--green)">🔴 Live News tab</span> → tap any story → tap "Generate Post from This Story"<br>
-      It brings you here. With Claude as your provider, the tool reads the full article first. Other providers only see the headline.
+      Go to <span style="color:var(--green)">🔴 Live News tab</span> → tap "Use This Story". Tap READ ORIGINAL and read it yourself, then paste the two or three lines that matter below and add your take above.<br>
+      BCIS will not write from a headline alone. (With Claude as your provider it also reads the page itself.)
     </div>
     <div id="liveTopicDisplay" style="display:none">
       <div class="card" style="border-left:3px solid var(--gold)">
         <div style="font-size:9px;color:var(--gold);font-family:monospace;letter-spacing:2px;margin-bottom:6px">SELECTED LIVE STORY</div>
         <div id="liveTopicTitle" style="font-size:14px;color:var(--text);margin-bottom:6px"></div>
         <div id="liveTopicDesc" style="font-size:11px;color:var(--dim);font-family:monospace;line-height:1.5"></div>
+        <div id="liveTopicLink" style="margin-top:10px"></div>
       </div>
-      <button class="btn btn-gold btn-full" onclick="genFromLiveTopic()" style="margin-top:10px">→ GENERATE POST FROM THIS STORY</button>
+      <div class="sec">Paste From The Article</div>
+      <textarea id="articleNotes" style="min-height:90px" placeholder="After you read it: paste the 2 or 3 lines that matter, or write what struck you. The draft only uses facts from here and the headline."></textarea>
+      <button class="btn btn-gold btn-full" onclick="genFromLiveTopic()" style="margin-top:10px">→ WRITE 3 DRAFTS FROM MY TAKE + NOTES</button>
     </div>
   </div>
 
@@ -244,6 +261,7 @@ input:focus{outline:none;border-color:var(--gold)}
   </div>
 
   <div class="err" id="genErr"></div>
+  <div id="anglesOut" style="display:none;margin:8px 0"></div>
   <div id="variantsSection" style="display:none">
     <div class="sec" style="margin-top:14px">03 · Choose Your Variant</div>
     <div id="variantsWrap"></div>
@@ -422,7 +440,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <div><span style="color:var(--green)">✓</span> NewsAPI — 80,000+ news sources, real headlines</div>
     <div><span style="color:var(--green)">✓</span> HackerNews — top tech discussions right now</div>
     <div><span style="color:var(--green)">✓</span> Reddit — r/artificial r/MachineLearning r/leadership</div>
-    <div><span style="color:var(--green)">✓</span> Dev.to — AI and engineering trends</div>
+    <div><span style="color:var(--dim)">○</span> Dev.to — optional, off by default (switch it on in Live News)</div>
     <div><span style="color:var(--green)">✓</span> Immigration — H-1B/F-1/green card via NewsAPI + r/immigration, r/h1b, r/USCIS, r/f1visa</div>
     <div><span style="color:var(--gold)">◐</span> USCIS Official RSS — real URL wired in, unverified whether it loads past USCIS's bot detection from a browser. Check Live News for whether items with the 🏛️ badge appear.</div>
     <div style="margin-top:8px;color:var(--dim)">Updated every time you open Live News tab</div>
@@ -1135,7 +1153,10 @@ function checkFinalDraft(){
   out.innerHTML = `<div style="margin-top:10px;font-size:22px;color:${s.color}">${s.score} <span style="font-size:12px">${s.label}</span></div>
     ${s.tips.map(x=>`<div style="font-size:11px;color:var(--muted);margin-top:4px">• ${escH(x)}</div>`).join('')}
     ${v.flags.map(x=>`<div style="font-size:11px;color:#C47878;margin-top:4px">⚠ ${escH(x)}</div>`).join('')}
-    ${!s.tips.length && !v.flags.length ? '<div style="font-size:11px;color:var(--green);margin-top:4px">Ready to post.</div>':''}`;
+    ${!s.tips.length && !v.flags.length ? '<div style="font-size:11px;color:var(--green);margin-top:4px">Ready to post.</div>':''}
+    ${aiPanelHtml(t)}
+    <button class="copy-btn" style="background:var(--bg3);color:var(--gold);border:1px solid #C8A96E44;font-size:9px;width:100%;margin-top:8px" onclick="openZeroGPT('final')">COPY + OPEN ZEROGPT</button>
+    ${pplButtonHtml('final')}`;
 }
 
 // ============ V6: FORMATS ============
@@ -1190,7 +1211,7 @@ let deepseekKey = localStorage.getItem('bcis_deepseek_key') || '';
 let activeProvider = localStorage.getItem('bcis_provider') || 'claude';
 let newsKey = localStorage.getItem('bcis_news_key') || NEWS_API_KEY;
 let activePillar = null;
-let activeSrcTab = 'seeds';
+let activeSrcTab = 'edit';
 let newsFilter = null;
 let allNewsItems = [];
 let selectedLiveTopic = null;
@@ -1303,7 +1324,7 @@ async function loadAllNews() {
     fetchNewsAPI(),
     fetchHackerNews(),
     fetchReddit(),
-    fetchDevTo(),
+    devtoOn() ? fetchDevTo() : Promise.resolve(),
     fetchImmigrationNews(),
     fetchUscisOfficial(),
   ]);
@@ -1549,7 +1570,7 @@ function renderNewsGrid() {
       <div class="news-title">${escH(item.title)}</div>
       ${item.desc?`<div class="news-desc">${escH(item.desc.substring(0,120))}${item.desc.length>120?'...':''}</div>`:''}
       <div class="news-angle">Your angle: what do you see in this that others will miss?</div>
-      <button class="news-btn" onclick="selectLiveStory(${i})">→ Generate Post from This Story</button>
+      <div style="display:flex;gap:6px;align-items:stretch"><div style="flex:1">${readLinkHtml(item.url,true)}</div><button class="news-btn" style="flex:1.2;width:auto" onclick="selectLiveStory(${i})">→ Use This Story</button></div>
     </div>`).join('');
 }
 
@@ -1558,12 +1579,11 @@ function selectLiveStory(index) {
   selectedLiveTopic = filtered[index];
   document.getElementById('liveTopicTitle').textContent = selectedLiveTopic.title;
   document.getElementById('liveTopicDesc').textContent = selectedLiveTopic.desc||selectedLiveTopic.source;
+  const lk = document.getElementById('liveTopicLink'); if(lk) lk.innerHTML = readLinkHtml(selectedLiveTopic.url, true);
+  const nt = document.getElementById('articleNotes'); if(nt) nt.value = '';
   document.getElementById('liveTopicDisplay').style.display='block';
-  setSrcTabDirect('live');
   showPage('engine', document.querySelectorAll('.nav-tab')[2]);
-  document.getElementById('srcLive').style.display='block';
-  document.getElementById('srcSeeds').style.display='none';
-  document.getElementById('srcCustom').style.display='none';
+  showSrc('live');
 }
 
 function setSrcTabDirect(tab) {
@@ -1669,13 +1689,7 @@ function setCompany(company, btn) {
   btn.style.background=color+'18';btn.style.borderColor=color;btn.style.color=color;
 }
 
-function setSrcTab(tab, btn) {
-  activeSrcTab=tab;
-  document.querySelectorAll('.source-tab').forEach(t=>t.classList.remove('active'));
-  btn.classList.add('active');
-  ['seeds','custom','live'].forEach(t=>{ const el=document.getElementById('src'+t.charAt(0).toUpperCase()+t.slice(1)); if(el) el.style.display=t===tab?'block':'none'; });
-  const vs=document.getElementById('variantsSection'); if(vs) vs.style.display='none';
-}
+function setSrcTab(tab, btn) { showSrc(tab); }
 
 function renderSeeds() {
   const grid=document.getElementById('seedsGrid');if(!grid)return;
@@ -1773,12 +1787,7 @@ async function generateLearningCarousel(resourceIndex) {
 }
 
 function routeToBrainDump(promptGuide) {
-  document.querySelectorAll('.source-tab').forEach(t=>t.classList.remove('active'));
-  const customTabBtn = Array.from(document.querySelectorAll('.source-tab')).find(t=>t.textContent.includes('BRAIN DUMP'));
-  if(customTabBtn){ customTabBtn.classList.add('active'); }
-  document.getElementById('srcSeeds').style.display='none';
-  document.getElementById('srcCustom').style.display='block';
-  document.getElementById('srcLive').style.display='none';
+  showSrc('custom');
   const ta = document.getElementById('customInput');
   ta.placeholder = promptGuide + ' — type the real details here (name, provider, why it matters, link if you have one). The AI will only write about what you supply.';
   ta.focus();
@@ -1789,6 +1798,16 @@ function genFromCustom(){const v=document.getElementById('customInput').value.tr
 async function generate(topicText, typeId, mode, realSourceName, story) {
   if(!checkClaudeKey()) return;
   hideErr('genErr');
+  const _anglesBox = document.getElementById('anglesOut'); if(_anglesBox) _anglesBox.style.display='none';
+  const _isNews = mode === 'commentary';
+  const _notes = _isNews ? ((document.getElementById('articleNotes')||{}).value||'').trim() : '';
+  const _takeBox = ((document.getElementById('takeInput')||{}).value||'').trim();
+  const _dump = activeSrcTab==='custom' ? ((document.getElementById('customInput')||{}).value||'').trim() : '';
+  const _take = _takeBox || _dump;
+  const _allow = !!(document.getElementById('allowDraft')||{}).checked;
+  const _needTake = !_take && !_allow;
+  const _needNotes = _isNews && !_notes && activeProvider!=='claude';
+  if(_needTake || _needNotes){ gateBlock(topicText, _needTake, _needNotes); return; }
   const loading = document.getElementById('genLoading');
   const loadingSub = loading.querySelector('div:last-child');
   document.getElementById('variantsSection').style.display='none';
@@ -1804,7 +1823,7 @@ async function generate(topicText, typeId, mode, realSourceName, story) {
 
   const typeLabel={operator:'Operator Truth',story:'Human Story',data:'Data Reframe',culture:'Culture Insight',firstgen:'First Gen Voice',global:'Global Vision',immigration:'Immigration & Visa Insight'}[typeId]||'Operator Truth';
   const isCommentary = mode === 'commentary';
-  const take = ((document.getElementById('takeInput')||{}).value||'').trim();
+  const take = _take;
   currentTake = take;
   const ctx = recentContext();
   const tag = isCommentary ? 'news' : (PILLAR_TAG[typeId]||'general');
@@ -1819,15 +1838,25 @@ async function generate(topicText, typeId, mode, realSourceName, story) {
         if(loadingSub) loadingSub.textContent='READING THE ARTICLE';
         brief = await getArticleBrief(story);
       }
-      const desc = (story && story.desc && !/^Score:/.test(story.desc)) ? story.desc : '';
+      const groundParts = [];
+      if(brief) groundParts.push('WHAT THE ARTICLE ACTUALLY SAYS (read from the page):\n'+brief);
+      if(_notes) groundParts.push('WHAT HE PASTED FROM THE ARTICLE (treat this as the facts):\n'+_notes);
+      if(!groundParts.length){
+        loading.style.display='none';
+        if(activeSrcTab==='edit') showSrc('live');
+        showErr('genErr', "Stopped on purpose. BCIS could not read this article, and it will not write from a headline alone. Tap READ ORIGINAL, paste the two or three lines that matter into the box under the story, then generate again.");
+        return;
+      }
       subject = `POST TYPE: his reaction to a real news story.
 HEADLINE: ${story ? story.title : topicText}
 SOURCE: ${realSourceName||'the original article'}. Name this source naturally once. Never swap in a different or grander source.
-${brief ? 'WHAT THE ARTICLE ACTUALLY SAYS:\n'+brief : 'ONLY THE HEADLINE'+(desc?' AND THIS SUMMARY ARE':' IS')+' AVAILABLE. '+(desc?'Summary: '+desc+'\n':'')+'You do not know the details beyond this. Do not pretend to. React to what is actually claimed and say plainly what he would want to know.'}
+${groundParts.join('\n\n')}
+Use only the facts above and the headline. If a detail is not above, leave it out. Do not guess at numbers, names or dates.
 React to it; do not summarise it back. Explain any specialised term in one casual clause, the way he would to a friend.`;
-      sourceDetail = (realSourceName?realSourceName+' — ':'') + (story?story.title:topicText).substring(0,70) + (brief?' · article read':' · headline only');
+      sourceDetail = (realSourceName?realSourceName+' — ':'') + (story?story.title:topicText).substring(0,70) + (brief&&_notes?' · article read + your notes':brief?' · article read':' · from your notes');
     } else {
-      subject = `POST TYPE: ${typeLabel}\nTOPIC: ${topicText}`;
+      const _dumpOnly = activeSrcTab==='custom' && !_takeBox;
+      subject = `POST TYPE: ${typeLabel}\nTOPIC: ${_dumpOnly ? "his own notes, given below" : topicText}`;
     }
 
     const takeBlock = take
@@ -1851,10 +1880,13 @@ React to it; do not summarise it back. Explain any specialised term in one casua
     try{const hs=hashRaw.indexOf('{'),he=hashRaw.lastIndexOf('}')+1;if(hs!==-1)hashData=JSON.parse(hashRaw.slice(hs,he));}catch(e){}
 
     const scores = posts.map((p,i)=>scorePost(p, FORMATS[i]));
+    if(isCommentary && story && story.title){
+      posts.forEach((p,i)=>{ const r=relevanceCheck(story.title,p); if(r && !r.ok) scores[i].flags.push('barely mentions the story ('+r.hit.length+' of '+r.terms.length+' key terms). Check it against the article'); });
+    }
     loading.style.display='none';
     renderVariants(posts,scores,hashData,typeId,
       isCommentary
-        ? {label:'✓ SOURCED FROM LIVE NEWS', color:'#7AC8A0', detail:sourceDetail}
+        ? {label:'✓ SOURCED FROM LIVE NEWS', color:'#7AC8A0', detail:sourceDetail, url:(story&&story.url)||''}
         : (activeSrcTab==='custom' ? {label:'YOUR INPUT', color:'#7EB8D4', detail:'Based on what you typed. Check any facts you included.'} : null),
       FORMATS
     );
@@ -1877,6 +1909,7 @@ function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noSc
   const badge = sourceBadge ? `<div style="background:${sourceBadge.color}18;border:1px solid ${sourceBadge.color}60;border-radius:8px;padding:10px 14px;margin-bottom:10px;display:flex;align-items:center;gap:8px">
     <span style="font-size:11px;font-weight:700;color:${sourceBadge.color};font-family:monospace">${sourceBadge.label}</span>
     ${sourceBadge.detail?`<span style="font-size:11px;color:var(--muted)">${escH(sourceBadge.detail)}</span>`:''}
+    ${sourceBadge.url?`<span style="margin-left:auto">${readLinkHtml(sourceBadge.url,false)}</span>`:''}
   </div>` : `<div style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;margin-bottom:10px">
     <span style="font-size:11px;font-weight:700;color:var(--dim);font-family:monospace">○ OPERATOR INSIGHT</span>
     <span style="font-size:11px;color:var(--dim)"> — general perspective, no external citation. Verify before posting.</span>
@@ -1903,7 +1936,7 @@ function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noSc
       const mb=line.trim()===''?'8px':'1px';
       return `<div style="color:${c};font-weight:${fw};font-size:${fs};margin-bottom:${mb}">${escH(line)}</div>`;
     }).join('');
-    const sourceLine = (sourceBadge && (sourceBadge.label==='✓ SOURCED FROM LIVE NEWS' || sourceBadge.label==='🔥 LIVE SEARCHED')) ? `\n\n[Reference: ${sourceBadge.detail.replace(/ · (article read|headline only)$/,'')}]` : '';
+    const sourceLine = (sourceBadge && (sourceBadge.label==='✓ SOURCED FROM LIVE NEWS' || sourceBadge.label==='🔥 LIVE SEARCHED')) ? `\n\n[Reference: ${sourceBadge.detail.replace(/ · (article read( \+ your notes)?|from your notes)$/,'')}]` : '';
     const postWithTags=text.replace(/(#\w+\s*)+$/,'').trim()+sourceLine+'\n\n'+(hashData.hashtags||[]).slice(0,3).join(' ');
     const chip=(k,v,col)=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:5px"><span style="font-size:8px;color:var(--dim);font-family:monospace">${k}</span><span style="font-size:11px;color:${col}">${v}</span></div>`;
     const sl = soundsLikeScore(text);
@@ -1924,18 +1957,279 @@ function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noSc
       </div>
       ${slTips}
       ${aiPanelHtml(text)}
+      <div style="padding:0 14px 8px">${pplButtonHtml('v'+i)}</div>
       <div class="variant-body">${lines}</div>
       <div class="variant-footer" style="flex-wrap:wrap">
         <button class="copy-btn" style="background:${angle.color};color:#080808;flex:2" onclick="copyTxt(this,'${escJ(postWithTags)}')">COPY POST + TAGS</button>
         <button class="copy-btn" style="background:var(--bg3);color:var(--gold);border:1px solid ${angle.color}33;flex:1;font-size:9px" onclick="copyTxt(this,'${escJ((hashData.hashtags||[]).join(' '))}')">TAGS</button>
         <button class="copy-btn" style="background:var(--bg3);color:#7AC8A0;border:1px solid #7AC8A044;flex:1;font-size:9px" onclick="markPosted(${i},this)" title="Saves this post so future posts don't repeat its story or opening">I POSTED THIS</button>
         <button class="copy-btn" style="background:var(--bg3);color:var(--gold);border:1px solid #C8A96E44;flex:1;font-size:9px" onclick="editorRead(${i},this)">${editorNotes[i]?'EDITOR READ AGAIN':'EDITOR READ'}</button>
+        <button class="copy-btn" style="background:var(--bg3);color:var(--muted);border:1px solid var(--border);flex:1;font-size:9px" onclick="openZeroGPT('v${i}')" title="Copies the post and opens ZeroGPT's free checker">ZEROGPT</button>
       </div>
       ${editorPanel(i)}
     </div>`;
   }).join('');
   if(!noScroll) section.scrollIntoView({behavior:'smooth',block:'start'});
 }
+
+
+// ============ V8: SOURCE LINKS, GROUNDING, LIGHT-EDIT MODE, PERPLEXITY ============
+function safeUrl(u){ try{ const x=new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; }catch(e){ return ''; } }
+function escA(s){ return (s||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function readLinkHtml(url, full){
+  const u = safeUrl(url); if(!u) return '';
+  return `<a href="${escA(u)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" style="display:${full?'block':'inline-block'};text-align:center;text-decoration:none;background:var(--bg3);border:1px solid #C8A96E66;color:var(--gold);padding:8px 12px;border-radius:6px;font-size:10px;font-family:monospace;letter-spacing:1px">READ ORIGINAL ↗</a>`;
+}
+
+// Which tab is showing. Edit mode is the default; the three generator tabs share the pillar/take options.
+function showSrc(tab){
+  activeSrcTab = tab;
+  ['edit','seeds','custom','live'].forEach(t=>{ const el=document.getElementById('src'+t.charAt(0).toUpperCase()+t.slice(1)); if(el) el.style.display = t===tab?'block':'none'; });
+  const go = document.getElementById('genOptions'); if(go) go.style.display = tab==='edit' ? 'none' : 'block';
+  const names = {edit:'YOUR TAKE', seeds:'POWER TOPICS', custom:'BRAIN DUMP', live:'FROM LIVE NEWS'};
+  document.querySelectorAll('.source-tab').forEach(b=>b.classList.toggle('active', b.textContent.toUpperCase().includes(names[tab])));
+  const vs=document.getElementById('variantsSection'); if(vs) vs.style.display='none';
+}
+
+// ---- Dev.to is off unless he turns it on (mostly tutorials; produced his worst source) ----
+function devtoOn(){ return localStorage.getItem('bcis_devto')==='1'; }
+function toggleDevto(cb){ localStorage.setItem('bcis_devto', cb.checked?'1':'0'); }
+
+// ---- relevance: does the post actually talk about the story it was made from ----
+const REL_STOP = new Set('the and for with from that this these those into about over after before than more most just not your you our their they them his her she was were been being have has had will can could would should how why what when who says said say new its also but are out all one two via per amid vs'.split(' '));
+function keyTerms(headline){
+  const out = new Set();
+  (headline||'').replace(/[^\w$%.\- ]/g,' ').split(/\s+/).filter(Boolean).forEach(t=>{
+    const l = t.toLowerCase().replace(/^[.\-]+|[.\-]+$/g,'');
+    if(!l) return;
+    if(/\d/.test(l)) out.add(l);
+    else if(l.length>=4 && !REL_STOP.has(l)) out.add(l.slice(0,5));
+  });
+  return [...out];
+}
+function relevanceCheck(headline, post){
+  const terms = keyTerms(headline);
+  if(terms.length < 2) return null;
+  const p = (post||'').toLowerCase();
+  const hit = terms.filter(t=>p.includes(t));
+  return {terms, hit, ok: hit.length >= Math.min(2, terms.length)};
+}
+
+// ---- no take, no draft: say so and offer angles to react to ----
+function gateBlock(topicText, needTake, needNotes){
+  if(activeSrcTab==='edit') showSrc(needNotes ? 'live' : 'seeds');
+  window._anglesTopic = topicText;
+  const parts = [];
+  if(needNotes) parts.push("BCIS only has the headline for this story and will not write from a headline alone. Tap READ ORIGINAL, then paste the two or three lines that matter into the box under the story.");
+  if(needTake) parts.push("Add your own take first: one or two raw lines in 'Your Take'. A post written without your take reads as AI, and that is what cost you reach.");
+  showErr('genErr', 'Stopped on purpose. ' + parts.join(' ') + ' Then generate again.');
+  const out = document.getElementById('anglesOut');
+  if(out){
+    if(needTake){ out.style.display='block'; out.innerHTML = `<button class="btn btn-outline" onclick="genAngles()">GET ANGLES (QUESTIONS, NOT A POST)</button><div id="anglesList"></div>`; }
+    else out.style.display='none';
+  }
+}
+async function genAngles(){
+  const box = document.getElementById('anglesList'); if(!box) return;
+  if(!checkClaudeKey()) return;
+  box.innerHTML = '<div style="font-size:11px;color:var(--dim);font-family:monospace;margin-top:8px">Thinking of questions...</div>';
+  try{
+    const raw = await callAPI(`Topic: ${window._anglesTopic||''}\n\nWrite 5 short questions that would help Balaji form his own take on this topic. Each question must be answerable only from his own work or opinion, for example what he has seen on a real project, what he would tell a colleague, what he disagrees with. Questions only. Do not state any fact about the topic or about him. One per line, no numbering.`, 'You write short, plain questions. No preamble.');
+    const qs = raw.split('\n').map(s=>s.replace(/^[\s\-*\d.)]+/,'').trim()).filter(s=>s.length>8).slice(0,6);
+    box.innerHTML = qs.map(q=>`<div style="padding:8px 10px;margin-top:6px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--muted);line-height:1.5">${escH(q)}</div>`).join('') || '<div style="font-size:11px;color:#C47878;margin-top:8px">No questions came back. Try again.</div>';
+  }catch(e){ box.innerHTML = `<div style="font-size:11px;color:#C47878;margin-top:8px">Could not get angles: ${escH(e.message)}</div>`; }
+}
+
+// ---- word diff (for the light-edit view) ----
+function wdKey(w){ return w.toLowerCase().replace(/[^\p{L}\p{N}']/gu,''); }
+function wordDiff(a, b){
+  const A = a.match(/\S+/g)||[], B = b.match(/\S+/g)||[];
+  const n=A.length, m=B.length, w=m+1, dp=new Uint16Array((n+1)*(m+1));
+  const ka=A.map(wdKey), kb=B.map(wdKey);
+  for(let i=n-1;i>=0;i--) for(let j=m-1;j>=0;j--) dp[i*w+j] = ka[i]===kb[j] ? dp[(i+1)*w+j+1]+1 : Math.max(dp[(i+1)*w+j], dp[i*w+j+1]);
+  const ops=[]; let i=0,j=0;
+  while(i<n && j<m){
+    if(ka[i]===kb[j]){ ops.push({t:'same',w:B[j]}); i++; j++; }
+    else if(dp[(i+1)*w+j] >= dp[i*w+j+1]){ if(ka[i]) ops.push({t:'del',w:A[i]}); i++; }
+    else { if(kb[j]) ops.push({t:'add',w:B[j]}); j++; }
+  }
+  while(i<n){ if(ka[i]) ops.push({t:'del',w:A[i]}); i++; }
+  while(j<m){ if(kb[j]) ops.push({t:'add',w:B[j]}); j++; }
+  return {ops, added:ops.filter(o=>o.t==='add').length, removed:ops.filter(o=>o.t==='del').length, kept:ops.filter(o=>o.t==='same').length};
+}
+function diffHtml(d){
+  return d.ops.map(o=> o.t==='same' ? escH(o.w) : o.t==='del' ? `<span style="color:#C47878;text-decoration:line-through">${escH(o.w)}</span>` : `<span style="color:#7AC8A0;background:#0d2a0d;border-radius:3px;padding:0 2px">${escH(o.w)}</span>`).join(' ');
+}
+
+// ---- light edit: his words stay, only typos/filler/grammar change ----
+const EDIT_SYS = `You are a copy editor, not a writer. You are given a LinkedIn post that Balaji Veeramani dictated or typed in his own words. Clean it with the lightest possible touch.
+KEEP: his words, his order, his sentence rhythm, his contractions, and speech-like phrasing that sounds like him.
+FIX ONLY: speech-to-text mistakes, typos, grammar slips that confuse, filler ("um", "you know", "like" as filler), repeated words, and run-ons (split them into sentences). Put short paragraphs on separate lines so it reads well on LinkedIn.
+NEVER ADD: new ideas, facts, numbers, examples, a hook, a transition, a closing question, hashtags, emojis, or any phrase he did not say. Never swap his words for fancier ones. Never use em dashes.
+Return ONLY the cleaned post.`;
+const EDIT_TIGHT = `\nYou may also delete sentences or phrases that repeat a point he already made. Deleting is allowed; adding is not.`;
+async function runLightEdit(){
+  const out = document.getElementById('editOut');
+  const src = (document.getElementById('editInput').value||'').trim();
+  if(src.split(/\s+/).filter(Boolean).length < 15){ out.innerHTML = '<div style="font-size:11px;color:#C8956E;font-family:monospace;margin-top:10px">Write or dictate at least a few sentences first (15+ words).</div>'; return; }
+  if(!checkClaudeKey()) return;
+  out.innerHTML = '<div style="font-size:11px;color:var(--dim);font-family:monospace;margin-top:10px">Cleaning it up...</div>';
+  try{
+    const level = document.getElementById('editLevel').value;
+    let res = await callAPI(`Clean this post. Keep his words.\n\n"""\n${src}\n"""\n\nReturn only the cleaned post.`, EDIT_SYS + (level==='tight'?EDIT_TIGHT:''));
+    res = (res||'').replace(/^```\w*\n?|```$/g,'').replace(/^\s*["\u201c]|["\u201d]\s*$/g,'').trim();
+    if(!/\u2014/.test(src)) res = res.replace(/\s*\u2014\s*/g, ', ');
+    if(!res) throw new Error('empty reply');
+    window._editSrc = src;
+    renderEditResult(res);
+  }catch(e){
+    const label={claude:'Claude',gemini:'Gemini',groq:'Groq',deepseek:'DeepSeek'}[activeProvider]||'your provider';
+    out.innerHTML = `<div style="font-size:11px;color:#C47878;font-family:monospace;margin-top:10px">Edit failed via ${label}: ${escH(e.message)}</div>`;
+  }
+}
+function renderEditResult(text){
+  const out = document.getElementById('editOut');
+  const d = wordDiff(window._editSrc||'', text);
+  const total = Math.max(1, d.kept + d.added);
+  const pct = Math.round(d.added*100/total);
+  const warn = pct > 12 ? `<div style="font-size:11px;color:#C8956E;margin-top:6px">The editor added ${d.added} new words (${pct}%). That is more than a light edit. Check the green words and delete any that are not yours.</div>` : `<div style="font-size:11px;color:#7AC8A0;margin-top:6px">${d.added} new, ${d.removed} removed, ${d.kept} of your words kept.</div>`;
+  out.innerHTML = `<div class="card" style="margin-top:12px;border-top:2px solid #7AC8A0">
+    <div style="font-size:9px;color:#7AC8A0;font-family:monospace;letter-spacing:2px;margin-bottom:6px">WHAT CHANGED</div>
+    <div style="font-size:12px;line-height:1.8;color:var(--muted)">${diffHtml(d)}</div>${warn}
+    <div style="font-size:9px;color:var(--gold);font-family:monospace;letter-spacing:2px;margin:14px 0 6px">CLEANED POST (EDIT IT FURTHER HERE)</div>
+    <textarea id="editResult" style="min-height:170px" oninput="refreshEditChecks()">${escH(text)}</textarea>
+    <div id="editChecks"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+      <button class="copy-btn" style="background:#7AC8A0;color:#080808;flex:2" onclick="copyEdit(this)">COPY POST</button>
+      <button class="copy-btn" style="background:var(--bg3);color:var(--gold);border:1px solid #C8A96E44;flex:1;font-size:9px" onclick="openZeroGPT('edit')">COPY + OPEN ZEROGPT</button>
+      <button class="copy-btn" style="background:var(--bg3);color:#7AC8A0;border:1px solid #7AC8A044;flex:1;font-size:9px" onclick="markPosted(0,this)">I POSTED THIS</button>
+    </div>
+    ${pplButtonHtml('edit')}
+  </div>`;
+  refreshEditChecks();
+}
+function refreshEditChecks(){
+  const ta = document.getElementById('editResult'), box = document.getElementById('editChecks'); if(!ta||!box) return;
+  const t = ta.value.trim();
+  lastVariants = [t]; lastTypeId = 'edit'; lastTake = 'edit';
+  const sl = soundsLikeScore(t), sc = scorePost(t);
+  const chip=(k,v,col)=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:5px"><span style="font-size:8px;color:var(--dim);font-family:monospace">${k}</span><span style="font-size:11px;color:${col}">${v}</span></div>`;
+  const flags = sc.flags.map(f=>chip('⚠',escH(f),'#C47878')).join('');
+  box.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">${chip('SOUNDS LIKE YOU', sl.score+' · '+sl.label, sl.color)}${flags}${chip('WORDS', sc.words, '#7AC8A0')}</div>${aiPanelHtml(t)}`;
+}
+function copyEdit(btn){
+  const ta = document.getElementById('editResult'); if(!ta) return;
+  const done = ()=>{ const o=btn.textContent; btn.textContent='COPIED'; setTimeout(()=>btn.textContent=o,1500); };
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(ta.value).then(done, ()=>{ ta.select(); document.execCommand('copy'); done(); }); }
+  else { ta.select(); document.execCommand('copy'); done(); }
+}
+
+// ---- ZeroGPT: free site only. We copy the text and open it; BCIS cannot read ZeroGPT's answer. ----
+function pplText(id){
+  if(id==='edit'){ const t=document.getElementById('editResult'); return t?t.value.trim():''; }
+  if(id==='final'){ const t=document.getElementById('finalDraft'); return t?t.value.trim():''; }
+  const m = /^v(\d+)$/.exec(id); if(m) return (lastVariants[+m[1]]||'').trim();
+  return '';
+}
+function openZeroGPT(id){
+  const t = pplText(id); if(!t) return;
+  const go = ()=>window.open('https://www.zerogpt.com/','_blank','noopener');
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(go, go); } else go();
+}
+
+// ---- perplexity: a small language model (distilgpt2) running in the browser ----
+// Detectors flag text that a language model finds too predictable (LOW perplexity) and too even (LOW variation).
+// So a human-sounding post scores HIGHER here. These are not ZeroGPT's numbers; they are only comparable to your own posts.
+const PPL = {lib:null, tok:null, model:null};
+function nllFromLogits(data, T, V, ids){
+  let nll = 0;
+  for(let t=0;t<T-1;t++){
+    const o = t*V; let mx=-Infinity;
+    for(let k=0;k<V;k++){ const x=data[o+k]; if(x>mx) mx=x; }
+    let s=0; for(let k=0;k<V;k++) s += Math.exp(data[o+k]-mx);
+    nll += (mx + Math.log(s)) - data[o + ids[t+1]];
+  }
+  return {nll, n:T-1};
+}
+async function pplLoad(onStatus){
+  if(PPL.model) return PPL;
+  onStatus && onStatus('Downloading a small language model, about 50 MB. First time only...');
+  const lib = await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.0.2');
+  lib.env.allowLocalModels = false;
+  PPL.tok = await lib.AutoTokenizer.from_pretrained('Xenova/distilgpt2');
+  PPL.model = await lib.AutoModelForCausalLM.from_pretrained('Xenova/distilgpt2', {dtype:'q8'});
+  PPL.lib = lib;
+  return PPL;
+}
+async function pplNll(P, text){
+  const enc = await P.tok(text, {add_special_tokens:false});
+  let ids = Array.from(enc.input_ids.data, x=>Number(x));
+  ids = [50256].concat(ids).slice(0,400);
+  if(ids.length < 3) return null;
+  const T = ids.length;
+  const input = new P.lib.Tensor('int64', BigInt64Array.from(ids.map(x=>BigInt(x))), [1,T]);
+  const mask = new P.lib.Tensor('int64', BigInt64Array.from(ids.map(()=>1n)), [1,T]);
+  const out = await P.model({input_ids:input, attention_mask:mask});
+  const L = out.logits; const V = L.dims[2];
+  return nllFromLogits(L.data, T, V, ids);
+}
+function pplMedian(a){ const s=a.slice().sort((x,y)=>x-y); return s.length? (s.length%2? s[(s.length-1)/2] : (s[s.length/2-1]+s[s.length/2])/2) : 0; }
+function pplStdev(a){ if(a.length<2) return 0; const m=a.reduce((x,y)=>x+y,0)/a.length; return Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/a.length); }
+async function pplScoreText(P, text){
+  const all = await pplNll(P, text);
+  if(!all) return null;
+  const per = [];
+  for(const s of aipSentences(text).slice(0,30)){
+    if(s.split(/\s+/).length < 4) continue;
+    const r = await pplNll(P, s); if(r) per.push(Math.exp(r.nll/r.n));
+  }
+  return {ppl: Math.exp(all.nll/all.n), burst: pplStdev(per), sentences: per.length};
+}
+async function pplBaseline(P, onStatus){
+  const own = ownVoice().filter(v=>v && v.text && v.text.split(/\s+/).length>=25).slice(0,12);
+  if(own.length<3) return null;
+  try{ const c = JSON.parse(localStorage.getItem('bcis_ppl_base_v1')||'null'); if(c && c.n===own.length) return c; }catch(e){}
+  const pp=[], bb=[];
+  for(let i=0;i<own.length;i++){
+    onStatus && onStatus(`Scoring your own real posts for a baseline (${i+1} of ${own.length})...`);
+    const r = await pplScoreText(P, own[i].text); if(r){ pp.push(r.ppl); bb.push(r.burst); }
+  }
+  if(pp.length<3) return null;
+  const base = {n:own.length, ppl:pplMedian(pp), burst:pplMedian(bb)};
+  try{ localStorage.setItem('bcis_ppl_base_v1', JSON.stringify(base)); }catch(e){}
+  return base;
+}
+function pplButtonHtml(id){
+  return `<div style="margin-top:8px"><button class="copy-btn" style="background:var(--bg3);color:var(--muted);border:1px solid var(--border);font-size:9px;width:100%" onclick="runPpl('${id}',this)">MEASURE PERPLEXITY + VARIATION (EXPERIMENTAL, DOWNLOADS ~50 MB ONCE)</button><div id="ppl-${id}"></div></div>`;
+}
+async function runPpl(id, btn){
+  const box = document.getElementById('ppl-'+id); const text = pplText(id);
+  if(!box) return;
+  if(text.split(/\s+/).length < 25){ box.innerHTML = '<div style="font-size:11px;color:#C8956E;margin-top:6px">Needs 25+ words.</div>'; return; }
+  const status = s=>{ box.innerHTML = `<div style="font-size:11px;color:var(--dim);font-family:monospace;margin-top:6px">${escH(s)}</div>`; };
+  try{
+    const P = await pplLoad(status);
+    status('Measuring...');
+    const r = await pplScoreText(P, text);
+    const base = await pplBaseline(P, status);
+    if(!r){ box.innerHTML = '<div style="font-size:11px;color:#C8956E;margin-top:6px">Text too short to measure.</div>'; return; }
+    let verdict = '<div style="font-size:11px;color:var(--muted);margin-top:6px">No baseline yet: needs at least 3 of your real posts loaded.</div>';
+    if(base){
+      const rp = r.ppl/base.ppl, rb = base.burst ? r.burst/base.burst : 1;
+      const worst = Math.min(rp, rb);
+      const col = worst>=0.9 ? '#7AC8A0' : worst>=0.7 ? '#C8956E' : '#C47878';
+      const msg = worst>=0.9 ? 'In the range of your own posts.' : worst>=0.7 ? 'A bit more predictable than your usual posts.' : 'Much more predictable or more even than your posts. This is the pattern detectors call AI. Put in your own words and a rougher rhythm.';
+      verdict = `<div style="font-size:12px;color:${col};margin-top:6px">${msg}</div><div style="font-size:10px;color:var(--dim);font-family:monospace;margin-top:4px">Your real posts, median of ${base.n}: perplexity ${base.ppl.toFixed(0)}, variation ${base.burst.toFixed(0)}</div>`;
+    }
+    box.innerHTML = `<div style="margin-top:8px;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:6px">
+      <div style="font-size:12px;color:var(--text)">Perplexity <b>${r.ppl.toFixed(0)}</b> · Variation across ${r.sentences} sentences <b>${r.burst.toFixed(0)}</b></div>${verdict}
+      <div style="font-size:9px;color:var(--dim);margin-top:8px;line-height:1.5">Higher is more human-like. Measured with a small model (distilgpt2) in your browser, not by ZeroGPT or GPTZero, so only compare it to your own posts. Detectors also mislabel real human writing, so use it as an editing signal, not a verdict.</div></div>`;
+  }catch(e){
+    box.innerHTML = `<div style="font-size:11px;color:#C47878;margin-top:6px;line-height:1.5">Could not run the perplexity model: ${escH(e.message||String(e))}. It needs to reach cdn.jsdelivr.net and huggingface.co, and a recent browser. This feature was not tested end to end before it shipped, so if it fails, tell me the exact message.</div>`;
+  }
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{ const c=document.getElementById('devtoToggle'); if(c) c.checked=devtoOn(); }); else { const c=document.getElementById('devtoToggle'); if(c) c.checked=devtoOn(); }
 
 // ============ CALENDAR ============
 function getWeekKey(){const d=new Date();const jan1=new Date(d.getFullYear(),0,1);const week=Math.ceil(((d-jan1)/86400000+jan1.getDay()+1)/7);return d.getFullYear()+'_W'+week;}
