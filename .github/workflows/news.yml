@@ -10,6 +10,7 @@ on:
     paths:
       - 'sources.json'
       - 'scripts/fetch-news.mjs'
+      - 'scripts/summarize.mjs'
       - '.github/workflows/news.yml'
 
 permissions:
