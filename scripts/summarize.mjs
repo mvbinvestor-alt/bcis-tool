@@ -36,7 +36,7 @@ export function checkSummary(obj, it) {
   if (!obj || typeof obj.what !== 'string' || typeof obj.why !== 'string') return 'bad shape';
   const what = obj.what.trim(), why = obj.why.trim();
   if (what.length < 20 || what.length > 260) return 'what: bad length';
-  if (why.length < 15 || why.length > 220) return 'why: bad length';
+  if (it.pillar !== 'immigration' && (why.length < 15 || why.length > 220)) return 'why: bad length';
   if (/\d/.test(why)) return 'why: contains a number';
   const text = (it.title || '') + ' ' + (it.excerpt || '');
   const bad = unsupportedTerms(what + ' ' + why, text);
@@ -59,7 +59,7 @@ async function post(key, model, it, fetchImpl, timeoutMs, strict) {
     if (strict) { body.response_format = { type: 'json_object' }; body.reasoning_effort = 'low'; }
     const r = await fetchImpl(BASE + '/chat/completions', { method: 'POST', signal: ctl.signal,
       headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body) });
-    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
+    if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; e.retryAfter = Number(r.headers && r.headers.get && r.headers.get('retry-after')) || 0; throw e; }
     const j = await r.json();
     const text = String(j.choices[0].message.content || '');
     try { return JSON.parse(text); } catch { const m = text.match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : text); }
@@ -80,7 +80,7 @@ async function callGroq(key, it, fetchImpl, timeoutMs) {
   throw lastErr;
 }
 
-export async function summarizeItems(items, { key, prevItems = [], max = 20, fetchImpl = fetch, timeoutMs = 20000, delayMs = 250 } = {}) {
+export async function summarizeItems(items, { key, prevItems = [], max = 20, fetchImpl = fetch, timeoutMs = 20000, delayMs = 2000, retryWaitMs = null } = {}) {
   const stat = { status: 'skipped', tried: 0, ok: 0, cached: 0, rejected: 0, failed: 0, error: null, model: null };
   if (!key) { stat.error = 'no GROQ_API_KEY secret set'; return stat; }
   const prev = new Map(prevItems.filter(p => p.summary && p.summary.h).map(p => [p.url, p.summary]));
@@ -91,18 +91,24 @@ export async function summarizeItems(items, { key, prevItems = [], max = 20, fet
     const old = prev.get(it.url);
     if (old && old.h === h) { it.summary = old; stat.cached++; continue; }  // includes earlier rejections: no point asking again for the same text
     stat.tried++;
-    try {
-      const obj = await callGroq(key, it, fetchImpl, timeoutMs);
-      const why = checkSummary(obj, it);
-      if (why) { stat.rejected++; stat.lastRejected = it.id + ': ' + why; it.summary = { h, rejected: why }; continue; }
-      it.summary = { what: obj.what.trim(), why: obj.why.trim(), h, model: MODEL };
-      stat.ok++;
-    } catch (e) {
-      stat.failed++;
-      if (e.status === 401 || e.status === 403) { stat.status = 'error'; stat.error = 'Groq rejected the key (HTTP ' + e.status + '). Check the GROQ_API_KEY secret is a Groq key (console.groq.com), not a Grok/xAI key.'; break; }
-      if (e.status === 429) { stat.status = 'partial'; stat.error = 'Groq rate limit (429); remaining stories keep no summary this run'; break; }
-      stat.error = String(e.message || e).slice(0, 120);
+    let retried = false, stop = false;
+    for (;;) {
+      try {
+        const obj = await callGroq(key, it, fetchImpl, timeoutMs);
+        const why = checkSummary(obj, it);
+        if (why) { stat.rejected++; stat.lastRejected = it.id + ': ' + why; it.summary = { h, rejected: why }; break; }
+        it.summary = { what: obj.what.trim(), why: it.pillar === 'immigration' ? '' : obj.why.trim(), h, model: MODEL };
+        stat.ok++; break;
+      } catch (e) {
+        if (e.status === 429 && !retried) { retried = true; await new Promise(r => setTimeout(r, retryWaitMs ?? Math.min((e.retryAfter || 6) * 1000, 15000))); continue; }
+        stat.failed++;
+        if (e.status === 401 || e.status === 403) { stat.status = 'error'; stat.error = 'Groq rejected the key (HTTP ' + e.status + '). Check the GROQ_API_KEY secret is a Groq key (console.groq.com), not a Grok/xAI key.'; stop = true; }
+        else if (e.status === 429) { stat.status = 'partial'; stat.error = 'Groq rate limit (429); remaining stories keep no summary this run and are retried next run'; stop = true; }
+        else stat.error = String(e.message || e).slice(0, 120);
+        break;
+      }
     }
+    if (stop) break;
     if (delayMs) await new Promise(r => setTimeout(r, delayMs));
   }
   stat.model = MODEL;
