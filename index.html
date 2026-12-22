@@ -2796,19 +2796,26 @@ async function callGemini(userMsg, sys, _retried){
   return cand.content.parts.map(p=>p.text).join('\n');
 }
 
+// llama-3.3-70b-versatile was shut down on Groq's free/developer tier on 16 Aug 2026. gpt-oss is the replacement Groq recommends.
+const GROQ_MODELS=['openai/gpt-oss-120b','openai/gpt-oss-20b'];
 async function callGroq(userMsg, sys){
   if(!groqKey) throw new Error('No Groq API key. Add one in Setup (free at console.groq.com/keys).');
-  const body={
-    model:'llama-3.3-70b-versatile',
-    messages:[{role:'system',content:sys||DNA},{role:'user',content:userMsg}],
-    max_tokens:1000
-  };
-  const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{
-    method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+groqKey},body:JSON.stringify(body)
-  });
-  const data=await res.json();
-  if(data.error)throw new Error(data.error.message||JSON.stringify(data.error));
-  return data.choices[0].message.content;
+  let lastErr;
+  for(const model of GROQ_MODELS){
+    for(const lowReasoning of [true,false]){
+      const body={model, messages:[{role:'system',content:sys||DNA},{role:'user',content:userMsg}], max_tokens:3000};
+      if(lowReasoning) body.reasoning_effort='low';
+      const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{
+        method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+groqKey},body:JSON.stringify(body)
+      });
+      const data=await res.json().catch(()=>({error:{message:'Groq returned HTTP '+res.status}}));
+      if(!data.error && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content) return data.choices[0].message.content;
+      lastErr = new Error((data.error&&data.error.message)||('Groq returned no text (HTTP '+res.status+')'));
+      if(res.status===401||res.status===429) throw lastErr;
+      if(res.status===404) break;   // this model is gone: try the next one
+    }
+  }
+  throw lastErr;
 }
 
 async function callDeepseek(userMsg, sys){
