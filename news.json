@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-22T19:28:00.520Z",
+ "generated_at": "2026-12-22T19:33:50.541Z",
  "stale": false,
  "enrich": {
   "tried": 5,
@@ -15,7 +15,7 @@
    "fetched": 100,
    "usable": 9,
    "error": null,
-   "ms": 152
+   "ms": 156
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 141
+   "ms": 94
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 8,
    "error": null,
-   "ms": 656
+   "ms": 569
   },
   {
    "id": "fabric",
@@ -45,7 +45,7 @@
    "fetched": 20,
    "usable": 9,
    "error": null,
-   "ms": 1128
+   "ms": 1041
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 1324
+   "ms": 1290
   },
   {
    "id": "aws-ml",
@@ -65,7 +65,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 134
+   "ms": 236
   },
   {
    "id": "openai",
@@ -75,7 +75,7 @@
    "fetched": 1489,
    "usable": 18,
    "error": null,
-   "ms": 435
+   "ms": 188
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 6,
    "error": null,
-   "ms": 649
+   "ms": 549
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 3,
    "error": null,
-   "ms": 491
+   "ms": 228
   },
   {
    "id": "nvidia",
@@ -105,7 +105,7 @@
    "fetched": 100,
    "usable": 9,
    "error": null,
-   "ms": 349
+   "ms": 304
   },
   {
    "id": "techcrunch-ai",
@@ -115,7 +115,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 264
+   "ms": 324
   },
   {
    "id": "infoq-mlops",
@@ -125,7 +125,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 695
+   "ms": 590
   },
   {
    "id": "verge-ai",
@@ -135,7 +135,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 446
+   "ms": 240
   },
   {
    "id": "mit-tr",
@@ -145,7 +145,7 @@
    "fetched": 10,
    "usable": 6,
    "error": null,
-   "ms": 496
+   "ms": 254
   },
   {
    "id": "infoq",
@@ -155,7 +155,7 @@
    "fetched": 14,
    "usable": 10,
    "error": null,
-   "ms": 954
+   "ms": 596
   },
   {
    "id": "rel-mlflow",
@@ -165,7 +165,7 @@
    "fetched": 10,
    "usable": 4,
    "error": null,
-   "ms": 1417
+   "ms": 1316
   },
   {
    "id": "rel-ray",
@@ -175,7 +175,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1561
+   "ms": 1405
   },
   {
    "id": "rel-dbt",
@@ -185,7 +185,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1004
+   "ms": 931
   },
   {
    "id": "rel-airflow",
@@ -195,7 +195,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 2816
+   "ms": 1190
   },
   {
    "id": "arxiv",
@@ -205,7 +205,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 627
+   "ms": 524
   },
   {
    "id": "arxiv-ops",
@@ -215,7 +215,7 @@
    "fetched": 15,
    "usable": 5,
    "error": null,
-   "ms": 623
+   "ms": 499
   },
   {
    "id": "hn",
@@ -225,7 +225,7 @@
    "fetched": 17,
    "usable": 16,
    "error": null,
-   "ms": 1016
+   "ms": 664
   },
   {
    "id": "uscis",
@@ -235,7 +235,7 @@
    "fetched": 250,
    "usable": 2,
    "error": null,
-   "ms": 566
+   "ms": 490
   },
   {
    "id": "newsapi",
@@ -245,7 +245,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 732
+   "ms": 896
   }
  ],
  "items": [
@@ -259,7 +259,7 @@
    "published": "2026-12-22T16:48:34.000Z",
    "excerpt": "The migrating-evaluators-to-agentcore skill in Agent Toolkit for AWS migrates your existing custom evaluators to Amazon Bedrock AgentCore Evaluations. It maps each evaluator to a deployment path, generates handlers, packages with AWS CDK, and validates every migration against your original scores.",
    "pillar": "data",
-   "score": 8.79,
+   "score": 8.78,
    "signals": null,
    "also": [],
    "summary": {
@@ -279,7 +279,7 @@
    "published": "2026-12-22T19:22:06.000Z",
    "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
    "pillar": "ai",
-   "score": 7.99,
+   "score": 7.98,
    "signals": null,
    "also": []
   },
@@ -293,7 +293,7 @@
    "published": "2026-12-22T14:02:46.000Z",
    "excerpt": "An early assessment of Google DeepMind’s built-in security oversight agent.",
    "pillar": "ai",
-   "score": 7.83,
+   "score": 7.82,
    "signals": null,
    "also": []
   },
@@ -327,7 +327,7 @@
    "published": "2026-12-21T19:48:44.000Z",
    "excerpt": "SnapLogic built SLIM (SnapLogic Intelligent Modernizer), an AI-powered ETL and legacy-migration tool on Amazon Bedrock AgentCore that automates the full five-phase migration lifecycle. Learn how a managed agent runtime let SnapLogic cut migration costs by up to 80% and go from concept to production without building...",
    "pillar": "data",
-   "score": 7.56,
+   "score": 7.55,
    "signals": null,
    "also": [],
    "summary": {
@@ -335,24 +335,6 @@
     "why": "Should data teams evaluate how a managed agent runtime might reduce migration effort and cost?",
     "h": "a931544574f1",
     "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "aeb6ccc70b",
-   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-   "url": "https://openai.com/index/chatgpt-financial-services-updates",
-   "site": "OpenAI",
-   "source_id": "openai",
-   "tier": "primary",
-   "published": "2026-12-22T19:00:00.000Z",
-   "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-   "pillar": "ai",
-   "score": 7.46,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "h": "b46a7b2acd71",
-    "rejected": "not in source: AI"
    }
   },
   {
@@ -373,6 +355,24 @@
     "why": "Should data and AI delivery leaders check how prepared they are for production agents and AI cost and runtime governance?",
     "h": "c4eaa5ab034b",
     "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "aeb6ccc70b",
+   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates",
+   "site": "OpenAI",
+   "source_id": "openai",
+   "tier": "primary",
+   "published": "2026-12-22T19:00:00.000Z",
+   "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+   "pillar": "ai",
+   "score": 7.45,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "h": "b46a7b2acd71",
+    "rejected": "not in source: AI"
    }
   },
   {
@@ -405,7 +405,7 @@
    "published": "2026-12-22T00:00:00.000Z",
    "excerpt": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
    "pillar": "ai",
-   "score": 7,
+   "score": 6.99,
    "signals": null,
    "also": [],
    "summary": {
@@ -427,8 +427,8 @@
    "pillar": "ai",
    "score": 6.9,
    "signals": {
-    "hn_points": 787,
-    "hn_comments": 157,
+    "hn_points": 800,
+    "hn_comments": 159,
     "hn_url": "https://news.ycombinator.com/item?id=51008586"
    },
    "also": [],
@@ -471,8 +471,8 @@
    "pillar": "ai",
    "score": 6.83,
    "signals": {
-    "hn_points": 417,
-    "hn_comments": 205,
+    "hn_points": 428,
+    "hn_comments": 207,
     "hn_url": "https://news.ycombinator.com/item?id=51009951"
    },
    "also": [],
@@ -495,7 +495,13 @@
    "pillar": "ai",
    "score": 6.81,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "Claude Opus 5.6 and Claude Sonnet 5.6 are now available on Amazon Bedrock and the Claude Platform on AWS, with details on new features and how they work together.",
+    "why": "Will you need to review the new model capabilities and integration steps before starting your next AI project on Bedrock?",
+    "h": "cf267875a306",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "3d9f452f47",
@@ -507,9 +513,15 @@
    "published": "2026-12-22T13:00:00.000Z",
    "excerpt": "AWS released harness optimization for Strands Evals, a feature that automatically tunes agent harness settings and prompts to maximize a target objective subject to constraints. By applying the optimizer on a baseline agent, AWS showed it improved pass rate and token usage on τ²-bench telecom and other benchmarks....",
    "pillar": "ai",
-   "score": 6.76,
+   "score": 6.75,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "AWS released harness optimization for Strands Evals, a feature that automatically tunes agent harness settings and prompts to improve pass rates while lowering token usage.",
+    "why": "Should you evaluate how the new optimizer affects your agents' success metrics and token consumption?",
+    "h": "14df6e9e1373",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "e8882cfd36",
@@ -523,7 +535,13 @@
    "pillar": "ai",
    "score": 6.7,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "The piece explains Multi-AI on Databricks, covering the 2026 models and guidance on selecting the best model for each task.",
+    "why": "Should you evaluate multiple providers to match the optimal model to each workload?",
+    "h": "72bf0e8c5a9f",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "b2314f97e6",
@@ -537,7 +555,13 @@
    "pillar": "ai",
    "score": 6.65,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "The item reports 70 of Google’s most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
+    "why": "Which of these tips might be worth reviewing to improve your AI or data delivery workflows?",
+    "h": "cadc680188a9",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "a43f31c48a",
@@ -551,11 +575,17 @@
    "pillar": "ai",
    "score": 6.63,
    "signals": {
-    "hn_points": 177,
-    "hn_comments": 64,
+    "hn_points": 184,
+    "hn_comments": 65,
     "hn_url": "https://news.ycombinator.com/item?id=51010508"
    },
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "The report breaks down the composition of Anthropic's new language Rattle, showing the share of translated open‑source code, re‑implemented parts, logic specifications, AI proof scripts and minimal literal overlap with existing repositories.",
+    "why": "What proportion of the language is built from existing open‑source versus newly written code, and how might that affect maintenance and integration?",
+    "h": "49aaffab350f",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "6c6bf9729b",
@@ -569,7 +599,13 @@
    "pillar": "ai",
    "score": 6.57,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "OpenAI Voyager is a new program that gives companies and researchers access to the next major AI capability leaps to solve longstanding problems and achieve previously impossible results.",
+    "why": "How will the new access to advanced AI capabilities affect your current AI project plans and resource allocation?",
+    "h": "d5a2895bacce",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "73ecc1a3f7",
@@ -581,10 +617,10 @@
    "published": "2026-12-22T02:18:16.000Z",
    "excerpt": "Writing, software, photography, and resume.",
    "pillar": "ai",
-   "score": 6.49,
+   "score": 6.48,
    "signals": {
-    "hn_points": 1153,
-    "hn_comments": 587,
+    "hn_points": 1155,
+    "hn_comments": 588,
     "hn_url": "https://news.ycombinator.com/item?id=51000839"
    },
    "also": []
@@ -599,9 +635,15 @@
    "published": "2026-12-21T17:11:28.000Z",
    "excerpt": "In December 2026, the New York State Department of Financial Services (NYDFS) issued a request for information on consumer-facing agentic AI, examining agent actions and controls, potential consumer harms, and cybersecurity risks. While not a new regulatory r…",
    "pillar": "ai",
-   "score": 6.45,
+   "score": 6.44,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "NYDFS issued a request for information on consumer‑facing agentic AI, examining agent actions, controls, potential consumer harms and cybersecurity risks.",
+    "why": "Should you review your AI governance and risk controls to anticipate similar regulatory inquiries?",
+    "h": "d66163bd535d",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "0ea76d52a5",
@@ -615,7 +657,13 @@
    "pillar": "ai",
    "score": 6.37,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "Snowflake announces the Cortex AI Gateway, a governed MCP tool that provides RBAC and tracing for CoCo, CoWork, Cortex Agents and Automations, enabling a single connection across environments.",
+    "why": "Should you verify how the unified RBAC and tracing capabilities affect your existing access controls and monitoring workflows?",
+    "h": "e45855c156d0",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "ef555ec2a8",
@@ -627,9 +675,15 @@
    "published": "2026-12-21T14:05:00.000Z",
    "excerpt": "As CPUs get AI-specific accelerators, custom accelerators are gaining market share, and AI-assisted programming eases migration to different architectures, can positions of traditional AI and HPC GPUs weaken?",
    "pillar": "ai",
-   "score": 6.33,
+   "score": 6.32,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "The piece discusses how AI‑specific CPU accelerators, custom chips and AI‑assisted programming are challenging Nvidia’s GPU dominance.",
+    "why": "Should you evaluate the readiness of your workloads for non‑GPU accelerators and the tools that simplify moving between architectures?",
+    "h": "96c858ef3e4f",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "6a204b9f7d",
@@ -641,10 +695,10 @@
    "published": "2026-12-22T06:05:14.000Z",
    "excerpt": "",
    "pillar": "ai",
-   "score": 6.32,
+   "score": 6.31,
    "signals": {
-    "hn_points": 1551,
-    "hn_comments": 469,
+    "hn_points": 1560,
+    "hn_comments": 470,
     "hn_url": "https://news.ycombinator.com/item?id=51002442"
    },
    "also": []
@@ -659,9 +713,15 @@
    "published": "2026-12-22T16:41:50.000Z",
    "excerpt": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
    "pillar": "ai",
-   "score": 6.28,
+   "score": 6.27,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "Cognition has released its AI coding agent Devin for iPhone and iPad, letting developers delegate coding tasks, review pull requests, and merge code from their devices.",
+    "why": "Will you need to adapt your development workflow to include mobile AI coding assistance?",
+    "h": "e24f88357f72",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "6c04f1d759",
@@ -673,7 +733,7 @@
    "published": "2026-12-22T15:45:15.000Z",
    "excerpt": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
    "pillar": "ai",
-   "score": 6.21,
+   "score": 6.2,
    "signals": null,
    "also": []
   },
@@ -687,7 +747,7 @@
    "published": "2026-12-21T00:00:00.000Z",
    "excerpt": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
    "pillar": "ai",
-   "score": 6.15,
+   "score": 6.14,
    "signals": null,
    "also": []
   },
@@ -781,20 +841,6 @@
    "also": []
   },
   {
-   "id": "568d67e6a0",
-   "title": "Google admits AI search is making ‘far fewer people’ visit websites",
-   "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-22T13:27:18.000Z",
-   "excerpt": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and spotted by Search Engine Roundtable, Google representatives Vinod Muralidhar and Mike Hansen said...",
-   "pillar": "ai",
-   "score": 6.04,
-   "signals": null,
-   "also": []
-  },
-  {
    "id": "4c0326ab09",
    "title": "2026 in review: The Microsoft Fabric and Power BI stories that defined the year",
    "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/2026-in-review-The-Microsoft-Fabric-and-Power-BI-stories-that/ba-p/5468308",
@@ -809,6 +855,20 @@
    "also": []
   },
   {
+   "id": "568d67e6a0",
+   "title": "Google admits AI search is making ‘far fewer people’ visit websites",
+   "url": "https://www.theverge.com/tech/1060907/google-admits-ai-reducing-search-traffic-websites",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-22T13:27:18.000Z",
+   "excerpt": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and spotted by Search Engine Roundtable, Google representatives Vinod Muralidhar and Mike Hansen said...",
+   "pillar": "ai",
+   "score": 6.03,
+   "signals": null,
+   "also": []
+  },
+  {
    "id": "0fb05fe4c4",
    "title": "Meta Muses can now talk to each other",
    "url": "https://www.theverge.com/tech/1060822/meta-muse-agent-network-shared-spaces",
@@ -818,7 +878,7 @@
    "published": "2026-12-22T10:41:22.000Z",
    "excerpt": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and colleagues, allowing the agents to coordinate in the background and exchange information so both...",
    "pillar": "ai",
-   "score": 5.85,
+   "score": 5.84,
    "signals": null,
    "also": []
   },
@@ -832,7 +892,7 @@
    "published": "2026-12-22T10:00:00.000Z",
    "excerpt": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably:...",
    "pillar": "ai",
-   "score": 5.81,
+   "score": 5.8,
    "signals": null,
    "also": []
   },
@@ -865,20 +925,6 @@
    "also": []
   },
   {
-   "id": "054103a344",
-   "title": "Another AI employee leaves Google over frontier pacing concerns",
-   "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-21T18:13:37.000Z",
-   "excerpt": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
-   "pillar": "ai",
-   "score": 5.74,
-   "signals": null,
-   "also": []
-  },
-  {
    "id": "30d6e65f8f",
    "title": "From data silos to OneLake: Wallenius Wilhelmsen's journey from Databricks and Synapse to Microsoft Fabric",
    "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/From-data-silos-to-OneLake-Wallenius-Wilhelmsen-s-journey-from/ba-p/5468365",
@@ -901,6 +947,20 @@
    "tier": "trade",
    "published": "2026-12-21T18:05:35.000Z",
    "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+   "pillar": "ai",
+   "score": 5.73,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "054103a344",
+   "title": "Another AI employee leaves Google over frontier pacing concerns",
+   "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-21T18:13:37.000Z",
+   "excerpt": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
    "pillar": "ai",
    "score": 5.73,
    "signals": null,
@@ -958,7 +1018,7 @@
    "published": "2026-12-21T13:00:00.000Z",
    "excerpt": "Gartner predicts 40% of agentic AI projects will be canceled by 2027. Here's what's working, what isn't, and what data scientists need to know.",
    "pillar": "ai",
-   "score": 5.54,
+   "score": 5.53,
    "signals": null,
    "also": []
   },
@@ -972,7 +1032,7 @@
    "published": "2026-12-21T13:00:24.000Z",
    "excerpt": "A new report out today from artificial intelligence code security startup CodeAnt AI Inc. details how its researchers gained root access to production servers at AI agent cloud provider Daytona Platforms Inc. by chaining together two vulnerabilities in the op…",
    "pillar": "ai",
-   "score": 5.54,
+   "score": 5.53,
    "signals": null,
    "also": []
   },
@@ -986,7 +1046,7 @@
    "published": "2026-12-21T12:41:21.000Z",
    "excerpt": "Five lessons from 2026 reveal why the future of revenue growth depends less on AI capabilities and more on how organizations make decisions, coordinate execution, and adapt. Throughout 2026, my research explored the impact of AI on sales, revenue operations (…",
    "pillar": "ai",
-   "score": 5.53,
+   "score": 5.52,
    "signals": null,
    "also": []
   },
@@ -1098,7 +1158,7 @@
    "published": "2026-12-21T18:53:11.000Z",
    "excerpt": "In Electronic Design Automation (EDA), physical design largely determines a chip's power, performance, and area (PPA). While some AI-for-EDA approaches tune flow parameters, we ask whether Large Language Model (LLM) agents can design and implement placement and routing algorithms from scratch without existing EDA...",
    "pillar": "ai",
-   "score": 4.97,
+   "score": 4.96,
    "signals": null,
    "also": []
   },
@@ -1154,7 +1214,7 @@
    "published": "2026-12-21T18:23:37.000Z",
    "excerpt": "Passing basic verification covering DRC, LVS, parasitic extraction, and post-layout SPICE simulation is the standard success criterion for LLM-generated analog IC layouts. Yet \"verified\" agent layouts can still fail or degrade severely under layout-dependent and reliability effects. Existing benchmarks miss this...",
    "pillar": "ai",
-   "score": 4.95,
+   "score": 4.94,
    "signals": null,
    "also": []
   },
@@ -1174,14 +1234,13 @@
   }
  ],
  "summaries": {
-  "status": "partial",
-  "tried": 11,
-  "ok": 9,
-  "cached": 0,
-  "rejected": 1,
-  "failed": 1,
-  "error": "Groq rate limit (429); remaining stories keep no summary this run",
-  "model": "openai/gpt-oss-120b",
-  "lastRejected": "aeb6ccc70b: not in source: AI"
+  "status": "ok",
+  "tried": 10,
+  "ok": 10,
+  "cached": 10,
+  "rejected": 0,
+  "failed": 0,
+  "error": null,
+  "model": "openai/gpt-oss-120b"
  }
 }
