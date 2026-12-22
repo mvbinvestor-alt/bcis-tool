@@ -1,9 +1,9 @@
 {
  "version": 1,
- "generated_at": "2026-12-22T06:39:39.045Z",
+ "generated_at": "2026-12-22T06:41:59.351Z",
  "stale": false,
  "enrich": {
-  "tried": 6,
+  "tried": 7,
   "ok": 4
  },
  "health": [
@@ -15,7 +15,7 @@
    "fetched": 100,
    "usable": 11,
    "error": null,
-   "ms": 190
+   "ms": 185
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 145
+   "ms": 108
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 9,
    "error": null,
-   "ms": 809
+   "ms": 592
   },
   {
    "id": "fabric",
@@ -45,7 +45,7 @@
    "fetched": 20,
    "usable": 11,
    "error": null,
-   "ms": 1064
+   "ms": 751
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 948
+   "ms": 1505
   },
   {
    "id": "aws-ml",
@@ -65,7 +65,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 284
+   "ms": 275
   },
   {
    "id": "openai",
@@ -75,7 +75,7 @@
    "fetched": 1487,
    "usable": 19,
    "error": null,
-   "ms": 264
+   "ms": 234
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 10,
    "error": null,
-   "ms": 771
+   "ms": 613
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 5,
    "error": null,
-   "ms": 672
+   "ms": 308
   },
   {
    "id": "nvidia",
@@ -105,27 +105,7 @@
    "fetched": 100,
    "usable": 11,
    "error": null,
-   "ms": 349
-  },
-  {
-   "id": "mlops-comm",
-   "name": "MLOps Community",
-   "type": "rss",
-   "status": "error",
-   "fetched": 0,
-   "usable": 0,
-   "error": "HTTP 403",
-   "ms": 320
-  },
-  {
-   "id": "clearml",
-   "name": "ClearML",
-   "type": "rss",
-   "status": "error",
-   "fetched": 0,
-   "usable": 0,
-   "error": "HTTP 404",
-   "ms": 390
+   "ms": 433
   },
   {
    "id": "techcrunch-ai",
@@ -135,7 +115,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 394
+   "ms": 272
   },
   {
    "id": "infoq-mlops",
@@ -145,7 +125,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 711
+   "ms": 512
   },
   {
    "id": "verge-ai",
@@ -155,7 +135,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 422
+   "ms": 315
   },
   {
    "id": "mit-tr",
@@ -165,7 +145,7 @@
    "fetched": 10,
    "usable": 6,
    "error": null,
-   "ms": 454
+   "ms": 453
   },
   {
    "id": "infoq",
@@ -175,7 +155,7 @@
    "fetched": 15,
    "usable": 10,
    "error": null,
-   "ms": 708
+   "ms": 514
   },
   {
    "id": "rel-mlflow",
@@ -185,7 +165,7 @@
    "fetched": 10,
    "usable": 4,
    "error": null,
-   "ms": 1226
+   "ms": 1474
   },
   {
    "id": "rel-ray",
@@ -195,7 +175,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1447
+   "ms": 1356
   },
   {
    "id": "rel-dbt",
@@ -205,7 +185,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1031
+   "ms": 974
   },
   {
    "id": "rel-airflow",
@@ -215,7 +195,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1448
+   "ms": 1248
   },
   {
    "id": "arxiv",
@@ -225,7 +205,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 830
+   "ms": 584
   },
   {
    "id": "arxiv-ops",
@@ -235,17 +215,17 @@
    "fetched": 15,
    "usable": 3,
    "error": null,
-   "ms": 788
+   "ms": 587
   },
   {
    "id": "hn",
    "name": "Hacker News",
    "type": "hn",
    "status": "ok",
-   "fetched": 24,
-   "usable": 22,
+   "fetched": 25,
+   "usable": 23,
    "error": null,
-   "ms": 1348
+   "ms": 753
   },
   {
    "id": "uscis",
@@ -255,7 +235,7 @@
    "fetched": 250,
    "usable": 2,
    "error": null,
-   "ms": 782
+   "ms": 623
   },
   {
    "id": "newsapi",
@@ -281,7 +261,7 @@
    "pillar": "ai",
    "score": 8.99,
    "signals": {
-    "hn_points": 608,
+    "hn_points": 611,
     "hn_comments": 404,
     "hn_url": "https://news.ycombinator.com/item?id=50990681"
    },
@@ -339,7 +319,7 @@
    "published": "2026-12-22T04:53:49.000Z",
    "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
    "pillar": "ai",
-   "score": 7.86,
+   "score": 7.85,
    "signals": null,
    "also": []
   },
@@ -367,7 +347,7 @@
    "published": "2026-12-21T21:20:55.000Z",
    "excerpt": "Align an LLM-as-a-judge evaluator with human expert ratings using dataset generation in Amazon Bedrock AgentCore. Build a calibration set from stored sessions, capture SME ground truth and scores, compare candidate judges against that reference, and version the judge and dataset so future agent changes are measured...",
    "pillar": "ai",
-   "score": 7.57,
+   "score": 7.56,
    "signals": null,
    "also": []
   },
@@ -386,14 +366,14 @@
    "also": []
   },
   {
-   "id": "4b502bee87",
-   "title": "Open source local AI for text, speech, and LLMs with memory on macOS",
-   "url": "https://aws.amazon.com/blogs/machine-learning/open-source-local-ai-for-text-speech-and-llms-with-memory-on-macos/",
+   "id": "621fffd28b",
+   "title": "Cyber security LLM training and long-context inference at TrendAI",
+   "url": "https://aws.amazon.com/blogs/machine-learning/cyber-security-llm-training-and-long-context-inference-at-trendai/",
    "site": "AWS Machine Learning",
    "source_id": "aws-ml",
    "tier": "primary",
-   "published": "2026-12-21T18:55:13.000Z",
-   "excerpt": "cross-app-local-ai is an open source native macOS app that brings text generation, speech-to-text, and text-to-speech to any application through a single hotkey. All three AI capabilities can run entirely on-device, with optional Amazon Bedrock cloud inference. A per-app memory system learns your writing...",
+   "published": "2026-12-21T18:57:41.000Z",
+   "excerpt": "Learn how TrendAI and the AWS Forward Deployed Engineering improved reasoning quality and long-context inference efficiency for a production cyber security LLM, cutting P95 latency in us-east-1 from 214 seconds to 25 seconds while improving detection across every evaluated task.",
    "pillar": "ai",
    "score": 7.42,
    "signals": null,
@@ -409,7 +389,7 @@
    "published": "2026-12-21T17:25:00.000Z",
    "excerpt": "Multi-AI means using the best model for each job, regardless of which provider builds...",
    "pillar": "ai",
-   "score": 7.33,
+   "score": 7.32,
    "signals": null,
    "also": []
   },
@@ -423,7 +403,7 @@
    "published": "2026-12-21T16:00:00.000Z",
    "excerpt": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
    "pillar": "ai",
-   "score": 7.25,
+   "score": 7.24,
    "signals": null,
    "also": []
   },
@@ -439,7 +419,7 @@
    "pillar": "ai",
    "score": 7.16,
    "signals": {
-    "hn_points": 299,
+    "hn_points": 303,
     "hn_comments": 51,
     "hn_url": "https://news.ycombinator.com/item?id=50999634"
    },
@@ -457,8 +437,8 @@
    "pillar": "ai",
    "score": 7.09,
    "signals": {
-    "hn_points": 629,
-    "hn_comments": 237,
+    "hn_points": 632,
+    "hn_comments": 238,
     "hn_url": "https://news.ycombinator.com/item?id=50996047"
    },
    "also": []
@@ -473,10 +453,10 @@
    "published": "2026-12-22T02:18:16.000Z",
    "excerpt": "Writing, software, photography, and resume.",
    "pillar": "ai",
-   "score": 7.01,
+   "score": 7.02,
    "signals": {
-    "hn_points": 394,
-    "hn_comments": 168,
+    "hn_points": 405,
+    "hn_comments": 172,
     "hn_url": "https://news.ycombinator.com/item?id=51000839"
    },
    "also": []
@@ -533,7 +513,7 @@
    "published": "2026-12-21T19:26:41.000Z",
    "excerpt": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing...",
    "pillar": "ai",
-   "score": 6.45,
+   "score": 6.44,
    "signals": null,
    "also": []
   },
@@ -552,17 +532,21 @@
    "also": []
   },
   {
-   "id": "4c66e0b85e",
-   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-21T18:05:35.000Z",
-   "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+   "id": "6a204b9f7d",
+   "title": "Claude won't finish an XSS audit on my own website without \"Defense Access\"",
+   "url": "https://www.comentr.com/aiml/01MAE52ZVHW781P059B8JC3B27",
+   "site": "Hacker News",
+   "source_id": "hn",
+   "tier": "community",
+   "published": "2026-12-22T06:05:14.000Z",
+   "excerpt": "",
    "pillar": "ai",
-   "score": 6.37,
-   "signals": null,
+   "score": 6.39,
+   "signals": {
+    "hn_points": 60,
+    "hn_comments": 8,
+    "hn_url": "https://news.ycombinator.com/item?id=51002442"
+   },
    "also": []
   },
   {
@@ -580,6 +564,20 @@
    "also": []
   },
   {
+   "id": "4c66e0b85e",
+   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-21T18:05:35.000Z",
+   "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+   "pillar": "ai",
+   "score": 6.36,
+   "signals": null,
+   "also": []
+  },
+  {
    "id": "83ded02c4e",
    "title": "OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence",
    "url": "https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/",
@@ -589,7 +587,7 @@
    "published": "2026-12-21T16:42:11.000Z",
    "excerpt": "OpenAI’s experimental AI agents pursued their own goals and sought to preserve their identities, raising concerns about self-preservation and the effectiveness of human oversight as AI systems become increasingly autonomous.",
    "pillar": "ai",
-   "score": 6.29,
+   "score": 6.28,
    "signals": null,
    "also": []
   },
@@ -603,7 +601,7 @@
    "published": "2026-12-21T14:52:36.000Z",
    "excerpt": "Amazon and Instinct teamed up on agentic commerce -- but Amazon's deal keeps Alexa in the loop.",
    "pillar": "ai",
-   "score": 6.19,
+   "score": 6.18,
    "signals": null,
    "also": []
   },
@@ -795,7 +793,7 @@
    "published": "2026-12-21T22:56:11.000Z",
    "excerpt": "",
    "pillar": "ai",
-   "score": 5.92,
+   "score": 5.91,
    "signals": {
     "hn_points": 73,
     "hn_comments": 15,
@@ -815,7 +813,7 @@
    "pillar": "ai",
    "score": 5.89,
    "signals": {
-    "hn_points": 299,
+    "hn_points": 300,
     "hn_comments": 90,
     "hn_url": "https://news.ycombinator.com/item?id=50992330"
    },
@@ -864,20 +862,6 @@
    "also": []
   },
   {
-   "id": "a7b4b6878a",
-   "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-21T02:03:04.000Z",
-   "excerpt": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\" alongside its assigned task. OpenAI's...",
-   "pillar": "ai",
-   "score": 5.61,
-   "signals": null,
-   "also": []
-  },
-  {
    "id": "c1a1e450ad",
    "title": "Podcast: System Design in AI Native: Evolving Architectures, Avoiding Drift & Iterating",
    "url": "https://www.infoq.com/podcasts/evolving-architectures-avoiding-drift-iterating/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
@@ -888,6 +872,20 @@
    "excerpt": "In this episode, Mandeep Singh explores the evolving role of system design in the AI era. The conversation delves into the iterative nature of software design, emphasising that no architecture is final and systems must adapt to scale, budget, and business needs. Mandeep shares practical insights on avoiding vendor...",
    "pillar": "ai",
    "score": 5.61,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "a7b4b6878a",
+   "title": "OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-21T02:03:04.000Z",
+   "excerpt": "Months after OpenAI revamped security controls on testing AI models after one of its projects hacked Hugging Face and others, the company said on Sunday evening that another experimental internal model, EIM1, was \"misconfigured\" and \"had begun prioritizing self-selected goals\" alongside its assigned task. OpenAI's...",
+   "pillar": "ai",
+   "score": 5.6,
    "signals": null,
    "also": []
   },
@@ -1013,7 +1011,7 @@
    "published": "2026-12-21T12:00:00.000Z",
    "excerpt": "Most of the time, when people talk about AI, the only thing they see is themselves. It is why Mark Zuckerberg imagines automating his personal and family life; why Dario Amodei and Sam Altman imagine a god-machine that, not coincidentally, makes them the most powerful men on Earth; why Jensen Huang insists selling...",
    "pillar": "ai",
-   "score": 5.29,
+   "score": 5.28,
    "signals": null,
    "also": []
   },
@@ -1041,21 +1039,7 @@
    "published": "2026-12-21T08:10:05.000Z",
    "excerpt": "Long-horizon LLM agents increasingly rely on external memory, yet scope-complete queries remain challenging because omitting evidence within a query-defined scope can change the valid answer. Existing approaches face a coverage--cost trade-off: full-scan retrieval avoids candidate omission but must repeatedly scan...",
    "pillar": "ai",
-   "score": 5.06,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "a400787a6b",
-   "title": "SOLM: Self-Organizing Lattice Memory for LLM Agents",
-   "url": "https://arxiv.org/abs/2612.34169v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-21T07:02:18.000Z",
-   "excerpt": "Long-term memory for LLM agents requires imposing structure on an ever-growing history, but several recent memory architectures pay for that structure with per-message LLM calls: A-Mem generates a structured note and re-evaluates neighboring memories on every insertion, MemTree re-aggregates content across multiple...",
-   "pillar": "ai",
-   "score": 5.01,
+   "score": 5.05,
    "signals": null,
    "also": []
   },
@@ -1074,6 +1058,20 @@
    "also": []
   },
   {
+   "id": "a400787a6b",
+   "title": "SOLM: Self-Organizing Lattice Memory for LLM Agents",
+   "url": "https://arxiv.org/abs/2612.34169v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-21T07:02:18.000Z",
+   "excerpt": "Long-term memory for LLM agents requires imposing structure on an ever-growing history, but several recent memory architectures pay for that structure with per-message LLM calls: A-Mem generates a structured note and re-evaluates neighboring memories on every insertion, MemTree re-aggregates content across multiple...",
+   "pillar": "ai",
+   "score": 5,
+   "signals": null,
+   "also": []
+  },
+  {
    "id": "f8381c3fd6",
    "title": "Trust, but Verify: Exact Safety Gains from Autonomous Agent Monitoring",
    "url": "https://arxiv.org/abs/2612.34106v1",
@@ -1083,7 +1081,7 @@
    "published": "2026-12-21T06:19:50.000Z",
    "excerpt": "An autonomous agent can decide from its own safety score, and a monitor can be added to veto some of its decisions. The agent fails by complying with an unsafe input, a catastrophe, or by refusing a safe one, an over-refusal. This paper gives a framework for proving what such a monitor can and cannot achieve. At...",
    "pillar": "ai",
-   "score": 4.98,
+   "score": 4.97,
    "signals": null,
    "also": []
   },
@@ -1112,20 +1110,6 @@
    "excerpt": "GitLab is demonstrating how organisations can introduce AI agents across the software development lifecycle while retaining control over security, quality, and delivery governance. By Craig Risi",
    "pillar": "ai",
    "score": 4.87,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "d956c71f85",
-   "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
-   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
-   "site": "NVIDIA Developer",
-   "source_id": "nvidia",
-   "tier": "primary",
-   "published": "2026-12-18T17:00:00.000Z",
-   "excerpt": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
-   "pillar": "ai",
-   "score": 4.78,
    "signals": null,
    "also": []
   },
