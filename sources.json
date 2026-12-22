@@ -3,7 +3,8 @@
   "settings": {
     "maxAgeHours": 168,
     "maxItems": 60,
-    "perSourceCap": 6,
+    "perSourceCap": 4,
+    "reserve": { "research": 6 },
     "enrichTop": 12
   },
   "tierWeight": { "primary": 3, "trade": 2, "release": 2, "community": 1.5, "research": 1.2 },
@@ -17,7 +18,7 @@
     "ai": "\\b(ai|llms?|gpt|agentic|agents?|mlops|llmops|machine learning|deep learning|genai|generative|foundation models?|inference|fine-?tun\\w*|rag|copilot|claude|gemini|openai|anthropic|model (serving|deployment|monitoring|evaluation)|evals?)\\b",
     "data": "\\b(data (platform|lakehouse|warehouse|pipeline|governance|quality|engineering|migration|mesh|catalog|contracts?)|lakehouse|snowflake|databricks|fabric|power bi|tableau|dbt|airflow|spark|iceberg|delta lake|etl|migrat\\w+)\\b",
     "leadership": "\\b(ownership|governance|accountab\\w+|roi|in production|operating model|vendor|contracts?|adoption|change management|responsible ai|compliance|ai act|regulat\\w+|cio|cto|cdo)\\b",
-    "immigration": "\\b(h-?1b|green card|uscis|stem opt|opt|visas?|work permit|immigration)\\b",
+    "immigration": "\\b(h-?1b|green card|uscis|stem opt|opt|visas?|work permit|employment authorization|work authorization|adjustment of status|naturaliz\\w+|immigration)\\b",
     "firstgen": "\\b(first-?gen\\w*|first generation|reskill\\w*|upskill\\w*|mentor\\w*)\\b"
   },
   "sources": [
@@ -31,10 +32,11 @@
     { "id": "gai",        "name": "Google AI",            "type": "rss", "tier": "primary", "url": "https://blog.google/technology/ai/rss/" },
     { "id": "deepmind",   "name": "Google DeepMind",      "type": "rss", "tier": "primary", "url": "https://deepmind.google/blog/rss.xml" },
     { "id": "nvidia",     "name": "NVIDIA Developer",     "type": "rss", "tier": "primary", "url": "https://developer.nvidia.com/blog/feed/" },
-    { "id": "mlops-comm", "name": "MLOps Community",      "type": "rss", "tier": "primary", "url": "https://mlops.community/feed/" },
+    { "id": "mlops-comm", "name": "MLOps Community", "type": "rss", "tier": "primary", "url": "https://mlopscommunity.substack.com/feed" },
+    { "id": "clearml",    "name": "ClearML",          "type": "rss", "tier": "primary", "url": "https://clear.ml/feed" },
 
     { "id": "techcrunch-ai", "name": "TechCrunch",        "type": "rss", "tier": "trade", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
-    { "id": "venturebeat",   "name": "VentureBeat",       "type": "rss", "tier": "trade", "url": "https://venturebeat.com/category/ai/feed/" },
+    { "id": "infoq-mlops", "name": "InfoQ MLOps",     "type": "rss", "tier": "trade", "url": "https://feed.infoq.com/mlops/" },
     { "id": "verge-ai",      "name": "The Verge",         "type": "rss", "tier": "trade", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
     { "id": "mit-tr",        "name": "MIT Technology Review", "type": "rss", "tier": "trade", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed" },
     { "id": "infoq",         "name": "InfoQ",             "type": "rss", "tier": "trade", "url": "https://feed.infoq.com/ai-ml-data-eng/" },
@@ -47,10 +49,15 @@
     { "id": "arxiv", "name": "arXiv", "type": "rss", "tier": "research", "maxAgeHours": 72, "maxKeep": 5,
       "url": "http://export.arxiv.org/api/query?search_query=cat:cs.LG+OR+cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40" },
 
+    { "id": "arxiv-ops", "name": "arXiv (MLOps)", "type": "rss", "tier": "research", "maxAgeHours": 240, "maxKeep": 4, "all": true,
+      "url": "http://export.arxiv.org/api/query?search_query=all:MLOps+OR+all:LLMOps+OR+all:%22model+deployment%22+OR+all:%22ML+pipelines%22&sortBy=submittedDate&sortOrder=descending&max_results=15" },
+
     { "id": "hn", "name": "Hacker News", "type": "hn", "tier": "community", "maxKeep": 10, "minPoints": 60,
       "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50" },
 
-    { "id": "uscis", "name": "USCIS", "type": "rss", "tier": "primary", "forcePillar": "immigration", "all": true,
+    { "id": "uscis", "name": "USCIS", "type": "rss", "tier": "primary", "forcePillar": "immigration",
+      "require": "\\b(h-?1b|stem opt|opt|visas?|green card|work permit|employment authorization|work authorization|adjustment of status|naturaliz\\w+|ead|asylum|refugee|public charge|fee rule|travel ban|immigrant\\w*|i-\\d{3}[a-z]?)\\b",
+      "titleExclude": "\b(sentenced|smuggling|indicted|arrested|convicted|pleads? guilty|fraud scheme)\b",
       "url": "https://www.uscis.gov/news/rss-feed/59144" },
 
     { "id": "newsapi", "name": "NewsAPI", "type": "newsapi", "tier": "trade", "maxKeep": 8,

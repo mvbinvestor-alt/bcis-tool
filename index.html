@@ -157,6 +157,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <button class="pill" onclick="filterNews('global',this)">◬ Global</button>
     <button class="pill" onclick="filterNews('immigration',this)">🛂 Immigration</button>
     <button class="pill" onclick="filterNews('firstgen',this)">◇ First Gen</button>
+    <button class="pill" onclick="filterNews('__papers',this)">📄 Papers</button>
     <button class="pill" id="savedPill" onclick="filterNews('__saved',this)">★ Saved</button>
   </div>
 
@@ -1345,8 +1346,10 @@ function visibleNews(){
   if(newsFilter==='__saved') return savedNews();
   const hrs = newsTimeframe==='today' ? 36 : 168;
   const cutoff = Date.now() - hrs*3600000;
-  let list = allNewsItems.filter(n => !n.fromServer || !n.ts || n.ts >= cutoff);
-  if(newsFilter) list = list.filter(n=>n.pillar===newsFilter);
+  const wk = newsFilter==='__papers';
+  let list = allNewsItems.filter(n => !n.fromServer || !n.ts || n.ts >= (wk ? Date.now()-240*3600000 : cutoff));
+  if(wk) list = list.filter(n=>n.tier==='research');
+  else if(newsFilter) list = list.filter(n=>n.pillar===newsFilter);
   return list;
 }
 
@@ -1650,7 +1653,7 @@ function renderNewsGrid() {
   const sp = document.getElementById('savedPill'); if(sp) sp.textContent = '★ Saved ('+savedNews().length+')';
   const filtered = visibleNews();
   if(!filtered.length){
-    const msg = newsFilter==='__saved' ? 'Nothing saved yet. Tap ☆ Save on a story.' : feedUsed ? 'No stories for this filter and timeframe. Try This Week, or ALL.' : 'No stories loaded. See the notice above for why.';
+    const msg = newsFilter==='__saved' ? 'Nothing saved yet. Tap ☆ Save on a story.' : newsFilter==='__papers' ? 'No papers in the feed right now.' : feedUsed ? 'No stories for this filter and timeframe. Try This Week, or ALL.' : 'No stories loaded. See the notice above for why.';
     grid.innerHTML='<div style="text-align:center;padding:30px;font-size:12px;color:var(--dim);font-family:monospace">'+msg+'</div>'; return;
   }
   grid.innerHTML = filtered.map((item,i)=>{

@@ -184,7 +184,8 @@ export function rank(rawItems, cfg, now = Date.now()) {
     const corroborators = Math.max(0, outlets.size - 1);
     const also = c.members.filter(m => m !== r && m.sourceType !== 'hn' && hostOf(m.url) !== hostOf(r.url))
       .map(m => ({ site: m.site, url: m.url })).slice(0, 4);
-    const cl = r.forcePillar ? { pillar: r.forcePillar, relevance: 3 } : classify(r.title + ' ' + r.excerpt, pillarRes);
+    const cl = classify(r.title + ' ' + r.excerpt, pillarRes);
+    if (r.forcePillar) { cl.pillar = r.forcePillar; cl.relevance = 3; }
     if (!r.all && cl.relevance < 0.75) continue;
     const ageH = r.ts ? Math.max(0, (now - r.ts) / 3.6e6) : 48;
     const recency = 3 * Math.exp(-ageH / 36);
@@ -206,6 +207,19 @@ export function rank(rawItems, cfg, now = Date.now()) {
     if (per[it.source_id] <= cap) kept.push(it);
     if (kept.length >= cfg.settings.maxItems) break;
   }
+  // Keep a minimum number of items per tier (papers) so they are not crowded out.
+  for (const [tier, want] of Object.entries((cfg.settings && cfg.settings.reserve) || {})) {
+    const have = kept.filter(i => i.tier === tier).length;
+    if (have >= want) continue;
+    const extra = out.filter(i => i.tier === tier && !kept.includes(i)).slice(0, want - have);
+    for (const e of extra) {
+      let idx = -1;
+      for (let k = kept.length - 1; k >= 0; k--) if (kept[k].tier !== tier) { idx = k; break; }
+      if (idx < 0) break;
+      kept.splice(idx, 1, e);
+    }
+  }
+  kept.sort((a, b) => b.score - a.score);
   return kept;
 }
 
@@ -223,6 +237,7 @@ export async function collect(cfg, now = Date.now()) {
       const items = await readSource(src);
       h.fetched = items.length;
       const srcEx = src.titleExclude ? new RegExp(src.titleExclude, 'i') : null;
+      const reqRe = src.require ? new RegExp(src.require, 'i') : null;
       const maxAge = (src.maxAgeHours || settings.maxAgeHours || 168) * 3.6e6;
       if (src.maxKeep) cfg._caps[src.id] = src.maxKeep;
       for (const i of items) {
@@ -230,6 +245,7 @@ export async function collect(cfg, now = Date.now()) {
         if (isBlocked(i.url, cfg.blockDomains || [])) continue;
         if (titleEx && titleEx.test(i.title)) continue;
         if (srcEx && srcEx.test(i.title)) continue;
+        if (reqRe && !reqRe.test(i.title + ' ' + (i.excerpt || ''))) continue;
         const ts = i.published ? Date.parse(i.published) : null;
         if (ts && now - ts > maxAge) continue;
         if (ts && ts - now > 36 * 3.6e6) continue;
