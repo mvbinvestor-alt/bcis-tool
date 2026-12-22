@@ -57,7 +57,7 @@
 
     { "id": "uscis", "name": "USCIS", "type": "rss", "tier": "primary", "forcePillar": "immigration",
       "require": "\\b(h-?1b|stem opt|opt|visas?|green card|work permit|employment authorization|work authorization|adjustment of status|naturaliz\\w+|ead|asylum|refugee|public charge|fee rule|travel ban|immigrant\\w*|i-\\d{3}[a-z]?)\\b",
-      "titleExclude": "\b(sentenced|smuggling|indicted|arrested|convicted|pleads? guilty|fraud scheme)\b",
+      "titleExclude": "\\b(sentenced|smuggling|indicted|arrested|convicted|pleads? guilty|fraud scheme|terrorist|removal court|charged|charges|department of justice)\\b",
       "url": "https://www.uscis.gov/news/rss-feed/59144" },
 
     { "id": "newsapi", "name": "NewsAPI", "type": "newsapi", "tier": "trade", "maxKeep": 8,

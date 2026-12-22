@@ -224,6 +224,16 @@ export function rank(rawItems, cfg, now = Date.now()) {
 }
 
 // ---------- main ----------
+// Catches a classic JSON mistake: "\b" written with one backslash becomes a control character and silently matches nothing.
+export function checkConfig(cfg) {
+  const bad = [];
+  const chk = (label, v) => { if (typeof v === 'string' && /[\x00-\x1f]/.test(v)) bad.push(label); };
+  chk('titleExclude', cfg.titleExclude);
+  for (const [k, v] of Object.entries(cfg.pillars || {})) chk('pillars.' + k, v);
+  for (const src of cfg.sources || []) { chk(src.id + '.titleExclude', src.titleExclude); chk(src.id + '.require', src.require); }
+  if (bad.length) throw new Error('sources.json has a control character in a pattern (use \\\\b, not \\b): ' + bad.join(', '));
+}
+
 export async function collect(cfg, now = Date.now()) {
   const settings = cfg.settings || {};
   const titleEx = cfg.titleExclude ? new RegExp(cfg.titleExclude, 'i') : null;
@@ -278,6 +288,7 @@ async function main() {
   const srcFile = path.resolve(arg('--sources', path.join(root, 'sources.json')));
   const outFile = path.resolve(arg('--out', path.join(root, 'news.json')));
   const cfg = JSON.parse(await fs.readFile(srcFile, 'utf8'));
+  checkConfig(cfg);
   const now = Date.now();
   const res = await collect(cfg, now);
 
