@@ -2,7 +2,9 @@
 // Any summary that adds a number or a name not in that text is dropped. Failure never breaks the feed.
 import crypto from 'node:crypto';
 
-const MODEL = process.env.GROQ_MODEL || 'llama-3.3-70b-versatile';
+// llama-3.3-70b-versatile was shut down on Groq's free/developer tier on 16 Aug 2026; gpt-oss is Groq's recommended replacement.
+const MODELS = (process.env.GROQ_MODEL || 'openai/gpt-oss-120b,openai/gpt-oss-20b').split(',').map(x => x.trim()).filter(Boolean);
+let MODEL = MODELS[0];
 const BASE = (process.env.GROQ_BASE_URL || 'https://api.groq.com/openai/v1').replace(/\/$/, '');
 
 export function sourceHash(it) {
@@ -49,23 +51,37 @@ Return JSON: {"what": "...", "why": "..."}.
 "why": one plain sentence, under 200 characters, no numbers, saying what a person running data or AI delivery might want to check or watch because of it. Phrase it as a question or a thing to check, not as a verdict.
 No hype words, no "game-changer", no "landscape", no "leverage".`;
 
-async function callGroq(key, it, fetchImpl, timeoutMs) {
+async function post(key, model, it, fetchImpl, timeoutMs, strict) {
   const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), timeoutMs);
   try {
-    const r = await fetchImpl(BASE + '/chat/completions', {
-      method: 'POST', signal: ctl.signal,
-      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key },
-      body: JSON.stringify({ model: MODEL, temperature: 0.2, max_tokens: 220, response_format: { type: 'json_object' },
-        messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: `TITLE: ${it.title}\nEXCERPT: ${it.excerpt}` }] }),
-    });
+    const body = { model, temperature: 0.2, max_tokens: 900,
+      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: `TITLE: ${it.title}\nEXCERPT: ${it.excerpt}` }] };
+    if (strict) { body.response_format = { type: 'json_object' }; body.reasoning_effort = 'low'; }
+    const r = await fetchImpl(BASE + '/chat/completions', { method: 'POST', signal: ctl.signal,
+      headers: { 'content-type': 'application/json', authorization: 'Bearer ' + key }, body: JSON.stringify(body) });
     if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
     const j = await r.json();
-    return JSON.parse(j.choices[0].message.content);
+    const text = String(j.choices[0].message.content || '');
+    try { return JSON.parse(text); } catch { const m = text.match(/\{[\s\S]*\}/); return JSON.parse(m ? m[0] : text); }
   } finally { clearTimeout(t); }
 }
 
+// Tries the current model; a 400 retries once without JSON mode / reasoning settings; a 404 (model gone) moves to the next model.
+async function callGroq(key, it, fetchImpl, timeoutMs) {
+  let lastErr;
+  for (const model of [MODEL, ...MODELS.filter(m => m !== MODEL)]) {
+    try {
+      let out;
+      try { out = await post(key, model, it, fetchImpl, timeoutMs, true); }
+      catch (e) { if (e.status === 400) out = await post(key, model, it, fetchImpl, timeoutMs, false); else throw e; }
+      MODEL = model; return out;
+    } catch (e) { lastErr = e; if (e.status !== 404 && e.status !== 400) throw e; }
+  }
+  throw lastErr;
+}
+
 export async function summarizeItems(items, { key, prevItems = [], max = 20, fetchImpl = fetch, timeoutMs = 20000, delayMs = 250 } = {}) {
-  const stat = { status: 'skipped', tried: 0, ok: 0, cached: 0, rejected: 0, failed: 0, error: null, model: MODEL };
+  const stat = { status: 'skipped', tried: 0, ok: 0, cached: 0, rejected: 0, failed: 0, error: null, model: null };
   if (!key) { stat.error = 'no GROQ_API_KEY secret set'; return stat; }
   const prev = new Map(prevItems.filter(p => p.summary && p.summary.h).map(p => [p.url, p.summary]));
   stat.status = 'ok';
@@ -89,6 +105,7 @@ export async function summarizeItems(items, { key, prevItems = [], max = 20, fet
     }
     if (delayMs) await new Promise(r => setTimeout(r, delayMs));
   }
-  if (stat.status === 'ok' && stat.failed && !stat.ok && !stat.cached) stat.status = 'error';
+  stat.model = MODEL;
+  if (stat.status === 'ok' && stat.failed && !stat.ok && !stat.cached) { stat.status = 'error'; if (/404/.test(stat.error || '')) stat.error += ' (Groq does not know the model; check console.groq.com/docs/models)'; }
   return stat;
 }
