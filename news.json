@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-22T19:17:11.279Z",
+ "generated_at": "2026-12-22T19:25:18.785Z",
  "stale": false,
  "enrich": {
   "tried": 5,
@@ -15,7 +15,7 @@
    "fetched": 100,
    "usable": 9,
    "error": null,
-   "ms": 178
+   "ms": 121
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 129
+   "ms": 90
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 8,
    "error": null,
-   "ms": 647
+   "ms": 696
   },
   {
    "id": "fabric",
@@ -45,7 +45,7 @@
    "fetched": 20,
    "usable": 9,
    "error": null,
-   "ms": 1124
+   "ms": 1166
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 1585
+   "ms": 832
   },
   {
    "id": "aws-ml",
@@ -65,7 +65,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 226
+   "ms": 156
   },
   {
    "id": "openai",
@@ -75,7 +75,7 @@
    "fetched": 1489,
    "usable": 18,
    "error": null,
-   "ms": 212
+   "ms": 210
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 6,
    "error": null,
-   "ms": 671
+   "ms": 647
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 3,
    "error": null,
-   "ms": 345
+   "ms": 217
   },
   {
    "id": "nvidia",
@@ -105,7 +105,7 @@
    "fetched": 100,
    "usable": 9,
    "error": null,
-   "ms": 326
+   "ms": 640
   },
   {
    "id": "techcrunch-ai",
@@ -115,7 +115,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 277
+   "ms": 284
   },
   {
    "id": "infoq-mlops",
@@ -125,7 +125,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 556
+   "ms": 674
   },
   {
    "id": "verge-ai",
@@ -135,7 +135,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 390
+   "ms": 410
   },
   {
    "id": "mit-tr",
@@ -145,7 +145,7 @@
    "fetched": 10,
    "usable": 6,
    "error": null,
-   "ms": 425
+   "ms": 444
   },
   {
    "id": "infoq",
@@ -155,7 +155,7 @@
    "fetched": 14,
    "usable": 10,
    "error": null,
-   "ms": 561
+   "ms": 677
   },
   {
    "id": "rel-mlflow",
@@ -165,7 +165,7 @@
    "fetched": 10,
    "usable": 4,
    "error": null,
-   "ms": 1394
+   "ms": 1247
   },
   {
    "id": "rel-ray",
@@ -175,7 +175,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 2058
+   "ms": 1602
   },
   {
    "id": "rel-dbt",
@@ -185,7 +185,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1156
+   "ms": 627
   },
   {
    "id": "rel-airflow",
@@ -195,7 +195,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1276
+   "ms": 2396
   },
   {
    "id": "arxiv",
@@ -205,7 +205,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 1640
+   "ms": 644
   },
   {
    "id": "arxiv-ops",
@@ -215,17 +215,17 @@
    "fetched": 15,
    "usable": 5,
    "error": null,
-   "ms": 1230
+   "ms": 636
   },
   {
    "id": "hn",
    "name": "Hacker News",
    "type": "hn",
    "status": "ok",
-   "fetched": 15,
-   "usable": 14,
+   "fetched": 18,
+   "usable": 17,
    "error": null,
-   "ms": 1127
+   "ms": 759
   },
   {
    "id": "uscis",
@@ -235,7 +235,7 @@
    "fetched": 250,
    "usable": 2,
    "error": null,
-   "ms": 678
+   "ms": 621
   },
   {
    "id": "newsapi",
@@ -245,7 +245,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 1816
+   "ms": 835
   }
  ],
  "items": [
@@ -259,7 +259,7 @@
    "published": "2026-12-22T16:48:34.000Z",
    "excerpt": "The migrating-evaluators-to-agentcore skill in Agent Toolkit for AWS migrates your existing custom evaluators to Amazon Bedrock AgentCore Evaluations. It maps each evaluator to a deployment path, generates handlers, packages with AWS CDK, and validates every migration against your original scores.",
    "pillar": "data",
-   "score": 8.8,
+   "score": 8.79,
    "signals": null,
    "also": []
   },
@@ -270,10 +270,10 @@
    "site": "MLflow releases",
    "source_id": "rel-mlflow",
    "tier": "release",
-   "published": "2026-12-22T18:54:12.000Z",
+   "published": "2026-12-22T19:22:06.000Z",
    "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
    "pillar": "ai",
-   "score": 7.97,
+   "score": 8,
    "signals": null,
    "also": []
   },
@@ -287,7 +287,7 @@
    "published": "2026-12-22T14:02:46.000Z",
    "excerpt": "An early assessment of Google DeepMind’s built-in security oversight agent.",
    "pillar": "ai",
-   "score": 7.84,
+   "score": 7.83,
    "signals": null,
    "also": []
   },
@@ -329,7 +329,7 @@
    "published": "2026-12-22T19:00:00.000Z",
    "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
    "pillar": "ai",
-   "score": 7.48,
+   "score": 7.47,
    "signals": null,
    "also": []
   },
@@ -343,7 +343,7 @@
    "published": "2026-12-21T17:20:45.000Z",
    "excerpt": "Six AI trends for 2027 backed by 2026 data: agents in production, data readiness, a wider data stack, new data team roles, AI cost and runtime governance.",
    "pillar": "ai",
-   "score": 7.46,
+   "score": 7.45,
    "signals": null,
    "also": []
   },
@@ -371,7 +371,7 @@
    "published": "2026-12-22T00:00:00.000Z",
    "excerpt": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
    "pillar": "ai",
-   "score": 7.01,
+   "score": 7,
    "signals": null,
    "also": []
   },
@@ -387,8 +387,8 @@
    "pillar": "ai",
    "score": 6.9,
    "signals": {
-    "hn_points": 750,
-    "hn_comments": 147,
+    "hn_points": 766,
+    "hn_comments": 153,
     "hn_url": "https://news.ycombinator.com/item?id=51008586"
    },
    "also": []
@@ -403,7 +403,7 @@
    "published": "2026-12-21T21:20:55.000Z",
    "excerpt": "Align an LLM-as-a-judge evaluator with human expert ratings using dataset generation in Amazon Bedrock AgentCore. Build a calibration set from stored sessions, capture SME ground truth and scores, compare candidate judges against that reference, and version the judge and dataset so future agent changes are measured...",
    "pillar": "ai",
-   "score": 6.88,
+   "score": 6.87,
    "signals": null,
    "also": []
   },
@@ -419,8 +419,8 @@
    "pillar": "ai",
    "score": 6.83,
    "signals": {
-    "hn_points": 400,
-    "hn_comments": 200,
+    "hn_points": 412,
+    "hn_comments": 203,
     "hn_url": "https://news.ycombinator.com/item?id=51009951"
    },
    "also": []
@@ -435,7 +435,7 @@
    "published": "2026-12-21T19:58:28.000Z",
    "excerpt": "Claude Opus 5.6 and Claude Sonnet 5.6 are now available on Amazon Bedrock and Claude Platform on AWS. Learn what's new in each model, how the two work together, and how to start building with them on Amazon Bedrock.",
    "pillar": "ai",
-   "score": 6.82,
+   "score": 6.81,
    "signals": null,
    "also": []
   },
@@ -449,7 +449,7 @@
    "published": "2026-12-22T13:00:00.000Z",
    "excerpt": "AWS released harness optimization for Strands Evals, a feature that automatically tunes agent harness settings and prompts to maximize a target objective subject to constraints. By applying the optimizer on a baseline agent, AWS showed it improved pass rate and token usage on τ²-bench telecom and other benchmarks....",
    "pillar": "ai",
-   "score": 6.77,
+   "score": 6.76,
    "signals": null,
    "also": []
   },
@@ -477,7 +477,7 @@
    "published": "2026-12-21T16:00:00.000Z",
    "excerpt": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
    "pillar": "ai",
-   "score": 6.66,
+   "score": 6.65,
    "signals": null,
    "also": []
   },
@@ -491,10 +491,10 @@
    "published": "2026-12-22T17:56:45.000Z",
    "excerpt": "52.0% translated/ported OSS, 18.3% re-implemented code, Coq logic & x86 specs, 20.4% AI proof scripts (5.8% net-new), and 0.003% literal overlap vs 68 repos.",
    "pillar": "ai",
-   "score": 6.61,
+   "score": 6.62,
    "signals": {
-    "hn_points": 159,
-    "hn_comments": 62,
+    "hn_points": 169,
+    "hn_comments": 64,
     "hn_url": "https://news.ycombinator.com/item?id=51010508"
    },
    "also": []
@@ -509,7 +509,7 @@
    "published": "2026-12-21T14:00:00.000Z",
    "excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
    "pillar": "ai",
-   "score": 6.58,
+   "score": 6.57,
    "signals": null,
    "also": []
   },
@@ -523,23 +523,23 @@
    "published": "2026-12-22T02:18:16.000Z",
    "excerpt": "Writing, software, photography, and resume.",
    "pillar": "ai",
-   "score": 6.5,
+   "score": 6.49,
    "signals": {
-    "hn_points": 1148,
-    "hn_comments": 581,
+    "hn_points": 1150,
+    "hn_comments": 585,
     "hn_url": "https://news.ycombinator.com/item?id=51000839"
    },
    "also": []
   },
   {
-   "id": "533b76cf7e",
-   "title": "Building An AI Governance Council? Start With These Five Questions",
-   "url": "https://www.forrester.com/blogs/building-an-ai-governance-council-start-with-these-five-questions/",
+   "id": "e0584a6348",
+   "title": "Building An AI Governance Council? Start With These 5 Questions",
+   "url": "https://www.forrester.com/blogs/building-an-ai-governance-council-start-with-these-5-questions/",
    "site": "Forrester.com",
    "source_id": "newsapi",
    "tier": "trade",
    "published": "2026-12-21T17:11:28.000Z",
-   "excerpt": "In December 2026, the New York State Department of Financial Services issued a request for information on consumer-facing agentic AI, examining agent actions and controls, potential consumer harms, and cybersecurity risks. While not a new regulatory requireme…",
+   "excerpt": "In December 2026, the New York State Department of Financial Services (NYDFS) issued a request for information on consumer-facing agentic AI, examining agent actions and controls, potential consumer harms, and cybersecurity risks. While not a new regulatory r…",
    "pillar": "ai",
    "score": 6.45,
    "signals": null,
@@ -555,7 +555,7 @@
    "published": "2026-12-21T08:00:00.000Z",
    "excerpt": "Cortex AI Gateway brings governed MCP tools to CoCo, CoWork, Cortex Agents and Automations. Connect once, use everywhere with RBAC and tracing.",
    "pillar": "ai",
-   "score": 6.38,
+   "score": 6.37,
    "signals": null,
    "also": []
   },
@@ -583,10 +583,10 @@
    "published": "2026-12-22T06:05:14.000Z",
    "excerpt": "",
    "pillar": "ai",
-   "score": 6.33,
+   "score": 6.32,
    "signals": {
-    "hn_points": 1544,
-    "hn_comments": 464,
+    "hn_points": 1549,
+    "hn_comments": 469,
     "hn_url": "https://news.ycombinator.com/item?id=51002442"
    },
    "also": []
@@ -601,7 +601,7 @@
    "published": "2026-12-22T16:41:50.000Z",
    "excerpt": "Developers can now delegate coding tasks, review pull requests, and merge code without having to sit down at their computers.",
    "pillar": "ai",
-   "score": 6.29,
+   "score": 6.28,
    "signals": null,
    "also": []
   },
@@ -615,7 +615,7 @@
    "published": "2026-12-22T15:45:15.000Z",
    "excerpt": "Meta's vision for the future of social networking involves your AI agent making connections with those of your friends and family.",
    "pillar": "ai",
-   "score": 6.22,
+   "score": 6.21,
    "signals": null,
    "also": []
   },
@@ -695,6 +695,20 @@
    ]
   },
   {
+   "id": "c9427c0f91",
+   "title": "Snowflake and Core42 Explore Sovereign Data Solutions in the UAE",
+   "url": "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-core42-sovereign-ai-uae",
+   "site": "Snowflake",
+   "source_id": "snowflake",
+   "tier": "primary",
+   "published": "2026-12-16T08:00:00.000Z",
+   "excerpt": "Snowflake and Core42 sign an MoU to explore a sovereign offering of Snowflake's AI Data Cloud for UAE government entities and regulated industries.",
+   "pillar": "data",
+   "score": 6.04,
+   "signals": null,
+   "also": []
+  },
+  {
    "id": "0d16c72707",
    "title": "MLflow 3.19.0",
    "url": "https://github.com/mlflow/mlflow/releases/tag/v3.19.0",
@@ -704,7 +718,7 @@
    "published": "2026-12-21T05:24:01.000Z",
    "excerpt": "3.19.0 (2026-12-21) MLflow 3.19.0 helps you investigate agent failures, find relevant traces, and turn production examples into regression tests. Major New Features Run Issue Detection from Python : Start an experimental issue detection run from a notebook or job, then inspect its progress and trace evidence. A...",
    "pillar": "ai",
-   "score": 6.05,
+   "score": 6.04,
    "signals": null,
    "also": []
   },
@@ -718,20 +732,6 @@
    "published": "2026-12-22T13:27:18.000Z",
    "excerpt": "Google has acknowledged that AI search features are actively reducing traffic to the publishers and websites they're sourcing information from. In a now-deleted Google Cloud blog post, published on December 15th and spotted by Search Engine Roundtable, Google representatives Vinod Muralidhar and Mike Hansen said...",
    "pillar": "ai",
-   "score": 6.05,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "c9427c0f91",
-   "title": "Snowflake and Core42 Explore Sovereign Data Solutions in the UAE",
-   "url": "https://www.snowflake.com/content/snowflake-site/global/en/blog/snowflake-core42-sovereign-ai-uae",
-   "site": "Snowflake",
-   "source_id": "snowflake",
-   "tier": "primary",
-   "published": "2026-12-16T08:00:00.000Z",
-   "excerpt": "Snowflake and Core42 sign an MoU to explore a sovereign offering of Snowflake's AI Data Cloud for UAE government entities and regulated industries.",
-   "pillar": "data",
    "score": 6.04,
    "signals": null,
    "also": []
@@ -760,7 +760,7 @@
    "published": "2026-12-22T10:41:22.000Z",
    "excerpt": "Meta has given its Muse agents the ability to communicate and collaborate with each other on shared goals. The newly announced Muse Network lets your personal Muse connect with Muses owned by family, friends, and colleagues, allowing the agents to coordinate in the background and exchange information so both...",
    "pillar": "ai",
-   "score": 5.86,
+   "score": 5.85,
    "signals": null,
    "also": []
   },
@@ -774,7 +774,7 @@
    "published": "2026-12-22T10:00:00.000Z",
    "excerpt": "The first robot designed to perform scientific research all on its own was called Adam. Not exactly an android with a fig leaf, it had three mechanical arms, a centrifuge, and an AI brain loaded with scientific facts. Back in the mid-aughts, asked to study unknown facets of yeast genetics, Adam performed admirably:...",
    "pillar": "ai",
-   "score": 5.82,
+   "score": 5.81,
    "signals": null,
    "also": []
   },
@@ -788,7 +788,7 @@
    "published": "2026-12-21T19:26:41.000Z",
    "excerpt": "This story originally appeared in The Algorithm, our weekly newsletter on AI. To get stories like this in your inbox first, sign up here. Last Thursday, Anthropic released more than 250 scientific conjectures—unproven hypotheses—on everything from shark genes to autoimmune diseases. It generated them by instructing...",
    "pillar": "ai",
-   "score": 5.8,
+   "score": 5.79,
    "signals": null,
    "also": []
   },
@@ -802,7 +802,7 @@
    "published": "2026-12-21T19:00:00.000Z",
    "excerpt": "On Monday, Anthropic introduced two new models - Claude Opus 5.6 and Claude Sonnet 5.6 - and described them as \"smarter models for everyday coding and professional work.\" But the biggest news about the model releases was arguably announced days before: Anthropic is blocking its models from helping with more forms...",
    "pillar": "ai",
-   "score": 5.78,
+   "score": 5.77,
    "signals": null,
    "also": []
   },
@@ -815,20 +815,6 @@
    "tier": "trade",
    "published": "2026-12-21T18:13:37.000Z",
    "excerpt": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
-   "pillar": "ai",
-   "score": 5.75,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "4c66e0b85e",
-   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
-   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-21T18:05:35.000Z",
-   "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
    "pillar": "ai",
    "score": 5.74,
    "signals": null,
@@ -849,6 +835,20 @@
    "also": []
   },
   {
+   "id": "4c66e0b85e",
+   "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+   "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-21T18:05:35.000Z",
+   "excerpt": "OpenAI is soliciting collaborators to put a powerful unreleased model, GPT-Ada, to the test.",
+   "pillar": "ai",
+   "score": 5.73,
+   "signals": null,
+   "also": []
+  },
+  {
    "id": "79a2b6e445",
    "title": "As Human Clicks Expand to Agent Swarms, How Must SASE Transform?",
    "url": "https://blogs.cisco.com/security/as-human-clicks-expand-to-agent-swarms-how-must-sase-transform",
@@ -858,7 +858,7 @@
    "published": "2026-12-21T16:00:10.000Z",
    "excerpt": "A single instruction to an AI agent can become dozens of parallel requests. What does this shift means for Secure Access Service Edge (SASE)?",
    "pillar": "ai",
-   "score": 5.66,
+   "score": 5.65,
    "signals": null,
    "also": []
   },
@@ -872,7 +872,7 @@
    "published": "2026-12-21T14:00:00.000Z",
    "excerpt": "Instinct has forged a partnership with Amazon that allows its AI agent to include Amazon listings in product recommendations. That makes Instinct the first third-party personal AI assistant to offer an approved Amazon shopping integration, after Amazon blocked other agents from shopping on its platform, including...",
    "pillar": "ai",
-   "score": 5.58,
+   "score": 5.57,
    "signals": null,
    "also": []
   },
@@ -886,7 +886,7 @@
    "published": "2026-12-21T14:00:00.000Z",
    "excerpt": "OpenAI's GPT-Ada arrives in Microsoft Foundry in private preview for a select group of customers. The post GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust appeared first on M…",
    "pillar": "ai",
-   "score": 5.58,
+   "score": 5.57,
    "signals": null,
    "also": []
   },
@@ -947,20 +947,6 @@
    "also": []
   },
   {
-   "id": "d45fb2306d",
-   "title": "88+ top gen AI how-to guides for enterprise",
-   "url": "https://cloud.google.com/blog/products/ai-machine-learning/top-gen-ai-how-to-guides-for-enterprise/",
-   "site": "Google Cloud",
-   "source_id": "gcloud",
-   "tier": "primary",
-   "published": "2026-12-18T17:00:00.000Z",
-   "excerpt": "The best way to learn AI is by building. From finding quick ways to deploy open models to building complex, multi-agentic systems, it’s easy to feel overwhelmed by the sheer volume of resources out there. To that end, we've compiled a living, curated collection of our 88+ favorite how-to guides for Google Cloud....",
-   "pillar": "ai",
-   "score": 5.45,
-   "signals": null,
-   "also": []
-  },
-  {
    "id": "f397a16b6d",
    "title": "Co-designing fully open frontier AI on Cloud TPUs with Ai2 (Allen Institute for AI)",
    "url": "https://cloud.google.com/blog/products/ai-machine-learning/co-designing-the-next-olmo-model-on-google-cloud-tpus/",
@@ -969,6 +955,20 @@
    "tier": "primary",
    "published": "2026-12-18T16:30:00.000Z",
    "excerpt": "Google Cloud and the Seattle-based Ai2 ( Allen Institute for AI ) co-designed and trained the next version of Olmo from scratch on Cloud TPUs. Ai2 owned the architecture, Dolma data, training recipe, and evaluations. Google Cloud provided TPU v4 capacity and tuned JAX, MaxText, custom Pallas kernels, Cloud...",
+   "pillar": "ai",
+   "score": 5.44,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "d45fb2306d",
+   "title": "88+ top gen AI how-to guides for enterprise",
+   "url": "https://cloud.google.com/blog/products/ai-machine-learning/top-gen-ai-how-to-guides-for-enterprise/",
+   "site": "Google Cloud",
+   "source_id": "gcloud",
+   "tier": "primary",
+   "published": "2026-12-18T17:00:00.000Z",
+   "excerpt": "The best way to learn AI is by building. From finding quick ways to deploy open models to building complex, multi-agentic systems, it’s easy to feel overwhelmed by the sheer volume of resources out there. To that end, we've compiled a living, curated collection of our 88+ favorite how-to guides for Google Cloud....",
    "pillar": "ai",
    "score": 5.44,
    "signals": null,
@@ -1026,7 +1026,7 @@
    "published": "2026-12-21T05:03:16.000Z",
    "excerpt": "Google loses a battle to SERP; OpenAI is hiring for more ads experts; and ChatGPT is courting marketers for customers, too. The post Google Is The Doctor Doom Of The MCP; The People Behind OpenAI Ads appeared first on AdExchanger.",
    "pillar": "ai",
-   "score": 5.29,
+   "score": 5.28,
    "signals": null,
    "also": []
   },
@@ -1054,7 +1054,7 @@
    "published": "2026-12-21T18:45:23.000Z",
    "excerpt": "A learning goal states what pupils should know and be able to do, on the assumption that the work is the pupil's own. Generative artificial intelligence (AI) weakens this assumption, because a summary, explanation, calculation, or draft can now be supplied for almost any school task. This article argues that a...",
    "pillar": "ai",
-   "score": 4.97,
+   "score": 4.96,
    "signals": null,
    "also": []
   },
@@ -1068,7 +1068,7 @@
    "published": "2026-12-21T18:44:21.000Z",
    "excerpt": "Agentic robotics extends the capabilities of vision-language models (VLMs) from the digital realm to the physical world. However, directly relying on VLMs for physical execution often incurs high computational overhead and leads to open-loop control, which is particularly problematic in dexterous manipulation. We...",
    "pillar": "ai",
-   "score": 4.97,
+   "score": 4.96,
    "signals": null,
    "also": []
   },
@@ -1082,7 +1082,7 @@
    "published": "2026-12-21T18:33:52.000Z",
    "excerpt": "Physics-constrained machine learning (PCML) models embed physical knowledge into machine learning models to improve data efficiency, generalizability, and consistency. Quantifying the uncertainty of these models is critical for control, experimental design, and process design, but is challenging because such models...",
    "pillar": "ai",
-   "score": 4.96,
+   "score": 4.95,
    "signals": null,
    "also": []
   },
@@ -1110,9 +1110,19 @@
    "published": "2026-12-21T18:16:25.000Z",
    "excerpt": "Two clinicians can independently interpret the same medical image to reduce the risk of missing an abnormality. Screening trials now test artificial intelligence (AI) as one reader. Replacing both clinicians requires knowing whether two AI systems miss the same abnormalities. However, to our knowledge, no medical...",
    "pillar": "ai",
-   "score": 4.95,
+   "score": 4.94,
    "signals": null,
    "also": []
   }
- ]
+ ],
+ "summaries": {
+  "status": "error",
+  "tried": 20,
+  "ok": 0,
+  "cached": 0,
+  "rejected": 0,
+  "failed": 20,
+  "error": "HTTP 404",
+  "model": "llama-3.3-70b-versatile"
+ }
 }
