@@ -1,0 +1,60 @@
+{
+  "_readme": "Edit this file to change what BCIS collects. tier: primary (the publisher itself), trade (press), release (software releases), community (discussion), research. A feed that does not exist or is blocked shows up as an error in the Source health panel; it never fails silently. Feed addresses were NOT test-fetched when this file was written, so check the health panel after the first run.",
+  "settings": {
+    "maxAgeHours": 168,
+    "maxItems": 60,
+    "perSourceCap": 6,
+    "enrichTop": 12
+  },
+  "tierWeight": { "primary": 3, "trade": 2, "release": 2, "community": 1.5, "research": 1.2 },
+  "blockDomains": [
+    "claude.ai", "chatgpt.com", "chat.openai.com", "gemini.google.com",
+    "x.com", "twitter.com", "youtube.com", "youtu.be", "tiktok.com",
+    "instagram.com", "facebook.com", "linkedin.com", "t.me", "discord.com"
+  ],
+  "titleExclude": "\\b(sponsored|webinar|giveaway|we'?re hiring|job opening)\\b",
+  "pillars": {
+    "ai": "\\b(ai|llms?|gpt|agentic|agents?|mlops|llmops|machine learning|deep learning|genai|generative|foundation models?|inference|fine-?tun\\w*|rag|copilot|claude|gemini|openai|anthropic|model (serving|deployment|monitoring|evaluation)|evals?)\\b",
+    "data": "\\b(data (platform|lakehouse|warehouse|pipeline|governance|quality|engineering|migration|mesh|catalog|contracts?)|lakehouse|snowflake|databricks|fabric|power bi|tableau|dbt|airflow|spark|iceberg|delta lake|etl|migrat\\w+)\\b",
+    "leadership": "\\b(ownership|governance|accountab\\w+|roi|in production|operating model|vendor|contracts?|adoption|change management|responsible ai|compliance|ai act|regulat\\w+|cio|cto|cdo)\\b",
+    "immigration": "\\b(h-?1b|green card|uscis|stem opt|opt|visas?|work permit|immigration)\\b",
+    "firstgen": "\\b(first-?gen\\w*|first generation|reskill\\w*|upskill\\w*|mentor\\w*)\\b"
+  },
+  "sources": [
+    { "id": "hf-blog",    "name": "Hugging Face",         "type": "rss", "tier": "primary", "url": "https://huggingface.co/blog/feed.xml" },
+    { "id": "databricks", "name": "Databricks",           "type": "rss", "tier": "primary", "url": "https://www.databricks.com/feed" },
+    { "id": "snowflake",  "name": "Snowflake",            "type": "rss", "tier": "primary", "url": "https://www.snowflake.com/feed/" },
+    { "id": "fabric",     "name": "Microsoft Fabric",     "type": "rss", "tier": "primary", "url": "https://blog.fabric.microsoft.com/en-us/blog/feed/" },
+    { "id": "gcloud",     "name": "Google Cloud",         "type": "rss", "tier": "primary", "url": "https://cloudblog.withgoogle.com/rss/" },
+    { "id": "aws-ml",     "name": "AWS Machine Learning", "type": "rss", "tier": "primary", "url": "https://aws.amazon.com/blogs/machine-learning/feed/" },
+    { "id": "openai",     "name": "OpenAI",               "type": "rss", "tier": "primary", "url": "https://openai.com/news/rss.xml" },
+    { "id": "gai",        "name": "Google AI",            "type": "rss", "tier": "primary", "url": "https://blog.google/technology/ai/rss/" },
+    { "id": "deepmind",   "name": "Google DeepMind",      "type": "rss", "tier": "primary", "url": "https://deepmind.google/blog/rss.xml" },
+    { "id": "nvidia",     "name": "NVIDIA Developer",     "type": "rss", "tier": "primary", "url": "https://developer.nvidia.com/blog/feed/" },
+    { "id": "mlops-comm", "name": "MLOps Community",      "type": "rss", "tier": "primary", "url": "https://mlops.community/feed/" },
+
+    { "id": "techcrunch-ai", "name": "TechCrunch",        "type": "rss", "tier": "trade", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
+    { "id": "venturebeat",   "name": "VentureBeat",       "type": "rss", "tier": "trade", "url": "https://venturebeat.com/category/ai/feed/" },
+    { "id": "verge-ai",      "name": "The Verge",         "type": "rss", "tier": "trade", "url": "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml" },
+    { "id": "mit-tr",        "name": "MIT Technology Review", "type": "rss", "tier": "trade", "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed" },
+    { "id": "infoq",         "name": "InfoQ",             "type": "rss", "tier": "trade", "url": "https://feed.infoq.com/ai-ml-data-eng/" },
+
+    { "id": "rel-mlflow",  "name": "MLflow releases",     "type": "rss", "tier": "release", "url": "https://github.com/mlflow/mlflow/releases.atom",       "titleExclude": "(rc|alpha|beta|dev)", "maxKeep": 2, "all": true, "forcePillar": "ai" },
+    { "id": "rel-ray",     "name": "Ray releases",        "type": "rss", "tier": "release", "url": "https://github.com/ray-project/ray/releases.atom",     "titleExclude": "(rc|alpha|beta|dev)", "maxKeep": 2, "all": true, "forcePillar": "ai" },
+    { "id": "rel-dbt",     "name": "dbt Core releases",   "type": "rss", "tier": "release", "url": "https://github.com/dbt-labs/dbt-core/releases.atom",   "titleExclude": "(rc|alpha|beta|dev)", "maxKeep": 2, "all": true, "forcePillar": "data" },
+    { "id": "rel-airflow", "name": "Airflow releases",    "type": "rss", "tier": "release", "url": "https://github.com/apache/airflow/releases.atom",      "titleExclude": "(rc|alpha|beta|dev)", "maxKeep": 2, "all": true, "forcePillar": "data" },
+
+    { "id": "arxiv", "name": "arXiv", "type": "rss", "tier": "research", "maxAgeHours": 72, "maxKeep": 5,
+      "url": "http://export.arxiv.org/api/query?search_query=cat:cs.LG+OR+cat:cs.AI&sortBy=submittedDate&sortOrder=descending&max_results=40" },
+
+    { "id": "hn", "name": "Hacker News", "type": "hn", "tier": "community", "maxKeep": 10, "minPoints": 60,
+      "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=50" },
+
+    { "id": "uscis", "name": "USCIS", "type": "rss", "tier": "primary", "forcePillar": "immigration", "all": true,
+      "url": "https://www.uscis.gov/news/rss-feed/59144" },
+
+    { "id": "newsapi", "name": "NewsAPI", "type": "newsapi", "tier": "trade", "maxKeep": 8,
+      "queries": ["MLOps", "enterprise AI agents production", "data platform migration", "AI governance enterprise"],
+      "note": "Runs only if the NEWSAPI_KEY repository secret exists." }
+  ]
+}

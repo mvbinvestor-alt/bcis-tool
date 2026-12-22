@@ -146,7 +146,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <button class="pill timeframe-pill" data-tf="week" onclick="setNewsTimeframe('week',this)">This Week</button>
     <button class="pill timeframe-pill" data-tf="month" onclick="setNewsTimeframe('month',this)">This Month</button>
   </div>
-  <div style="font-size:10px;color:var(--dim);font-family:monospace;margin-bottom:14px;line-height:1.6">Week/Month sort by popularity over that window (NewsAPI, Reddit). HackerNews always shows its current front page — it has no week/month filter available.</div>
+  <div style="font-size:10px;color:var(--dim);font-family:monospace;margin-bottom:14px;line-height:1.6">Today = last 36 hours. This Week and This Month = last 7 days (the server keeps 7 days).</div>
 
   <div class="sec">Filter by Pillar</div>
   <div class="pill-row" id="newsPillarRow">
@@ -157,9 +157,11 @@ input:focus{outline:none;border-color:var(--gold)}
     <button class="pill" onclick="filterNews('global',this)">◬ Global</button>
     <button class="pill" onclick="filterNews('immigration',this)">🛂 Immigration</button>
     <button class="pill" onclick="filterNews('firstgen',this)">◇ First Gen</button>
+    <button class="pill" id="savedPill" onclick="filterNews('__saved',this)">★ Saved</button>
   </div>
 
-  <div class="sec">Live Sources</div>
+  <div id="feedPanel"></div>
+  <div id="browserSources" style="display:none"><div class="sec">Browser sources (fallback only)</div>
   <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px">
     <span class="source-badge" style="background:#1a0a20;color:#9B8EC8;border:1px solid #9B8EC833">📰 NewsAPI</span>
     <span class="source-badge" style="background:#0a1520;color:#7EB8D4;border:1px solid #7EB8D433">🔥 HackerNews</span>
@@ -167,13 +169,13 @@ input:focus{outline:none;border-color:var(--gold)}
     <label class="source-badge" style="background:#1a1000;color:#C8A96E;border:1px solid #C8A96E33;cursor:pointer"><input type="checkbox" id="devtoToggle" onchange="toggleDevto(this)" style="width:auto;padding:0;margin:0 4px 0 0;vertical-align:middle"> ⚡ Dev.to (off by default, mostly tutorials)</label>
     <span class="source-badge" style="background:#0a1a1a;color:#7EB8B8;border:1px solid #7EB8B833">🛂 Immigration (NewsAPI+Reddit)</span>
     <span class="source-badge" style="background:#1a1a0a;color:#C8A96E;border:1px solid #C8A96E33">🏛️ USCIS Official (best effort)</span>
-  </div>
+  </div></div>
 
   <div class="err" id="newsErr"></div>
   <div id="newsLoading" class="loading-center" style="display:none">
     <div class="dots" style="justify-content:center"><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span><span class="dot" style="background:var(--gold)"></span></div>
     <div style="font-size:10px;color:var(--dim);font-family:monospace;letter-spacing:3px;margin-top:12px">FETCHING LIVE NEWS...</div>
-    <div style="font-size:10px;color:var(--faint);font-family:monospace;margin-top:4px">NewsAPI · HackerNews · Reddit</div>
+    <div style="font-size:10px;color:var(--faint);font-family:monospace;margin-top:4px">Reading the source feed</div>
   </div>
   <div id="newsGrid"></div>
 </div>
@@ -192,6 +194,7 @@ input:focus{outline:none;border-color:var(--gold)}
     <div style="background:#0a1a0a;border:1px solid #1a3a1a;border-radius:6px;padding:12px;margin-bottom:10px;font-size:11px;color:var(--muted);font-family:monospace;line-height:1.8">
       Best results come from your own words. Say it or type it the way you would tell a colleague (on iPhone, tap the mic on the keyboard). BCIS fixes typos and filler only and shows you every change. It does not rewrite you.
     </div>
+    <div id="editContext"></div>
     <textarea id="editInput" style="min-height:160px" placeholder="Your post, in your own words. Rough is fine."></textarea>
     <select id="editLevel" style="width:100%;padding:10px;margin:8px 0;background:var(--bg3);color:var(--text,#F0E8D8);border:1px solid var(--border);border-radius:8px;font-size:13px"><option value="light">Light: typos, filler and grammar only</option><option value="tight">Tighter: also cut repeated points</option></select>
     <button class="btn btn-gold btn-full" onclick="runLightEdit()">→ CLEAN IT UP, KEEP MY WORDS</button>
@@ -431,19 +434,16 @@ input:focus{outline:none;border-color:var(--gold)}
   <div class="card">
     <div style="font-size:11px;color:var(--muted);font-family:monospace;line-height:1.8;margin-bottom:10px">Get free key from: <span style="color:var(--gold)">newsapi.org</span></div>
     <input type="password" id="newsKeyInput" placeholder="Your NewsAPI key..." />
-    <div style="font-size:11px;font-family:monospace;margin-bottom:10px;color:var(--green)" id="newsStatus">✓ Key loaded</div>
+    <div style="font-size:11px;font-family:monospace;margin-bottom:10px;color:var(--dim)" id="newsStatus">No key saved. The server feed does not need one. This box only feeds the limited browser fallback, where NewsAPI usually blocks browsers.</div>
     <button class="btn btn-gold" onclick="saveNewsKey()">SAVE NEWS KEY</button>
   </div>
 
-  <div class="sec">Live Sources Connected</div>
-  <div class="card" style="font-size:11px;color:var(--muted);font-family:monospace;line-height:2.2">
-    <div><span style="color:var(--green)">✓</span> NewsAPI — 80,000+ news sources, real headlines</div>
-    <div><span style="color:var(--green)">✓</span> HackerNews — top tech discussions right now</div>
-    <div><span style="color:var(--green)">✓</span> Reddit — r/artificial r/MachineLearning r/leadership</div>
-    <div><span style="color:var(--dim)">○</span> Dev.to — optional, off by default (switch it on in Live News)</div>
-    <div><span style="color:var(--green)">✓</span> Immigration — H-1B/F-1/green card via NewsAPI + r/immigration, r/h1b, r/USCIS, r/f1visa</div>
-    <div><span style="color:var(--gold)">◐</span> USCIS Official RSS — real URL wired in, unverified whether it loads past USCIS's bot detection from a browser. Check Live News for whether items with the 🏛️ badge appear.</div>
-    <div style="margin-top:8px;color:var(--dim)">Updated every time you open Live News tab</div>
+  <div class="sec">Live Sources</div>
+  <div class="card" style="font-size:11px;color:var(--muted);font-family:monospace;line-height:2">
+    <div><span style="color:var(--green)">●</span> Server feed: collected on GitHub every 3 hours into news.json. The list of sources lives in sources.json in the repo.</div>
+    <div><span style="color:var(--green)">●</span> Live News shows a Source health panel: which source worked on the last run, how many items, and any error.</div>
+    <div><span style="color:var(--gold)">●</span> NewsAPI runs on the server only if a NEWSAPI_KEY secret is added to the repo.</div>
+    <div><span style="color:var(--dim)">○</span> Browser fallback (limited, can fail silently): used only when the server feed is missing or empty. Dev.to is optional and only works in that mode.</div>
   </div>
 
   <div class="sec">Top Voice Strategy</div>
@@ -487,8 +487,8 @@ input:focus{outline:none;border-color:var(--gold)}
 
 <script>
 // ============ CONSTANTS ============
-const NEWS_API_KEY = '79edac0421964e07a4c8144b3ef6b023';
-const COLORS = {operator:'#C8A96E',story:'#7AC8A0',data:'#7EB8D4',culture:'#C47EB8',firstgen:'#C8956E',global:'#9B8EC8',value:'#E0B84D',trending:'#C47EB8',immigration:'#7EB8B8'};
+const NEWS_API_KEY = ''; // removed from the public repo; NewsAPI now runs on the server (NEWSAPI_KEY repo secret)
+const COLORS = {operator:'#C8A96E',story:'#7AC8A0',data:'#7EB8D4',culture:'#C47EB8',firstgen:'#C8956E',global:'#9B8EC8',value:'#E0B84D',trending:'#C47EB8',immigration:'#7EB8B8',ai:'#E0B84D',leadership:'#C47EB8'};
 const ICONS = {operator:'◈',story:'◉',data:'▣',culture:'◎',firstgen:'◇',global:'◬',value:'🎁',trending:'🔥',immigration:'🛂'};
 const DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const CAL_SCHED = {1:{type:'Engage',time:'15 min',color:'#9B8EC8'},2:{type:'Authority',time:'8:00am',color:'#C8A96E'},3:{type:'Engage',time:'15 min',color:'#9B8EC8'},4:{type:'Authority',time:'8:00am',color:'#7EB8D4'},5:{type:'Reach',time:'8:00am',color:'#7AC8A0'},6:{type:'Rest',time:'',color:'#333'},0:{type:'Rest',time:'',color:'#333'}};
@@ -1312,6 +1312,78 @@ function setNewsTimeframe(tf, btn){
   loadAllNews();
 }
 
+let serverFeed = null;
+let feedUsed = false;
+
+async function loadServerFeed(){
+  const res = await fetch('news.json?v='+Date.now(), {cache:'no-store'});
+  if(!res.ok) throw new Error('news.json HTTP '+res.status);
+  const f = await res.json();
+  if(!f || !Array.isArray(f.items)) throw new Error('news.json has no items list');
+  return f;
+}
+function mapServerItem(it){
+  const ts = it.published ? Date.parse(it.published) : 0;
+  return {
+    source: '📡 '+it.site, site: it.site, title: it.title, desc: it.excerpt||'', url: it.url,
+    pillar: COLORS[it.pillar] ? it.pillar : 'global',
+    time: ts ? formatTime(it.published) : 'date unknown', ts: ts||0,
+    score: it.score, signals: it.signals||null, also: it.also||[], id: it.id, tier: it.tier, fromServer: true,
+  };
+}
+function savedNews(){ try{ return JSON.parse(localStorage.getItem('bcis_saved_news')||'[]'); }catch(e){ return []; } }
+function isSaved(it){ return savedNews().some(x=>x.url===it.url); }
+function toggleSaveNews(i){
+  const it = visibleNews()[i]; if(!it) return;
+  let list = savedNews();
+  if(list.some(x=>x.url===it.url)) list = list.filter(x=>x.url!==it.url);
+  else list.unshift({title:it.title,url:it.url,site:it.site||'',desc:it.desc||'',pillar:it.pillar||'global',source:it.source||'',time:'saved',savedAt:Date.now()});
+  localStorage.setItem('bcis_saved_news', JSON.stringify(list.slice(0,200)));
+  renderNewsGrid();
+}
+function visibleNews(){
+  if(newsFilter==='__saved') return savedNews();
+  const hrs = newsTimeframe==='today' ? 36 : 168;
+  const cutoff = Date.now() - hrs*3600000;
+  let list = allNewsItems.filter(n => !n.fromServer || !n.ts || n.ts >= cutoff);
+  if(newsFilter) list = list.filter(n=>n.pillar===newsFilter);
+  return list;
+}
+
+function feedAgeText(iso){
+  const m = Math.max(0, Math.floor((Date.now()-Date.parse(iso))/60000));
+  return m<60 ? m+' min ago' : m<1440 ? Math.floor(m/60)+' h ago' : Math.floor(m/1440)+' d ago';
+}
+function renderFeedPanel(browserCounts){
+  const el = document.getElementById('feedPanel'); if(!el) return;
+  const bs = document.getElementById('browserSources'); if(bs) bs.style.display = feedUsed ? 'none' : 'block';
+  const f = serverFeed; let html = '';
+  const box = (color, text) => `<div style="border:1px solid ${color}55;background:${color}12;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:11px;color:var(--text,#F0E8D8);font-family:monospace;line-height:1.7">${text}</div>`;
+  if(feedUsed && f){
+    const ok = (f.health||[]).filter(h=>h.status==='ok').length, tot = (f.health||[]).length;
+    const ageH = f.generated_at ? (Date.now()-Date.parse(f.generated_at))/3600000 : 0;
+    let line = `<b>Server feed</b> · updated ${f.generated_at?feedAgeText(f.generated_at):'unknown'} · ${f.items.length} stories · ${ok} of ${tot} sources working`;
+    if(f.stale) line += `<br><span style="color:#E0B84D">All sources failed on the last run. These are older items from ${f.previous_generated_at?feedAgeText(f.previous_generated_at):'an earlier run'}.</span>`;
+    else if(ageH>9) line += `<br><span style="color:#E0B84D">This feed is over 9 hours old. The scheduled job may have stopped: check the Actions tab on GitHub.</span>`;
+    html += box('#7AC8A0', line);
+  } else if(f && f.generated_at){
+    html += box('#C8956E', '<b>The server feed ran but returned no stories.</b> The Source health list below shows why. Showing limited browser feeds meanwhile.');
+  } else {
+    html += box('#C8956E', '<b>The server feed is not available yet.</b> It appears after the first scheduled run on GitHub (Actions tab, "Refresh news feed", Run workflow). Showing limited browser feeds meanwhile. They can fail silently.');
+    if(browserCounts) html += `<div style="font-size:10px;color:var(--dim);font-family:monospace;margin:-6px 0 12px">Browser feeds returned: ${Object.entries(browserCounts).map(([k,v])=>`${k} ${v}`).join(' · ')}. A 0 usually means that source was blocked.</div>`;
+  }
+  if(f && (f.health||[]).length){
+    const _okN=f.health.filter(h=>h.status==='ok').length;
+    html += `<details ${(!feedUsed||f.stale||_okN<f.health.length/2)?'open':''} style="margin-bottom:14px"><summary style="cursor:pointer;font-size:11px;color:var(--gold);font-family:monospace;letter-spacing:1px">SOURCE HEALTH (${f.health.filter(h=>h.status==='ok').length}/${f.health.length} OK)</summary><div style="margin-top:8px">` +
+      f.health.map(h=>{
+        const c = h.status==='ok' ? '#7AC8A0' : h.status==='skipped' ? '#888' : '#E07A7A';
+        const mark = h.status==='ok' ? '✓' : h.status==='skipped' ? '–' : '✗';
+        return `<div style="display:flex;gap:8px;font-size:10px;font-family:monospace;line-height:1.7;color:var(--muted)"><span style="color:${c};width:12px">${mark}</span><span style="flex:1;color:var(--text,#F0E8D8)">${escH(h.name)}</span><span>${h.status==='ok'?(h.usable+'/'+h.fetched):''}</span></div>${h.error?`<div style="font-size:10px;font-family:monospace;color:${c};margin:0 0 4px 20px">${escH(h.error)}</div>`:''}`;
+      }).join('') + '</div></details>';
+  }
+  el.innerHTML = html;
+}
+
 async function loadAllNews() {
   document.getElementById('newsLoading').style.display='block';
   document.getElementById('newsGrid').innerHTML='';
@@ -1319,20 +1391,34 @@ async function loadAllNews() {
   const tsEl=document.getElementById('liveNewsTimestamp'); if(tsEl) tsEl.textContent='Fetching now...';
   hideErr('newsErr');
   allNewsItems=[];
+  feedUsed=false; serverFeed=null;
 
-  await Promise.allSettled([
-    fetchNewsAPI(),
-    fetchHackerNews(),
-    fetchReddit(),
-    devtoOn() ? fetchDevTo() : Promise.resolve(),
-    fetchImmigrationNews(),
-    fetchUscisOfficial(),
-  ]);
+  try{
+    const f = await loadServerFeed();
+    serverFeed = f;
+    if(f.items.length){ allNewsItems = f.items.map(mapServerItem); feedUsed = true; }
+  }catch(e){ serverFeed = null; }
+
+  let browserCounts = null;
+  if(!feedUsed){
+    await Promise.allSettled([
+      fetchNewsAPI(),
+      fetchHackerNews(),
+      fetchReddit(),
+      devtoOn() ? fetchDevTo() : Promise.resolve(),
+      fetchImmigrationNews(),
+      fetchUscisOfficial(),
+    ]);
+    browserCounts = {NewsAPI:0, HackerNews:0, Reddit:0, 'Dev.to':0, USCIS:0};
+    allNewsItems.forEach(n=>{ const s=n.source||''; if(s.includes('NewsAPI')) browserCounts.NewsAPI++; else if(s.includes('HackerNews')) browserCounts.HackerNews++; else if(s.includes('Reddit')) browserCounts.Reddit++; else if(s.includes('Dev.to')) browserCounts['Dev.to']++; else if(s.includes('USCIS')) browserCounts.USCIS++; });
+  }
 
   lastNewsFetchTime = Date.now();
   document.getElementById('newsLoading').style.display='none';
-  document.getElementById('liveStatus').textContent=`${allNewsItems.length} stories · ${new Date().toLocaleTimeString()}`;
-  if(tsEl) tsEl.textContent=`Fetched ${allNewsItems.length} stories at ${new Date().toLocaleTimeString()}`;
+  const n = allNewsItems.length;
+  document.getElementById('liveStatus').textContent=`${n} stories · ${new Date().toLocaleTimeString()}`;
+  if(tsEl) tsEl.textContent = feedUsed && serverFeed.generated_at ? `Server feed updated ${feedAgeText(serverFeed.generated_at)}` : `Fetched ${n} stories at ${new Date().toLocaleTimeString()}`;
+  renderFeedPanel(browserCounts);
   renderNewsGrid();
 }
 
@@ -1348,6 +1434,7 @@ async function ensureFreshNewsBeforePosting() {
 }
 
 async function fetchNewsAPI() {
+  if(!newsKey) return;
   try {
     const queries = ['artificial intelligence enterprise','AI leadership','data culture technology','machine learning operations'];
     const q = queries[Math.floor(Math.random()*queries.length)];
@@ -1456,6 +1543,7 @@ async function fetchUscisOfficial() {
 
 async function fetchImmigrationNews() {
   // NewsAPI — real US immigration/visa policy coverage
+  if(!newsKey) return;
   try {
     const queries = ['H-1B visa','F-1 student visa','green card immigration','USCIS policy','work visa United States'];
     const q = queries[Math.floor(Math.random()*queries.length)];
@@ -1552,30 +1640,58 @@ function formatTime(iso) {
 function filterNews(pillar, btn) {
   newsFilter = pillar;
   document.querySelectorAll('#newsPillarRow .pill').forEach(b=>{b.style.background='none';b.style.borderColor='#1e1e1e';b.style.color='#555';});
-  if(pillar){btn.style.background=COLORS[pillar]+'18';btn.style.borderColor=COLORS[pillar];btn.style.color=COLORS[pillar];}
+  if(pillar){const _c=COLORS[pillar]||'#E0B84D';btn.style.background=_c+'18';btn.style.borderColor=_c;btn.style.color=_c;}
   else{btn.style.background='#1a1a1a';btn.style.borderColor='#444';btn.style.color='#F0E8D8';}
   renderNewsGrid();
 }
 
 function renderNewsGrid() {
   const grid = document.getElementById('newsGrid');
-  const filtered = newsFilter ? allNewsItems.filter(n=>n.pillar===newsFilter) : allNewsItems;
-  if(!filtered.length){grid.innerHTML='<div style="text-align:center;padding:30px;font-size:12px;color:var(--dim);font-family:monospace">No stories loaded. Check your NewsAPI key in Setup.</div>';return;}
-  grid.innerHTML = filtered.map((item,i)=>`
-    <div class="news-card" style="border-left:3px solid ${COLORS[item.pillar]||'#C8A96E'}">
+  const sp = document.getElementById('savedPill'); if(sp) sp.textContent = '★ Saved ('+savedNews().length+')';
+  const filtered = visibleNews();
+  if(!filtered.length){
+    const msg = newsFilter==='__saved' ? 'Nothing saved yet. Tap ☆ Save on a story.' : feedUsed ? 'No stories for this filter and timeframe. Try This Week, or ALL.' : 'No stories loaded. See the notice above for why.';
+    grid.innerHTML='<div style="text-align:center;padding:30px;font-size:12px;color:var(--dim);font-family:monospace">'+msg+'</div>'; return;
+  }
+  grid.innerHTML = filtered.map((item,i)=>{
+    const col = COLORS[item.pillar]||'#C8A96E';
+    const chips = [];
+    if(item.also && item.also.length) chips.push('Also covered by '+item.also.map(a=>escH(a.site)).join(', '));
+    if(item.signals) chips.push('<a href="'+escA(safeUrl(item.signals.hn_url))+'" target="_blank" rel="noopener noreferrer" style="color:#7EB8D4;text-decoration:none">HN '+item.signals.hn_points+' pts · '+item.signals.hn_comments+' comments ↗</a>');
+    const desc = item.desc||'';
+    return `
+    <div class="news-card" style="border-left:3px solid ${col}">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px">
-        <div class="news-source" style="color:${COLORS[item.pillar]||'#C8A96E'}">${item.source}</div>
-        <span style="font-size:9px;color:var(--dim);font-family:monospace;white-space:nowrap;margin-left:8px">${item.time}</span>
+        <div class="news-source" style="color:${col}">${escH(item.source)}</div>
+        <span style="font-size:9px;color:var(--dim);font-family:monospace;white-space:nowrap;margin-left:8px">${escH(item.time)}</span>
       </div>
       <div class="news-title">${escH(item.title)}</div>
-      ${item.desc?`<div class="news-desc">${escH(item.desc.substring(0,120))}${item.desc.length>120?'...':''}</div>`:''}
-      <div class="news-angle">Your angle: what do you see in this that others will miss?</div>
-      <div style="display:flex;gap:6px;align-items:stretch"><div style="flex:1">${readLinkHtml(item.url,true)}</div><button class="news-btn" style="flex:1.2;width:auto" onclick="selectLiveStory(${i})">→ Use This Story</button></div>
-    </div>`).join('');
+      ${desc?`<div class="news-desc">${escH(desc.substring(0,item.fromServer?240:120))}${desc.length>(item.fromServer?240:120)?'...':''}</div>`:''}
+      ${chips.length?`<div style="font-size:10px;color:var(--dim);font-family:monospace;line-height:1.6;margin-bottom:8px">${chips.join(' · ')}${item.score!=null?' · rank '+item.score:''}</div>`:''}
+      <div style="display:flex;gap:6px;align-items:stretch;margin-bottom:6px"><div style="flex:1">${readLinkHtml(item.url,true)}</div><button class="news-btn" style="flex:1;width:auto" onclick="toggleSaveNews(${i})">${isSaved(item)?'★ Saved':'☆ Save'}</button></div>
+      <div style="display:flex;gap:6px;align-items:stretch"><button class="news-btn" style="flex:1;width:auto;border-color:#7AC8A0;color:#7AC8A0" onclick="takeOnStory(${i})">🎙 I HAVE A TAKE</button><button class="news-btn" style="flex:1;width:auto" onclick="selectLiveStory(${i})">→ Use This Story</button></div>
+    </div>`;}).join('');
+}
+
+function setEditContext(it){
+  const el = document.getElementById('editContext'); if(!el) return;
+  if(!it){ el.innerHTML=''; return; }
+  el.innerHTML = `<div style="border:1px solid #1a3a1a;background:#0a1a0a;border-radius:6px;padding:10px 12px;margin-bottom:10px;font-size:11px;font-family:monospace;line-height:1.7;color:var(--muted)">
+    <div style="color:var(--dim);letter-spacing:1px;font-size:9px;margin-bottom:4px">YOU ARE REACTING TO (reference only, not sent to the AI)</div>
+    <div style="color:var(--text,#F0E8D8);margin-bottom:6px">${escH(it.title)}</div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">${readLinkHtml(it.url,false)}<button onclick="setEditContext(null)" style="background:none;border:none;color:var(--dim);font-family:monospace;font-size:10px;cursor:pointer">clear</button></div></div>`;
+}
+function takeOnStory(index){
+  const it = visibleNews()[index]; if(!it) return;
+  selectedLiveTopic = it;
+  showPage('engine', document.querySelectorAll('.nav-tab')[2]);
+  showSrc('edit');
+  setEditContext(it);
+  const ta = document.getElementById('editInput'); if(ta){ try{ ta.focus(); }catch(e){} }
 }
 
 function selectLiveStory(index) {
-  const filtered = newsFilter ? allNewsItems.filter(n=>n.pillar===newsFilter) : allNewsItems;
+  const filtered = visibleNews();
   selectedLiveTopic = filtered[index];
   document.getElementById('liveTopicTitle').textContent = selectedLiveTopic.title;
   document.getElementById('liveTopicDesc').textContent = selectedLiveTopic.desc||selectedLiveTopic.source;
@@ -1594,6 +1710,7 @@ function setSrcTabDirect(tab) {
 
 function cleanSourceLabel(rawSource) {
   if(!rawSource) return 'an industry source';
+  if(rawSource.indexOf('📡')===0) return rawSource.replace('📡','').trim();
   // Extract the real outlet name after the platform icon/label, e.g. "📰 NewsAPI · TechCrunch" -> "TechCrunch"
   const parts = rawSource.split('·').map(p=>p.trim());
   if(parts.length >= 2 && parts[0].includes('NewsAPI')) return parts[1]; // real publication name
