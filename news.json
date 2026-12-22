@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-22T06:37:43.246Z",
+ "generated_at": "2026-12-22T06:39:39.045Z",
  "stale": false,
  "enrich": {
   "tried": 6,
@@ -15,7 +15,7 @@
    "fetched": 100,
    "usable": 11,
    "error": null,
-   "ms": 206
+   "ms": 190
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 133
+   "ms": 145
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 9,
    "error": null,
-   "ms": 597
+   "ms": 809
   },
   {
    "id": "fabric",
@@ -45,7 +45,7 @@
    "fetched": 20,
    "usable": 11,
    "error": null,
-   "ms": 715
+   "ms": 1064
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 1044
+   "ms": 948
   },
   {
    "id": "aws-ml",
@@ -65,7 +65,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 238
+   "ms": 284
   },
   {
    "id": "openai",
@@ -75,7 +75,7 @@
    "fetched": 1487,
    "usable": 19,
    "error": null,
-   "ms": 233
+   "ms": 264
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 10,
    "error": null,
-   "ms": 628
+   "ms": 771
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 5,
    "error": null,
-   "ms": 251
+   "ms": 672
   },
   {
    "id": "nvidia",
@@ -105,7 +105,7 @@
    "fetched": 100,
    "usable": 11,
    "error": null,
-   "ms": 302
+   "ms": 349
   },
   {
    "id": "mlops-comm",
@@ -115,7 +115,7 @@
    "fetched": 0,
    "usable": 0,
    "error": "HTTP 403",
-   "ms": 251
+   "ms": 320
   },
   {
    "id": "clearml",
@@ -125,7 +125,7 @@
    "fetched": 0,
    "usable": 0,
    "error": "HTTP 404",
-   "ms": 393
+   "ms": 390
   },
   {
    "id": "techcrunch-ai",
@@ -135,7 +135,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 288
+   "ms": 394
   },
   {
    "id": "infoq-mlops",
@@ -145,7 +145,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 442
+   "ms": 711
   },
   {
    "id": "verge-ai",
@@ -155,7 +155,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 331
+   "ms": 422
   },
   {
    "id": "mit-tr",
@@ -165,7 +165,7 @@
    "fetched": 10,
    "usable": 6,
    "error": null,
-   "ms": 481
+   "ms": 454
   },
   {
    "id": "infoq",
@@ -175,7 +175,7 @@
    "fetched": 15,
    "usable": 10,
    "error": null,
-   "ms": 445
+   "ms": 708
   },
   {
    "id": "rel-mlflow",
@@ -185,7 +185,7 @@
    "fetched": 10,
    "usable": 4,
    "error": null,
-   "ms": 1167
+   "ms": 1226
   },
   {
    "id": "rel-ray",
@@ -195,7 +195,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1428
+   "ms": 1447
   },
   {
    "id": "rel-dbt",
@@ -205,7 +205,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 967
+   "ms": 1031
   },
   {
    "id": "rel-airflow",
@@ -215,7 +215,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1260
+   "ms": 1448
   },
   {
    "id": "arxiv",
@@ -225,7 +225,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 631
+   "ms": 830
   },
   {
    "id": "arxiv-ops",
@@ -235,7 +235,7 @@
    "fetched": 15,
    "usable": 3,
    "error": null,
-   "ms": 991
+   "ms": 788
   },
   {
    "id": "hn",
@@ -245,7 +245,7 @@
    "fetched": 24,
    "usable": 22,
    "error": null,
-   "ms": 782
+   "ms": 1348
   },
   {
    "id": "uscis",
@@ -253,9 +253,9 @@
    "type": "rss",
    "status": "ok",
    "fetched": 250,
-   "usable": 4,
+   "usable": 2,
    "error": null,
-   "ms": 626
+   "ms": 782
   },
   {
    "id": "newsapi",
@@ -279,7 +279,7 @@
    "published": "2026-12-21T14:00:00.000Z",
    "excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
    "pillar": "ai",
-   "score": 9,
+   "score": 8.99,
    "signals": {
     "hn_points": 608,
     "hn_comments": 404,
@@ -326,20 +326,6 @@
    "excerpt": "Six AI trends for 2027 backed by 2026 data: agents in production, data readiness, a wider data stack, new data team roles, AI cost and runtime governance.",
    "pillar": "ai",
    "score": 8.07,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "ac1600df3b",
-   "title": "Cuban Alien Sentenced for International Alien Smuggling and Money Laundering Conspiracy",
-   "url": "https://www.uscis.gov/newsroom/news-releases/cuban-alien-sentenced-for-international-alien-smuggling-and-money-laundering-conspiracy",
-   "site": "USCIS",
-   "source_id": "uscis",
-   "tier": "primary",
-   "published": "2026-12-21T15:56:01.000Z",
-   "excerpt": "Yuniel Lima-Santos, 32, a Cuban alien and U.S. lawful permanent resident living in Tampa, was sentenced to 66 months in prison and three years of supervised release for his role in an international conspiracy involving alien smuggling, asylum fraud, and money laundering.",
-   "pillar": "immigration",
-   "score": 7.99,
    "signals": null,
    "also": []
   },
@@ -487,7 +473,7 @@
    "published": "2026-12-22T02:18:16.000Z",
    "excerpt": "Writing, software, photography, and resume.",
    "pillar": "ai",
-   "score": 7.02,
+   "score": 7.01,
    "signals": {
     "hn_points": 394,
     "hn_comments": 168,
@@ -566,20 +552,6 @@
    "also": []
   },
   {
-   "id": "054103a344",
-   "title": "Another AI employee leaves Google over frontier pacing concerns",
-   "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-21T18:13:37.000Z",
-   "excerpt": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
-   "pillar": "ai",
-   "score": 6.38,
-   "signals": null,
-   "also": []
-  },
-  {
    "id": "4c66e0b85e",
    "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
    "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
@@ -594,16 +566,16 @@
    "also": []
   },
   {
-   "id": "e6c2c00cdd",
-   "title": "Department of Justice Files Case in U.S. Alien Terrorist Removal Court to Deport Iraqi Alien Who Led Terrorists to Attack U.S. Forces in Iraq",
-   "url": "https://www.uscis.gov/newsroom/news-releases/department-of-justice-files-case-in-us-alien-terrorist-removal-court-to-deport-iraqi-alien-who-led",
-   "site": "USCIS",
-   "source_id": "uscis",
-   "tier": "primary",
-   "published": "2026-12-18T19:16:54.000Z",
-   "excerpt": "Ali Taha Hassan Al-Nisani came to the United States as a refugee in 2009",
-   "pillar": "immigration",
-   "score": 6.3,
+   "id": "054103a344",
+   "title": "Another AI employee leaves Google over frontier pacing concerns",
+   "url": "https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-21T18:13:37.000Z",
+   "excerpt": "Google DeepMind interpretability researcher Neel Nanda resigned over concerns about AI’s rapid advancement, calling for government intervention to slow frontier AI development as existing safety mechanisms risk becoming obsolete.",
+   "pillar": "ai",
+   "score": 6.37,
    "signals": null,
    "also": []
   },
@@ -929,7 +901,7 @@
    "published": "2026-12-18T21:30:00.000Z",
    "excerpt": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren’t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address...",
    "pillar": "ai",
-   "score": 5.57,
+   "score": 5.56,
    "signals": null,
    "also": []
   },
@@ -1126,6 +1098,34 @@
    "excerpt": "To run quantum experiments autonomously, AI agents must design circuits, adapt them to hardware constraints, and use noisy measurements to decide what to test next. Existing benchmarks rarely assess whether agents that excel at circuit design can also infer physical parameters from experimental data. We introduce...",
    "pillar": "ai",
    "score": 4.96,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "366caf6737",
+   "title": "GitLab Demonstrates Governed Agentic Engineering across the Software Development Lifecycle",
+   "url": "https://www.infoq.com/news/2026/12/gitlab-agentic-engineering-sdlc/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "site": "InfoQ",
+   "source_id": "infoq",
+   "tier": "trade",
+   "published": "2026-12-18T12:00:00.000Z",
+   "excerpt": "GitLab is demonstrating how organisations can introduce AI agents across the software development lifecycle while retaining control over security, quality, and delivery governance. By Craig Risi",
+   "pillar": "ai",
+   "score": 4.87,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "d956c71f85",
+   "title": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+   "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+   "site": "NVIDIA Developer",
+   "source_id": "nvidia",
+   "tier": "primary",
+   "published": "2026-12-18T17:00:00.000Z",
+   "excerpt": "An optimization in vLLM, SGLang, or NVIDIA TensorRT-LLM can help the same GPUs generate more tokens per second. How much of that gain reaches users depends on...",
+   "pillar": "ai",
+   "score": 4.78,
    "signals": null,
    "also": []
   },
