@@ -32,8 +32,6 @@
     { "id": "gai",        "name": "Google AI",            "type": "rss", "tier": "primary", "url": "https://blog.google/technology/ai/rss/" },
     { "id": "deepmind",   "name": "Google DeepMind",      "type": "rss", "tier": "primary", "url": "https://deepmind.google/blog/rss.xml" },
     { "id": "nvidia",     "name": "NVIDIA Developer",     "type": "rss", "tier": "primary", "url": "https://developer.nvidia.com/blog/feed/" },
-    { "id": "mlops-comm", "name": "MLOps Community", "type": "rss", "tier": "primary", "url": "https://mlopscommunity.substack.com/feed" },
-    { "id": "clearml",    "name": "ClearML",          "type": "rss", "tier": "primary", "url": "https://clear.ml/feed" },
 
     { "id": "techcrunch-ai", "name": "TechCrunch",        "type": "rss", "tier": "trade", "url": "https://techcrunch.com/category/artificial-intelligence/feed/" },
     { "id": "infoq-mlops", "name": "InfoQ MLOps",     "type": "rss", "tier": "trade", "url": "https://feed.infoq.com/mlops/" },
