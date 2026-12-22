@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_at": "2026-12-22T19:25:18.785Z",
+ "generated_at": "2026-12-22T19:28:00.520Z",
  "stale": false,
  "enrich": {
   "tried": 5,
@@ -15,7 +15,7 @@
    "fetched": 100,
    "usable": 9,
    "error": null,
-   "ms": 121
+   "ms": 152
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 90
+   "ms": 141
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 8,
    "error": null,
-   "ms": 696
+   "ms": 656
   },
   {
    "id": "fabric",
@@ -45,7 +45,7 @@
    "fetched": 20,
    "usable": 9,
    "error": null,
-   "ms": 1166
+   "ms": 1128
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 832
+   "ms": 1324
   },
   {
    "id": "aws-ml",
@@ -65,7 +65,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 156
+   "ms": 134
   },
   {
    "id": "openai",
@@ -75,7 +75,7 @@
    "fetched": 1489,
    "usable": 18,
    "error": null,
-   "ms": 210
+   "ms": 435
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 6,
    "error": null,
-   "ms": 647
+   "ms": 649
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 3,
    "error": null,
-   "ms": 217
+   "ms": 491
   },
   {
    "id": "nvidia",
@@ -105,7 +105,7 @@
    "fetched": 100,
    "usable": 9,
    "error": null,
-   "ms": 640
+   "ms": 349
   },
   {
    "id": "techcrunch-ai",
@@ -115,7 +115,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 284
+   "ms": 264
   },
   {
    "id": "infoq-mlops",
@@ -125,7 +125,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 674
+   "ms": 695
   },
   {
    "id": "verge-ai",
@@ -135,7 +135,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 410
+   "ms": 446
   },
   {
    "id": "mit-tr",
@@ -145,7 +145,7 @@
    "fetched": 10,
    "usable": 6,
    "error": null,
-   "ms": 444
+   "ms": 496
   },
   {
    "id": "infoq",
@@ -155,7 +155,7 @@
    "fetched": 14,
    "usable": 10,
    "error": null,
-   "ms": 677
+   "ms": 954
   },
   {
    "id": "rel-mlflow",
@@ -165,7 +165,7 @@
    "fetched": 10,
    "usable": 4,
    "error": null,
-   "ms": 1247
+   "ms": 1417
   },
   {
    "id": "rel-ray",
@@ -175,7 +175,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1602
+   "ms": 1561
   },
   {
    "id": "rel-dbt",
@@ -185,7 +185,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 627
+   "ms": 1004
   },
   {
    "id": "rel-airflow",
@@ -195,7 +195,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 2396
+   "ms": 2816
   },
   {
    "id": "arxiv",
@@ -205,7 +205,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 644
+   "ms": 627
   },
   {
    "id": "arxiv-ops",
@@ -215,17 +215,17 @@
    "fetched": 15,
    "usable": 5,
    "error": null,
-   "ms": 636
+   "ms": 623
   },
   {
    "id": "hn",
    "name": "Hacker News",
    "type": "hn",
    "status": "ok",
-   "fetched": 18,
-   "usable": 17,
+   "fetched": 17,
+   "usable": 16,
    "error": null,
-   "ms": 759
+   "ms": 1016
   },
   {
    "id": "uscis",
@@ -235,7 +235,7 @@
    "fetched": 250,
    "usable": 2,
    "error": null,
-   "ms": 621
+   "ms": 566
   },
   {
    "id": "newsapi",
@@ -245,7 +245,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 835
+   "ms": 732
   }
  ],
  "items": [
@@ -261,7 +261,13 @@
    "pillar": "data",
    "score": 8.79,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "The new migrating-evaluators-to-agentcore skill automates moving custom evaluators to Amazon Bedrock AgentCore, creating deployment paths, handlers, CDK packages, and score validation.",
+    "why": "Should you verify that migrated evaluator scores match the original ones before using them in production?",
+    "h": "61f5b2b5ea02",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "4fde447e42",
@@ -273,7 +279,7 @@
    "published": "2026-12-22T19:22:06.000Z",
    "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
    "pillar": "ai",
-   "score": 8,
+   "score": 7.99,
    "signals": null,
    "also": []
   },
@@ -301,9 +307,15 @@
    "published": "2026-12-21T20:27:23.000Z",
    "excerpt": "U.S Immigration and Customs Enforcement’s Homeland Security Investigations announced a coordinated compliance operation involving employers participating in the Science, Technology, Engineering and Mathematics Optional Practical Training program.",
    "pillar": "immigration",
-   "score": 7.59,
+   "score": 7.58,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "HSI, USCIS and interagency partners carried out a compliance operation focused on employers in the STEM OPT program in the National Capital Region.",
+    "why": "Should data or AI teams verify that their STEM OPT employer data meets compliance standards and monitor any changes from the operation?",
+    "h": "a4104222d77d",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "f3f3be545e",
@@ -317,7 +329,13 @@
    "pillar": "data",
    "score": 7.56,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "SnapLogic introduced SLIM, an AI‑powered ETL and legacy‑migration tool on Amazon Bedrock AgentCore that automates the full migration lifecycle.",
+    "why": "Should data teams evaluate how a managed agent runtime might reduce migration effort and cost?",
+    "h": "a931544574f1",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "aeb6ccc70b",
@@ -329,9 +347,13 @@
    "published": "2026-12-22T19:00:00.000Z",
    "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
    "pillar": "ai",
-   "score": 7.47,
+   "score": 7.46,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "h": "b46a7b2acd71",
+    "rejected": "not in source: AI"
+   }
   },
   {
    "id": "10d19fa431",
@@ -345,7 +367,13 @@
    "pillar": "ai",
    "score": 7.45,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "The item reports six AI trends for 2027, covering agents in production, data readiness, a wider data stack, new data team roles, AI cost and runtime governance.",
+    "why": "Should data and AI delivery leaders check how prepared they are for production agents and AI cost and runtime governance?",
+    "h": "c4eaa5ab034b",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "ba722fd910",
@@ -357,9 +385,15 @@
    "published": "2026-12-21T17:00:00.000Z",
    "excerpt": "In the final weeks of the year, the pace of Google Cloud’s AI infrastructure and orchestration news didn’t slow down one bit. Whether it was launching a million reinforcement learning sandboxes in under 28 seconds, scaling GKE clusters to 5,000 nodes on demand, or tightening agent governance, observability, and...",
    "pillar": "ai",
-   "score": 7.07,
+   "score": 7.06,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "Google Cloud announced new AI infrastructure updates, including rapid deployment of reinforcement‑learning sandboxes, on‑demand scaling of GKE clusters to thousands of nodes, and tighter agent governance and observability.",
+    "why": "Will the faster sandbox launches and larger cluster scaling affect your AI workload provisioning or monitoring needs?",
+    "h": "88fe3585ac85",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "28d968d7b7",
@@ -373,7 +407,13 @@
    "pillar": "ai",
    "score": 7,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "OpenAI is opening an office in Toronto and hiring locally.",
+    "why": "Should you explore local AI talent or see how Canadian firms are applying AI to inventory and financial document tasks?",
+    "h": "7a5ebac1e1a5",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "89ef39eb0c",
@@ -387,11 +427,17 @@
    "pillar": "ai",
    "score": 6.9,
    "signals": {
-    "hn_points": 766,
-    "hn_comments": 153,
+    "hn_points": 787,
+    "hn_comments": 157,
     "hn_url": "https://news.ycombinator.com/item?id=51008586"
    },
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "Mistral Discovery is a new research team for science that provides open models, datasets and tools for physicists, chemists and mathematicians.",
+    "why": "Should data and AI teams explore these open resources for scientific projects?",
+    "h": "13a8bddb2a78",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "83d30b4ca2",
@@ -405,7 +451,13 @@
    "pillar": "ai",
    "score": 6.87,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "The article explains how to align an LLM judge with human expert ratings by generating a calibration dataset from Amazon Bedrock AgentCore sessions.",
+    "why": "Should you verify how the calibration set and versioning affect the consistency of future LLM judge evaluations?",
+    "h": "ed66579f1308",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "817f3317d1",
@@ -419,11 +471,17 @@
    "pillar": "ai",
    "score": 6.83,
    "signals": {
-    "hn_points": 412,
-    "hn_comments": 203,
+    "hn_points": 417,
+    "hn_comments": 205,
     "hn_url": "https://news.ycombinator.com/item?id=51009951"
    },
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "Claude Opus 5.6 now requires data retention by default.",
+    "why": "Should you verify eligibility to retain zero data retention before moving to the new version?",
+    "h": "d9995c940dc3",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "dd8070af33",
@@ -463,7 +521,7 @@
    "published": "2026-12-21T17:25:00.000Z",
    "excerpt": "Multi-AI means using the best model for each job, regardless of which provider builds...",
    "pillar": "ai",
-   "score": 6.71,
+   "score": 6.7,
    "signals": null,
    "also": []
   },
@@ -491,9 +549,9 @@
    "published": "2026-12-22T17:56:45.000Z",
    "excerpt": "52.0% translated/ported OSS, 18.3% re-implemented code, Coq logic & x86 specs, 20.4% AI proof scripts (5.8% net-new), and 0.003% literal overlap vs 68 repos.",
    "pillar": "ai",
-   "score": 6.62,
+   "score": 6.63,
    "signals": {
-    "hn_points": 169,
+    "hn_points": 177,
     "hn_comments": 64,
     "hn_url": "https://news.ycombinator.com/item?id=51010508"
    },
@@ -525,8 +583,8 @@
    "pillar": "ai",
    "score": 6.49,
    "signals": {
-    "hn_points": 1150,
-    "hn_comments": 585,
+    "hn_points": 1153,
+    "hn_comments": 587,
     "hn_url": "https://news.ycombinator.com/item?id=51000839"
    },
    "also": []
@@ -585,7 +643,7 @@
    "pillar": "ai",
    "score": 6.32,
    "signals": {
-    "hn_points": 1549,
+    "hn_points": 1551,
     "hn_comments": 469,
     "hn_url": "https://news.ycombinator.com/item?id=51002442"
    },
@@ -1116,13 +1174,14 @@
   }
  ],
  "summaries": {
-  "status": "error",
-  "tried": 20,
-  "ok": 0,
+  "status": "partial",
+  "tried": 11,
+  "ok": 9,
   "cached": 0,
-  "rejected": 0,
-  "failed": 20,
-  "error": "HTTP 404",
-  "model": "llama-3.3-70b-versatile"
+  "rejected": 1,
+  "failed": 1,
+  "error": "Groq rate limit (429); remaining stories keep no summary this run",
+  "model": "openai/gpt-oss-120b",
+  "lastRejected": "aeb6ccc70b: not in source: AI"
  }
 }
