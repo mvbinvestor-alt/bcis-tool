@@ -228,7 +228,7 @@ input:focus{outline:none;border-color:var(--gold)}
 
   <div class="sec">Your Take — Required For Power Topics And News</div>
   <textarea id="takeInput" style="min-height:70px" placeholder="One or two raw lines in your own words: what you actually think, something you saw, who you'd credit. The post is built around this."></textarea>
-  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:11px;color:var(--dim);font-family:monospace;line-height:1.5"><input type="checkbox" id="allowDraft" style="margin-top:2px;width:auto;flex:none;padding:0"> Let the AI draft without my take. Usually reads as AI and costs reach.</label>
+  <label style="display:flex;gap:8px;align-items:flex-start;margin-top:6px;font-size:11px;color:var(--dim);font-family:monospace;line-height:1.5"><input type="checkbox" id="allowDraft" style="margin-top:2px;width:auto;flex:none;padding:0"> Let the AI draft without my take (power topics only; news always needs your take). Usually reads as AI and costs reach.</label>
   <div class="sec">Opening Style — Optional</div>
   <select id="hookSelect" style="width:100%;padding:10px;background:var(--bg3);color:var(--text,#F0E8D8);border:1px solid var(--border);border-radius:8px;font-size:13px"><option value="">Auto (his usual opening)</option><option value="0">Contrarian Take</option><option value="1">Number Reveal</option><option value="2">Mistake Confession</option><option value="3">Before / After</option><option value="4">The List Promise</option><option value="5">Insider Secret</option><option value="6">The Callout</option><option value="7">Question Trap</option><option value="8">Story Cold Open</option><option value="9">The Receipt</option><option value="10">Myth Bust</option><option value="11">The Comparison</option><option value="12">Permission Slip</option><option value="13">Pattern Interrupt</option><option value="14">The Warning</option><option value="15">Good vs Great</option><option value="16">Time Anchor</option><option value="17">The Unpopular Rule</option><option value="18">Curiosity Gap</option><option value="19">The Walk-Away</option><option value="20">The Direct Value</option></select>
   <div style="font-size:10px;color:var(--dim);margin:4px 0 0">Proven hook formulas. Used only when your take or the topic has the real detail to fill it; otherwise the post opens plainly. Never invents.</div>
@@ -757,7 +757,7 @@ const STORY_KEYS = {
   "the Amy Keele reunion": /\bamy\b/i,
   "the LEAD conference": /\bLEAD (committee|conference)\b/i,
 };
-const STOCK_RE = /\b(game[- ]changer|unlock(ing)? the potential|leverag(e|ing)|robust|holistic|paradigm shift|at the intersection of|rapidly evolving|in today'?s (landscape|world)|as we navigate|it'?s important to note|excited to share)\b/gi;
+const STOCK_RE = /\b(a (good|great|timely) reminder|reminds? us (that|of)|the sheer \w+|impressive (step|leap)( forward)?|anyone (watching|following) this space|weights and measures|game[- ]changer|unlock(ing)? the potential|leverag(e|ing)|robust|holistic|paradigm shift|at the intersection of|rapidly evolving|in today'?s (landscape|world)|as we navigate|it'?s important to note|excited to share)\b/gi;
 
 const VOICE_PROFILE = `
 
@@ -1049,7 +1049,7 @@ function logComment(){ commentLog.push(Date.now()); commentLog=commentLog.filter
 // Not an AI detector (those are unreliable). This measures how close a draft is to
 // Balaji's own published writing, signal by signal, against his real posts.
 const MONTHS_RE = /\b(January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|weekend|last night|yesterday|this week|last week|this morning)\b/g;
-const SOUND_STOCK_RE = /fundamental shift|human-centered|multidisciplinary|implication[^.]{0,30}is clear|\bwe must\b|as we continue|\bleverag(e|ing)\b|\brobust\b|\bholistic\b|at the intersection|in today'?s (world|landscape)|paradigm|game[- ]changer|unlock(ing)? the (full )?potential|rapidly evolving|it'?s important to note|as we navigate|excited to share|delve/gi;
+const SOUND_STOCK_RE = /a (good|great|timely) reminder|reminds? us (that|of)|the sheer \w+|impressive (step|leap)( forward)?|anyone (watching|following) this space|weights and measures|fundamental shift|human-centered|multidisciplinary|implication[^.]{0,30}is clear|\bwe must\b|as we continue|\bleverag(e|ing)\b|\brobust\b|\bholistic\b|at the intersection|in today'?s (world|landscape)|paradigm|game[- ]changer|unlock(ing)? the (full )?potential|rapidly evolving|it'?s important to note|as we navigate|excited to share|delve/gi;
 
 function voiceFeatures(t){
   const words = t.split(/\s+/).filter(Boolean).length || 1;
@@ -1195,6 +1195,7 @@ function scorePost(text, fmt){
   if(/\b(that'?s|it'?s|this is) not (just )?[^.]{2,40}[,.;] ?(that'?s|it'?s|this is)\b/i.test(text)) flags.push('"not X, it\'s Y" reframe');
   if(/(what do you think|thoughts)\?\s*$/i.test(text.replace(/(#\w+\s*)+$/,'').trim())) flags.push('bland closing question');
   if(first.length > 110) flags.push('long first line');
+  { const g = genericLines(text); if(g.total>=4 && g.generic.length/g.total>=0.6) flags.push('mostly generic lines ('+g.generic.length+' of '+g.total+' have no name, number or personal detail)'); }
   if(!(fmt&&fmt.allowLinks) && /https?:\/\/|www\./i.test(text)) flags.push('link in post body cuts reach');
   const recentStories = recentContext().usedStories;
   Object.entries(STORY_KEYS).forEach(([k,re])=>{ if(recentStories.includes(k) && re.test(text)) flags.push('reuses '+k); });
@@ -1925,9 +1926,9 @@ async function generate(topicText, typeId, mode, realSourceName, story) {
   const _dump = activeSrcTab==='custom' ? ((document.getElementById('customInput')||{}).value||'').trim() : '';
   const _take = _takeBox || _dump;
   const _allow = !!(document.getElementById('allowDraft')||{}).checked;
-  const _needTake = !_take && !_allow;
+  const _needTake = !_take && (_isNews || !_allow);
   const _needNotes = _isNews && !_notes && activeProvider!=='claude';
-  if(_needTake || _needNotes){ gateBlock(topicText, _needTake, _needNotes); return; }
+  if(_needTake || _needNotes){ gateBlock(topicText, _needTake, _needNotes, _isNews); return; }
   const loading = document.getElementById('genLoading');
   const loadingSub = loading.querySelector('div:last-child');
   document.getElementById('variantsSection').style.display='none';
@@ -1952,11 +1953,13 @@ async function generate(topicText, typeId, mode, realSourceName, story) {
   try {
     let subject;
     let sourceDetail = '';
+    let _briefOuter = '';
     if(isCommentary){
       let brief = null;
       if(activeProvider==='claude' && story && story.url){
         if(loadingSub) loadingSub.textContent='READING THE ARTICLE';
         brief = await getArticleBrief(story);
+        _briefOuter = brief || '';
       }
       const groundParts = [];
       if(brief) groundParts.push('WHAT THE ARTICLE ACTUALLY SAYS (read from the page):\n'+brief);
@@ -1999,6 +2002,7 @@ React to it; do not summarise it back. Explain any specialised term in one casua
     let hashData={hashtags:['#EnterpriseAI','#DataLeadership','#AI','#DataCulture'],bestTime:'Tue–Thu 7–9am',viralTip:'Reply to every comment in the first hour.'};
     try{const hs=hashRaw.indexOf('{'),he=hashRaw.lastIndexOf('}')+1;if(hs!==-1)hashData=JSON.parse(hashRaw.slice(hs,he));}catch(e){}
 
+    window._ground = {news:isCommentary, texts:[story&&story.title, story&&story.desc, topicText, _notes, _briefOuter, take, _dump]};
     const scores = posts.map((p,i)=>scorePost(p, FORMATS[i]));
     if(isCommentary && story && story.title){
       posts.forEach((p,i)=>{ const r=relevanceCheck(story.title,p); if(r && !r.ok) scores[i].flags.push('barely mentions the story ('+r.hit.length+' of '+r.terms.length+' key terms). Check it against the article'); });
@@ -2019,7 +2023,10 @@ React to it; do not summarise it back. Explain any specialised term in one casua
 }
 
 function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noScroll) {
-  lastRenderArgs = {hashData,typeId,sourceBadge,formats};
+  const _prevGround = lastRenderArgs && lastRenderArgs.ground;
+  const ground = window._ground || (noScroll ? _prevGround : null) || null;
+  window._ground = null;
+  lastRenderArgs = {hashData,typeId,sourceBadge,formats,ground};
   if(!noScroll) editorNotes = {};
   const section=document.getElementById('variantsSection');
   const wrap=document.getElementById('variantsWrap');
@@ -2059,6 +2066,8 @@ function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noSc
     const sourceLine = (sourceBadge && (sourceBadge.label==='✓ SOURCED FROM LIVE NEWS' || sourceBadge.label==='🔥 LIVE SEARCHED')) ? `\n\n[Reference: ${sourceBadge.detail.replace(/ · (article read( \+ your notes)?|from your notes)$/,'')}]` : '';
     const postWithTags=text.replace(/(#\w+\s*)+$/,'').trim()+sourceLine+'\n\n'+(hashData.hashtags||[]).slice(0,3).join(' ');
     const chip=(k,v,col)=>`<div style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:5px 9px;display:flex;align-items:center;gap:5px"><span style="font-size:8px;color:var(--dim);font-family:monospace">${k}</span><span style="font-size:11px;color:${col}">${v}</span></div>`;
+    const cc = claimCheck(text, ground);
+    const locked = !!(cc && cc.hard.length);
     const sl = soundsLikeScore(text);
     const slChip = chip('SOUNDS LIKE YOU', sl.score+' · '+sl.label, sl.color);
     const slTips = sl.tips.length ? `<div style="padding:6px 14px 0;font-size:11px;color:var(--muted);line-height:1.6">${sl.tips.map(t=>'• '+escH(t)).join('<br>')}</div>` : '';
@@ -2077,10 +2086,12 @@ function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noSc
       </div>
       ${slTips}
       ${aiPanelHtml(text)}
-      <div style="padding:0 14px 8px">${pplButtonHtml('v'+i)}</div>
+      ${claimPanelHtml(i,cc,ground)}
+      ${genericPanelHtml(text)}
+      <div style="padding:8px 14px 8px">${pplButtonHtml('v'+i)}</div>
       <div class="variant-body">${lines}</div>
       <div class="variant-footer" style="flex-wrap:wrap">
-        <button class="copy-btn" style="background:${angle.color};color:#080808;flex:2" onclick="copyTxt(this,'${escJ(postWithTags)}')">COPY POST + TAGS</button>
+        <button class="copy-btn" id="copyBtn${i}" ${locked?'disabled':''} style="background:${angle.color};color:#080808;flex:2;${locked?'opacity:.35':''}" onclick="copyTxt(this,'${escJ(postWithTags)}')">${locked?'LOCKED: TICK THE TERMS ABOVE':'COPY POST + TAGS'}</button>
         <button class="copy-btn" style="background:var(--bg3);color:var(--gold);border:1px solid ${angle.color}33;flex:1;font-size:9px" onclick="copyTxt(this,'${escJ((hashData.hashtags||[]).join(' '))}')">TAGS</button>
         <button class="copy-btn" style="background:var(--bg3);color:#7AC8A0;border:1px solid #7AC8A044;flex:1;font-size:9px" onclick="markPosted(${i},this)" title="Saves this post so future posts don't repeat its story or opening">I POSTED THIS</button>
         <button class="copy-btn" style="background:var(--bg3);color:var(--gold);border:1px solid #C8A96E44;flex:1;font-size:9px" onclick="editorRead(${i},this)">${editorNotes[i]?'EDITOR READ AGAIN':'EDITOR READ'}</button>
@@ -2092,6 +2103,106 @@ function renderVariants(variants,scores,hashData,typeId,sourceBadge,formats,noSc
   if(!noScroll) section.scrollIntoView({behavior:'smooth',block:'start'});
 }
 
+
+
+// ============ V9: CLAIM CHECK, GENERIC LINES ============
+// Names, numbers and descriptive words in a post that are NOT in the story, the pasted notes, the article read or his own take.
+const COMMON_STEMS = new Set('ability about above absolute accept acces accident accord account acros acting action active activiti activity actual added addition additional addres administration adult advanc advantage advice afraid africa african after afternoon again against agency agent agre agree agreement ahead airport album alive allow almost alone along already alternative although alway amaz america american among amount analysi angel animal announc annual another answer anymore anyone anyth anyway anywhere apart apparent appear apple application apply appreciate approach april area around arriv articl article artist asked asking assistant associat association attack attempt attention audience august australia australian author authority available average avoid award aware awesome background balance based basi basic battle beach beautiful beauty became because becom become before began begin beginn behind being believ believe below benefit better between beyond bigger biggest billion birth birthday bitch black block blood board book border bottom bought brain brand break bridge bring britain british broke broken brother brought brown budget build built busines buying california call camera campaign canada canadian cancer cannot capacity capital captain card career carri carry cases catch caught caus cause cell center central centre century certain chairman challenge chance chang change channel character charge charl cheap check chicago chief child children china chinese choice choose chri christ christian christma church citi citizen civil claim clas class classic clean clear click climate clos close closer cloth coach coast coffee collection college color comes coming command comment commercial commission committee common communiti community compani company compar competition complet complete complex computer concept concern condition conference congres connection consider construction contact content continu continue contract control conversation corner correct cost could council count countri country county couple course court cover crazy creat create credit crime criminal critical cros crowd cultural culture current customer daily damage dance dangerou dating daughter david death december decid decide decision defense definite degree demand democratic department describ description design despite detail develop development difference different difficult digital dinner direct direction director discover discussion disease distance district division doctor doing dollar double doubt dream dres drink driv drive driver dropp drug during earlier early earth easi easier eastern eating economic economy edition education effect effective effort eight either election electric element emergency employe ended enemy energy engine engineer england english enjoy enough ensure enter entire environment environmental episode equipment especial establish estate europe european even event eventual every everybody everyone everyth evidence exact example excellent except exchange excit executive exist expect experience explain extra extreme facebook fact fail failure faith fami famili famou fantastic fashion father favorite featur feature february federal feel feeling fellow female festival field fifth fight figur figure fill final financial find finish first fixed flight floor florida flying focu follow football forc force foreign forest forever forget form former forward found foundation fourth france frank freedom french fresh friday friend front fuck fully function fund funny further future games garden general generation george german germany gett girl given gives giving glas global goal going gonna google gotta government governor grade grand great greater greatest green ground group grow growth guard gues guide hand handle happen happy harry having health healthy hear heard heart heavy hello help henry herself high higher highest himself history hold honest horse hospital hotel hour hous house however human hundr husband idea imag image imagine immediate impact important impossible improve includ include income increas increase inde independent india indian individual industrial industry influence information initial injury inside instead institute insurance intelligence intend interest international internet interview introduc investigation investment involv island israel issu issue item itself james january japan japanese jesu johnson join joint jones journal judge justice keep kill know knowledge known labor labour language large larger largest later latest lead leader leadership league learn least leav leave legal length letter level library light like liked likes limit lines link listen literal little lived lives living local locat location london longer look losing loui love loved lower lucky machine magazine magic major majority makes making manag management manager march market marri marriage martin massive master match material matter maybe mean meant media medical medicine meet member memory mental mention message metal method mexico michael middle might miles military million minister minut minute miss mission mobile model modern moment monday money month morn most mother mountain mouth moved movement movi movie moving multiple murder museum music myself named names nation national natural nature near necessary need negative neither network never night nobody normal north northern notes noth notice november nuclear number obama obvious ocean october offer office officer official often older online open operat operation opinion opportunity option order organization original other otherwise outside overall owned owner paper parent pari parliament part parti particular partner party pass patient paying peace people percent perfect performance perhap period person personal peter phone photo physical pick pictur picture piec piece plac place plan plane plann plant play player please plenty point police polici policy politic political popular population position positive possib possible post potential power powerful practice prepar pres presence present president pressure pretty prevent previou previous pric price primary prime prince prior prison private probab problem proces produc produce product production professional professor profile profit program progres project promise proof proper property propos protect protection proud prove provid provide public publish purchase purpose putt quality quarter queen question quick quite radio rais raise range rates rather reach reaction read ready real reality realize reason receiv receive recent record reduce reference region regional regular relat relationship releas release religion religiou remain remember remov remove report republican request requir require research resourc respect response responsibility responsible result return review richard right river robert round royal rules runn russia russian safety sales saturday saying scale scene school science score scott screen search season second secret secretary section security seeing seem sell senate senior sense separate september seri seriou serious serv serve servic service session sett seven several sexual shall shape share shoot short should show shown sides sign significant silver similar simp simple since single sister sites sitt situation skill sleep slight small smaller smart smith social society software soldier solid solution somebody someone someth sometim somewhere song sorry sound sourc source south southern space spanish speak speci special specific speech speed spend spent spirit sport spread spring square staff stage stand standard star start stat state statement station statu steel step steve stick still stock stone stopp store stori story straight strategy street strength stres strong structure student studi study stuff stupid style subject succes successful suggest summer sunday super supp support suppos surface surprise sweet system table taken takes taking talk target taste teach teacher team technical technology television tell term terrible texa thank their themselv theory there therefore these thing think third thoma those though thought thousand three through throughout throw times tired title today together tomorrow tonight total touch tough toward track trade traditional traffic train transfer travel treat treatment trial tried trouble truly trump trust truth trying turn twice twitter types under understand union unique unit university unles until upper useful user using usual valley value variety variou vehicle version victory video view village violence visit voice volume wait walk wanna want washington waste watch water weapon wear weather website wedd week weekend weight weird welcome western whatever where whether which while white whole whose will william window winn winner winter within without woman women wonder wonderful word work worker world worry worse worst worth would writ write written wrong wrote year yesterday young your yourself youth'.split(' '));
+const CLAIM_SAFE = new Set('ai ml it us uk usa eu ceo cto cio cdo cfo hr kpi kpis roi api apis sql llm llms gpu gpus nlp saas b2b pm qa faq pdf ok tv id ux ui mlops llmops devops dataops genai i'.split(' '));
+const CLAIM_KNOWN = new Set('toyota union pacific hallmark ibm xoriant vit zyvolve agavai veeramani avni iyswarya chennai coimbatore india frisco texas dallas linkedin calance'.split(' '));
+const CLAIM_CAL = new Set('monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december'.split(' '));
+function stemW(w){ w = w.toLowerCase(); const r = w.replace(/(ing|ed|es|s|ly)$/,''); return r.length>=4 ? r : w; }
+function claimTokens(text){
+  const out = []; const re = /[A-Za-z0-9][A-Za-z0-9'\u2019\-.]*[A-Za-z0-9]|[A-Za-z0-9]/g; let m;
+  while((m = re.exec(text))){
+    const raw = m[0].replace(/['\u2019]s$/i,'');
+    const pre = text.slice(0, m.index).replace(/[ \t"\u201c'(\[*_]+$/,'');
+    const start = pre==='' || /[.!?\n]$/.test(pre) || /(^|\n)\s*(\d+[.)]|[-\u2022*])$/.test(pre);
+    const norm = raw.toLowerCase();
+    let hard = false;
+    if(!CLAIM_SAFE.has(norm) && !CLAIM_CAL.has(norm) && !/^i['\u2019]/i.test(raw)){
+      if(/\d/.test(raw)){
+        const after = text.slice(m.index + m[0].length);
+        const listMarker = /^\d+$/.test(raw) && start && /^[.)]/.test(after);
+        const smallCount = /^([1-9]|10)$/.test(raw) && !/^\s*(%|x\b|k\b|m\b|b\b)/i.test(after) && !/\$$/.test(pre);
+        hard = !(/^202[4-7]$/.test(raw) || listMarker || smallCount);
+      }
+      else if(/^[A-Z]{2,}$/.test(raw)) hard = true;
+      else if(/[a-z][A-Z]/.test(raw) || /-[A-Z]/.test(raw)) hard = true;
+      else if(/^[A-Z][a-z]{2,}$/.test(raw) && !start) hard = true;
+    }
+    out.push({raw, norm, hard, start});
+  }
+  return out;
+}
+function claimSourceSets(texts){
+  const toks = new Set(), stems = new Set();
+  texts.filter(Boolean).forEach(t=>{
+    (t.match(/[A-Za-z0-9][A-Za-z0-9'\u2019\-.]*[A-Za-z0-9]|[A-Za-z0-9]/g)||[]).forEach(w=>{
+      const n = w.toLowerCase().replace(/['\u2019]s$/,''); toks.add(n); n.split('-').forEach(x=>{ if(x){ toks.add(x); stems.add(stemW(x)); } });
+    });
+  });
+  return {toks, stems};
+}
+function claimCheck(text, ground){
+  if(!ground) return null;
+  const src = claimSourceSets(ground.texts);
+  const toks = claimTokens(text.replace(/(^|\n)\s*#\S+.*$/g,''));
+  const hardSeen = new Set(), hard = [];
+  toks.forEach(t=>{
+    if(!t.hard) return;
+    const n = t.norm.replace(/s$/,'');
+    if(src.toks.has(t.norm) || src.toks.has(n) || CLAIM_KNOWN.has(t.norm)) return;
+    if(!hardSeen.has(t.norm)){ hardSeen.add(t.norm); hard.push(t.raw); }
+  });
+  const soft = []; const softSeen = new Set();
+  if(ground.news){
+    toks.forEach(t=>{
+      if(t.hard || !/^[a-z]+$/i.test(t.raw) || t.raw.length<5) return;
+      const st = stemW(t.norm);
+      if(COMMON_STEMS.has(st) || src.stems.has(st) || CLAIM_KNOWN.has(t.norm) || softSeen.has(st)) return;
+      softSeen.add(st); soft.push(t.norm);
+    });
+  }
+  return {hard, soft};
+}
+function genericLines(text){
+  const clean = text.replace(/(^|\n)\s*#\S+.*$/g,'').replace(/\[Reference:[^\]]*\]/g,'');
+  const sents = clean.split(/\n+/).flatMap(l=>l.split(/(?<=[.!?])\s+/)).map(s=>s.trim()).filter(s=>s.split(/\s+/).length>=8);
+  const generic = sents.filter(s=>!/\d/.test(s) && !claimTokens(s).some(t=>t.hard) && !/\b(I|I'm|I've|I'd|I'll|my|me|mine|myself)\b/.test(s));
+  return {generic, total:sents.length};
+}
+function claimPanelHtml(i, cc, ground){
+  if(!ground || !cc) return '';
+  let h = '';
+  if(cc.hard.length){
+    h += `<div style="margin:8px 14px 0;border:1px solid #C4787866;background:#C4787812;border-radius:8px;padding:10px 12px">
+      <div style="font-size:9px;letter-spacing:2px;color:#C47878;font-family:monospace;margin-bottom:6px">NOT IN YOUR SOURCE OR YOUR TAKE</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:6px">These names, numbers or terms appear in the post but not in the story, your notes or your take. Check each one against the page, then tick it. Copy stays locked until every box is ticked, or you delete the line.</div>
+      ${cc.hard.map(t=>`<label style="display:flex;gap:8px;align-items:center;font-size:12px;color:var(--text,#F0E8D8);font-family:monospace;margin:4px 0"><input type="checkbox" class="claimbox-${i}" onchange="claimTick(${i})" style="width:auto;flex:none;padding:0"> ${escH(t)}</label>`).join('')}
+    </div>`;
+  } else {
+    h += `<div style="margin:8px 14px 0;font-size:10px;font-family:monospace;color:#7AC8A0">CLAIM CHECK · every name and number appears in your source or your take</div>`;
+  }
+  if(cc.soft.length){
+    const shown = cc.soft.slice(0,10);
+    h += `<div style="margin:6px 14px 0;font-size:11px;color:#C8956E;line-height:1.6;font-family:monospace">Descriptive words not in your source or take: ${shown.map(escH).join(', ')}${cc.soft.length>10?' +'+(cc.soft.length-10)+' more':''}. If any of these are facts about the story, check them on the page.</div>`;
+  }
+  return h;
+}
+function claimTick(i){
+  const boxes = [...document.querySelectorAll('.claimbox-'+i)];
+  const btn = document.getElementById('copyBtn'+i); if(!btn) return;
+  const ok = boxes.every(b=>b.checked);
+  btn.disabled = !ok; btn.style.opacity = ok ? '1' : '.35';
+  btn.textContent = ok ? 'COPY POST + TAGS' : 'LOCKED: TICK THE TERMS ABOVE';
+}
+function genericPanelHtml(text){
+  const g = genericLines(text);
+  if(g.total < 3 || g.generic.length/g.total < 0.5) return '';
+  const ex = g.generic.slice(0,3).map(s=>'\u201c'+escH(s.length>90?s.slice(0,87)+'...':s)+'\u201d').join('<br>');
+  return `<div style="margin:6px 14px 0;font-size:11px;color:#C8956E;line-height:1.6;font-family:monospace">GENERIC LINES · ${g.generic.length} of ${g.total} sentences have no name, number or personal detail:<br><span style="color:var(--muted)">${ex}</span><br>Cut them or add a real detail.</div>`;
+}
 
 // ============ V8: SOURCE LINKS, GROUNDING, LIGHT-EDIT MODE, PERPLEXITY ============
 function safeUrl(u){ try{ const x=new URL(u); return /^https?:$/.test(x.protocol) ? x.href : ''; }catch(e){ return ''; } }
@@ -2136,16 +2247,17 @@ function relevanceCheck(headline, post){
 }
 
 // ---- no take, no draft: say so and offer angles to react to ----
-function gateBlock(topicText, needTake, needNotes){
+function gateBlock(topicText, needTake, needNotes, isNews){
   if(activeSrcTab==='edit') showSrc(needNotes ? 'live' : 'seeds');
   window._anglesTopic = topicText;
   const parts = [];
   if(needNotes) parts.push("BCIS only has the headline for this story and will not write from a headline alone. Tap READ ORIGINAL, then paste the two or three lines that matter into the box under the story.");
-  if(needTake) parts.push("Add your own take first: one or two raw lines in 'Your Take'. A post written without your take reads as AI, and that is what cost you reach.");
+  if(needTake) parts.push(isNews ? "For news, BCIS never drafts without your take. Answer the three questions below in 'Your Take' (say them by voice)." : "Add your own take first: one or two raw lines in 'Your Take'. A post written without your take reads as AI, and that is what cost you reach.");
   showErr('genErr', 'Stopped on purpose. ' + parts.join(' ') + ' Then generate again.');
   const out = document.getElementById('anglesOut');
   if(out){
-    if(needTake){ out.style.display='block'; out.innerHTML = `<button class="btn btn-outline" onclick="genAngles()">GET ANGLES (QUESTIONS, NOT A POST)</button><div id="anglesList"></div>`; }
+    if(needTake && isNews){ out.style.display='block'; out.innerHTML = ['1. What did you actually see or read here? One specific thing.','2. What surprised you, or what did you disagree with?','3. Where have you seen the same thing in your own work? (No names needed.)'].map(q=>`<div style="padding:9px 10px;margin-top:6px;background:var(--bg3);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--text,#F0E8D8);line-height:1.5">${q}</div>`).join('') + `<button class="btn btn-outline" style="margin-top:8px" onclick="genAngles()">NOT SURE? GET MORE QUESTIONS</button><div id="anglesList"></div>`; }
+    else if(needTake){ out.style.display='block'; out.innerHTML = `<button class="btn btn-outline" onclick="genAngles()">GET ANGLES (QUESTIONS, NOT A POST)</button><div id="anglesList"></div>`; }
     else out.style.display='none';
   }
 }
