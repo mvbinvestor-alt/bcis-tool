@@ -4,6 +4,7 @@
 // and writes news.json with a per-source health report. A failing source is reported,
 // never hidden. Usage: node scripts/fetch-news.mjs [--sources sources.json] [--out news.json]
 
+import { summarizeItems } from './summarize.mjs';
 import fs from 'node:fs/promises';
 import crypto from 'node:crypto';
 import path from 'node:path';
@@ -298,6 +299,12 @@ async function main() {
       const prev = JSON.parse(await fs.readFile(outFile, 'utf8'));
       if (prev.items && prev.items.length) { payload = { ...payload, stale: true, items: prev.items, previous_generated_at: prev.stale ? prev.previous_generated_at : prev.generated_at }; }
     } catch { /* no previous file */ }
+  }
+  if (!payload.stale) {
+    let prevItems = [];
+    try { prevItems = JSON.parse(await fs.readFile(outFile, 'utf8')).items || []; } catch { /* first run */ }
+    payload.summaries = await summarizeItems(payload.items, { key: process.env.GROQ_API_KEY, prevItems, max: (cfg.settings && cfg.settings.summarize) || 20, fetchImpl: globalThis.fetch });
+    console.log('summaries:', JSON.stringify(payload.summaries));
   }
   await fs.writeFile(outFile, JSON.stringify(payload, null, 1) + '\n');
   for (const h of res.health) console.log(`${h.status.toUpperCase().padEnd(7)} ${h.id.padEnd(14)} fetched=${String(h.fetched).padStart(3)} usable=${String(h.usable).padStart(3)} ${h.ms}ms ${h.error || ''}`);

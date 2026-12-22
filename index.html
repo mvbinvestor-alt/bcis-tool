@@ -1345,7 +1345,7 @@ function mapServerItem(it){
     source: '📡 '+it.site, site: it.site, title: it.title, desc: it.excerpt||'', url: it.url,
     pillar: COLORS[it.pillar] ? it.pillar : 'global',
     time: ts ? formatTime(it.published) : 'date unknown', ts: ts||0,
-    score: it.score, signals: it.signals||null, also: it.also||[], id: it.id, tier: it.tier, fromServer: true,
+    score: it.score, signals: it.signals||null, also: it.also||[], id: it.id, tier: it.tier, fromServer: true, summary: it.summary||null,
   };
 }
 function savedNews(){ try{ return JSON.parse(localStorage.getItem('bcis_saved_news')||'[]'); }catch(e){ return []; } }
@@ -1686,6 +1686,7 @@ function renderNewsGrid() {
       </div>
       <div class="news-title">${escH(item.title)}</div>
       ${desc?`<div class="news-desc">${escH(desc.substring(0,item.fromServer?240:120))}${desc.length>(item.fromServer?240:120)?'...':''}</div>`:''}
+      ${item.summary&&item.summary.what?`<div class="news-summary" style="margin:6px 0 2px;padding:7px 9px;border-left:2px solid #C8956E88;background:#C8956E10;border-radius:4px;font-size:11px;line-height:1.55;color:var(--muted)"><div style="font-size:8px;letter-spacing:1.5px;color:#C8956E;font-family:monospace;margin-bottom:3px">MACHINE-WRITTEN · FROM THE EXCERPT ONLY · CHECK THE PAGE</div>${escH(item.summary.what)}<br><span style="color:var(--text,#F0E8D8)">Worth checking: ${escH(item.summary.why)}</span></div>`:''}
       ${chips.length?`<div style="font-size:10px;color:var(--dim);font-family:monospace;line-height:1.6;margin-bottom:8px">${chips.join(' · ')}${item.score!=null?' · rank '+item.score:''}</div>`:''}
       <div style="display:flex;gap:6px;align-items:stretch;margin-bottom:6px"><div style="flex:1">${readLinkHtml(item.url,true)}</div><button class="news-btn" style="flex:1;width:auto" onclick="toggleSaveNews(${i})">${isSaved(item)?'★ Saved':'☆ Save'}</button></div>
       <div style="display:flex;gap:6px;align-items:stretch"><button class="news-btn" style="flex:1;width:auto;border-color:#7AC8A0;color:#7AC8A0" onclick="takeOnStory(${i})">🎙 I HAVE A TAKE</button><button class="news-btn" style="flex:1;width:auto" onclick="selectLiveStory(${i})">→ Use This Story</button></div>

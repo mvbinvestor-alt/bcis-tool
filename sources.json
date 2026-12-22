@@ -5,7 +5,7 @@
     "maxItems": 60,
     "perSourceCap": 4,
     "reserve": { "research": 6 },
-    "enrichTop": 12
+    "enrichTop": 12, "summarize": 20
   },
   "tierWeight": { "primary": 3, "trade": 2, "release": 2, "community": 1.5, "research": 1.2 },
   "blockDomains": [
