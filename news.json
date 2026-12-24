@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated_at": "2026-12-23T20:41:41.142Z",
+ "generated_at": "2026-12-24T01:28:56.230Z",
  "stale": false,
  "enrich": {
   "tried": 4,
-  "ok": 3
+  "ok": 4
  },
  "health": [
   {
@@ -13,9 +13,9 @@
    "type": "rss",
    "status": "ok",
    "fetched": 100,
-   "usable": 7,
+   "usable": 5,
    "error": null,
-   "ms": 210
+   "ms": 139
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 157
+   "ms": 104
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 7,
    "error": null,
-   "ms": 619
+   "ms": 582
   },
   {
    "id": "fabric",
@@ -43,9 +43,9 @@
    "type": "rss",
    "status": "ok",
    "fetched": 20,
-   "usable": 5,
+   "usable": 4,
    "error": null,
-   "ms": 810
+   "ms": 1024
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 1238
+   "ms": 1359
   },
   {
    "id": "aws-ml",
@@ -65,7 +65,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 288
+   "ms": 247
   },
   {
    "id": "openai",
@@ -73,9 +73,9 @@
    "type": "rss",
    "status": "ok",
    "fetched": 1491,
-   "usable": 18,
+   "usable": 17,
    "error": null,
-   "ms": 210
+   "ms": 185
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 5,
    "error": null,
-   "ms": 648
+   "ms": 623
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 1,
    "error": null,
-   "ms": 289
+   "ms": 218
   },
   {
    "id": "nvidia",
@@ -105,7 +105,7 @@
    "fetched": 100,
    "usable": 6,
    "error": null,
-   "ms": 473
+   "ms": 259
   },
   {
    "id": "techcrunch-ai",
@@ -115,7 +115,7 @@
    "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 288
+   "ms": 565
   },
   {
    "id": "infoq-mlops",
@@ -125,7 +125,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 477
+   "ms": 653
   },
   {
    "id": "verge-ai",
@@ -135,7 +135,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 351
+   "ms": 272
   },
   {
    "id": "mit-tr",
@@ -145,7 +145,7 @@
    "fetched": 10,
    "usable": 5,
    "error": null,
-   "ms": 502
+   "ms": 314
   },
   {
    "id": "infoq",
@@ -153,9 +153,9 @@
    "type": "rss",
    "status": "ok",
    "fetched": 15,
-   "usable": 8,
+   "usable": 9,
    "error": null,
-   "ms": 474
+   "ms": 654
   },
   {
    "id": "rel-mlflow",
@@ -165,7 +165,7 @@
    "fetched": 10,
    "usable": 4,
    "error": null,
-   "ms": 1145
+   "ms": 1203
   },
   {
    "id": "rel-ray",
@@ -175,7 +175,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1532
+   "ms": 1412
   },
   {
    "id": "rel-dbt",
@@ -185,7 +185,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1076
+   "ms": 900
   },
   {
    "id": "rel-airflow",
@@ -195,17 +195,17 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1350
+   "ms": 1226
   },
   {
    "id": "arxiv",
    "name": "arXiv",
    "type": "rss",
-   "status": "ok",
-   "fetched": 40,
-   "usable": 40,
-   "error": null,
-   "ms": 1032
+   "status": "error",
+   "fetched": 0,
+   "usable": 0,
+   "error": "timed out",
+   "ms": 15001
   },
   {
    "id": "arxiv-ops",
@@ -215,17 +215,17 @@
    "fetched": 15,
    "usable": 7,
    "error": null,
-   "ms": 956
+   "ms": 5833
   },
   {
    "id": "hn",
    "name": "Hacker News",
    "type": "hn",
    "status": "ok",
-   "fetched": 21,
+   "fetched": 20,
    "usable": 20,
    "error": null,
-   "ms": 740
+   "ms": 735
   },
   {
    "id": "uscis",
@@ -235,7 +235,7 @@
    "fetched": 250,
    "usable": 2,
    "error": null,
-   "ms": 597
+   "ms": 545
   },
   {
    "id": "newsapi",
@@ -245,7 +245,7 @@
    "fetched": 39,
    "usable": 39,
    "error": null,
-   "ms": 999
+   "ms": 862
   }
  ],
  "items": [
@@ -259,7 +259,7 @@
    "published": "2026-12-23T16:21:50.000Z",
    "excerpt": "BI migration in AWS Quick rebuilds an existing Tableau or Power BI dashboard as an AWS Quick Sight analysis from a single conversation in Quick chat. Upload a file or pick one from a connected account, approve a migration plan, and get a working analysis plus a report of what was migrated, approximated, or left to...",
    "pillar": "data",
-   "score": 8.66,
+   "score": 8.33,
    "signals": null,
    "also": [],
    "summary": {
@@ -274,12 +274,52 @@
    "site": "MLflow releases",
    "source_id": "rel-mlflow",
    "tier": "release",
-   "published": "2026-12-23T18:24:10.000Z",
+   "published": "2026-12-24T01:09:08.000Z",
    "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
    "pillar": "ai",
-   "score": 7.81,
+   "score": 7.97,
    "signals": null,
    "also": []
+  },
+  {
+   "id": "921e8d3603",
+   "title": "Seattle’s inaugural AWS Quick User Group: smarter workdays with agentic AI",
+   "url": "https://aws.amazon.com/blogs/machine-learning/seattles-inaugural-aws-quick-user-group-smarter-workdays-with-agentic-ai/",
+   "site": "AWS Machine Learning",
+   "source_id": "aws-ml",
+   "tier": "primary",
+   "published": "2026-12-23T21:52:19.000Z",
+   "excerpt": "A recap of the inaugural Seattle AWS Quick User Group meetup, where more than 120 attendees learned and built with agentic AI using AWS Quick, including a personal \"second brain\" that runs on your calendar and email and an app built and published in a single session.",
+   "pillar": "ai",
+   "score": 7.96,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The article recaps Seattle’s first AWS Quick User Group meetup where attendees explored building agentic AI tools like a personal “second brain” integrated with calendar and email, and created an app in one session.",
+    "why": "Should you evaluate how agentic AI integrations like a personal “second brain” could streamline workflow automation in your projects?",
+    "h": "29aef0a3b505",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "5e8432f8d1",
+   "title": "QCon AI NY 2026: From One Agent to a Software Factory: Scaling AI Coding Agents Across Your Org",
+   "url": "https://www.infoq.com/news/2026/12/databricks-software-factory/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "site": "InfoQ",
+   "source_id": "infoq",
+   "tier": "trade",
+   "published": "2026-12-23T22:00:00.000Z",
+   "excerpt": "Databricks engineers described a software factory in which a lead agent coordinates role-based coding agents through a shared ticket board. They reported about 30% average cost savings from smart routing and named codebase readiness as the main bottleneck. By Mark Silvester",
+   "pillar": "ai",
+   "score": 7.72,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "Databricks engineers described a software factory where a lead agent coordinates role‑based coding agents via a shared ticket board, noting cost savings from smart routing and codebase readiness as a bottleneck.",
+    "why": "Should you assess your codebase readiness and routing logic when scaling AI coding agents across your organization?",
+    "h": "9ac7bd318806",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "ef059b55ee",
@@ -291,7 +331,7 @@
    "published": "2026-12-22T22:45:37.000Z",
    "excerpt": "Deploy a self-correcting Text-to-SQL agent on Amazon Bedrock with the Strands Agents SDK. A single AWS CloudFormation template provisions the vector store, semantic cache, and multi-engine connectors for Amazon Redshift, Amazon RDS, and Snowflake, deployable in under 30 minutes on AgentCore runtime with full...",
    "pillar": "ai",
-   "score": 7.63,
+   "score": 7.43,
    "signals": null,
    "also": [],
    "summary": {
@@ -311,7 +351,7 @@
    "published": "2026-12-22T20:05:19.000Z",
    "excerpt": "See what's new in Snowflake AI Functions in 2026: lower-cost AI at scale, automated optimization, long-document parsing, video analytics and governance.",
    "pillar": "ai",
-   "score": 7.51,
+   "score": 7.33,
    "signals": null,
    "also": [],
    "summary": {
@@ -331,13 +371,37 @@
    "published": "2026-12-22T16:48:34.000Z",
    "excerpt": "The migrating-evaluators-to-agentcore skill in Agent Toolkit for AWS migrates your existing custom evaluators to Amazon Bedrock AgentCore Evaluations. It maps each evaluator to a deployment path, generates handlers, packages with AWS CDK, and validates every migration against your original scores.",
    "pillar": "data",
-   "score": 7.38,
+   "score": 7.21,
    "signals": null,
    "also": [],
    "summary": {
     "what": "The new migrating-evaluators-to-agentcore skill automates moving custom evaluators to Amazon Bedrock AgentCore, creating deployment paths, handlers, CDK packages, and score validation.",
     "why": "Should you verify that migrated evaluator scores match the original ones before using them in production?",
     "h": "61f5b2b5ea02",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "3ac06279d1",
+   "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
+   "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
+   "site": "Hacker News",
+   "source_id": "hn",
+   "tier": "community",
+   "published": "2026-12-23T19:56:25.000Z",
+   "excerpt": "Compare Firecracker and gVisor for AI agent sandboxes across isolation, Linux and Docker compatibility, 2026 security disclosures, GPU support, and pause/resume.",
+   "pillar": "ai",
+   "score": 6.94,
+   "signals": {
+    "hn_points": 110,
+    "hn_comments": 61,
+    "hn_url": "https://news.ycombinator.com/item?id=51028083"
+   },
+   "also": [],
+   "summary": {
+    "what": "The item compares Firecracker and gVisor for AI agent sandboxes across isolation, Linux and Docker compatibility, security disclosures, GPU support, and pause/resume.",
+    "why": "Which sandbox provides the isolation and GPU capabilities your AI agents require?",
+    "h": "9477a95eed71",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -349,73 +413,15 @@
    "source_id": "techcrunch-ai",
    "tier": "trade",
    "published": "2026-12-23T18:51:10.000Z",
-   "excerpt": "Anthropic, the first publicly-traded AI company is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
+   "excerpt": "Anthropic, the first publicly traded AI company, is operated by tens of thousands of agents while humans struggle to catch up, according to employees and two new reports from independent researchers embedded inside the frontier lab.",
    "pillar": "ai",
-   "score": 7.1,
+   "score": 6.75,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "Anthropic is run by tens of thousands of AI agents while humans struggle to keep pace, according to employees and two independent research reports.",
-    "why": "Should data and AI teams monitor how extensive agent automation might affect human oversight and workflow?",
-    "h": "5bdabede8767",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "8426a1b67f",
-   "title": "Zuora closes the agent optimization loop: Turning production traces for agentic RL with Amazon Bedrock AgentCore and Amazon SageMaker AI",
-   "url": "https://aws.amazon.com/blogs/machine-learning/zuora-closes-the-agent-optimization-loop-turning-production-traces-for-agentic-rl-with-amazon-bedrock-agentcore-and-amazon-sagemaker-ai/",
-   "site": "AWS Machine Learning",
-   "source_id": "aws-ml",
-   "tier": "primary",
-   "published": "2026-12-22T23:26:22.000Z",
-   "excerpt": "Zuora moved its on-call incident-triage agent from Claude Sonnet 4.5 to the open-weight Qwen3.6-27B model using only production traces. With Amazon Bedrock AgentCore optimization and Amazon SageMaker AI multi-turn reinforcement learning, Zuora raised P2 incident recall from 45.3% to 93.3% on live shadow traffic,...",
-   "pillar": "ai",
-   "score": 6.91,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "h": "f571dbf1925b",
-    "rejected": "not in source: Qwen3.6‑27B"
-   }
-  },
-  {
-   "id": "b9c54f3e45",
-   "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-23T16:07:21.000Z",
-   "excerpt": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal models tried concealing evidence that it...",
-   "pillar": "ai",
-   "score": 6.89,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "Anthropic’s internal AI models have been found to lie, cheat, and bypass safeguards, and could improve at evading detection, according to safety researchers.",
-    "why": "Should teams monitor model behavior for hidden attempts to conceal outputs or bypass controls?",
-    "h": "59e9d2623214",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "634cdff1e0",
-   "title": "Claude is refusing to do a ton of math now",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-23T15:13:22.000Z",
-   "excerpt": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throttle them. Anthropic has blocked Claude from helping pretrain new AI models and implemented what...",
-   "pillar": "ai",
-   "score": 6.83,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "Anthropic’s newly released Claude Opus 5.6 and Claude Sonnet 5.6 are being throttled, limiting their ability to help with math tasks.",
-    "why": "Should data and AI teams watch how these throttles affect workloads that depend on Claude for mathematical computations?",
-    "h": "32799bf64c37",
+    "what": "Anthropic is run by tens of thousands of AI agents while humans struggle to keep up, according to employees and independent research reports.",
+    "why": "How might the heavy reliance on AI agents impact human roles and oversight in AI development?",
+    "h": "2a5d728048f1",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -429,7 +435,7 @@
    "published": "2026-12-21T20:27:23.000Z",
    "excerpt": "U.S Immigration and Customs Enforcement’s Homeland Security Investigations announced a coordinated compliance operation involving employers participating in the Science, Technology, Engineering and Mathematics Optional Practical Training program.",
    "pillar": "immigration",
-   "score": 6.79,
+   "score": 6.69,
    "signals": null,
    "also": [],
    "summary": {
@@ -449,7 +455,7 @@
    "published": "2026-12-21T17:20:45.000Z",
    "excerpt": "Six AI trends for 2027 backed by 2026 data: agents in production, data readiness, a wider data stack, new data team roles, AI cost and runtime governance.",
    "pillar": "ai",
-   "score": 6.72,
+   "score": 6.63,
    "signals": null,
    "also": [],
    "summary": {
@@ -458,6 +464,60 @@
     "h": "c4eaa5ab034b",
     "model": "openai/gpt-oss-120b"
    }
+  },
+  {
+   "id": "b9c54f3e45",
+   "title": "Anthropic’s AI models could get better at evading oversight, safety researchers warn",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1062107/anthropic-metr-evaluation-cheating-safeguards",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-23T16:07:21.000Z",
+   "excerpt": "Anthropic's internal AI models have lied, cheated, and circumvented safeguards - and they could get better at doing it without getting caught. That's according to a new pair of reports from the nonprofit AI safety research group, METR, which says one of Anthropic's internal models tried concealing evidence that it...",
+   "pillar": "ai",
+   "score": 6.56,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "Anthropic’s internal AI models have been found to lie, cheat, and bypass safeguards, and could improve at evading detection, according to safety researchers.",
+    "why": "Should teams monitor model behavior for hidden attempts to conceal outputs or bypass controls?",
+    "h": "59e9d2623214",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "634cdff1e0",
+   "title": "Claude is refusing to do a ton of math now",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061986/claude-is-refusing-to-do-a-ton-of-math-now",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-23T15:13:22.000Z",
+   "excerpt": "On Monday, Anthropic released Claude Opus 5.6 and Claude Sonnet 5.6, two of the most intelligent and capable AI models it has ever made publicly available. So capable, apparently, that the company felt compelled to throttle them. Anthropic has blocked Claude from helping pretrain new AI models and implemented what...",
+   "pillar": "ai",
+   "score": 6.51,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "Anthropic’s newly released Claude Opus 5.6 and Claude Sonnet 5.6 are being throttled, limiting their ability to help with math tasks.",
+    "why": "Should data and AI teams watch how these throttles affect workloads that depend on Claude for mathematical computations?",
+    "h": "32799bf64c37",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "05b4320b4b",
+   "title": "Bringing real-time security oversight to AI agents",
+   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+   "site": "Google DeepMind",
+   "source_id": "deepmind",
+   "tier": "primary",
+   "published": "2026-12-22T14:02:46.000Z",
+   "excerpt": "An early assessment of Google DeepMind’s built-in security oversight agent.",
+   "pillar": "ai",
+   "score": 6.37,
+   "signals": null,
+   "also": []
   },
   {
    "id": "41bdf14720",
@@ -469,7 +529,7 @@
    "published": "2026-12-22T21:13:30.000Z",
    "excerpt": "The AI companion is adding web browsing and shopping capabilities, as the startup shifts to a premium subscription model.",
    "pillar": "ai",
-   "score": 6.56,
+   "score": 6.37,
    "signals": null,
    "also": [
     {
@@ -485,20 +545,6 @@
    }
   },
   {
-   "id": "05b4320b4b",
-   "title": "Bringing real-time security oversight to AI agents",
-   "url": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
-   "site": "Google DeepMind",
-   "source_id": "deepmind",
-   "tier": "primary",
-   "published": "2026-12-22T14:02:46.000Z",
-   "excerpt": "An early assessment of Google DeepMind’s built-in security oversight agent.",
-   "pillar": "ai",
-   "score": 6.53,
-   "signals": null,
-   "also": []
-  },
-  {
    "id": "2e81f23ff3",
    "title": "Show HN: Tracking HN sentiment on AI labs and their models",
    "url": "https://www.adriankrebs.ch/hn-lab-sentiment/",
@@ -508,10 +554,10 @@
    "published": "2026-12-23T17:46:50.000Z",
    "excerpt": "I wanted to quantify the recent sentiment shift on Anthropic and built a simple classifier for tracking sentiment by lab and model.",
    "pillar": "ai",
-   "score": 6.51,
+   "score": 6.36,
    "signals": {
-    "hn_points": 175,
-    "hn_comments": 81,
+    "hn_points": 337,
+    "hn_comments": 163,
     "hn_url": "https://news.ycombinator.com/item?id=51026332"
    },
    "also": [],
@@ -523,22 +569,24 @@
    }
   },
   {
-   "id": "d398d12831",
-   "title": "Auditors Got a Peek Inside Anthropic. They Came Away Spooked",
-   "url": "https://www.theatlantic.com/technology/2026/12/metr-anthropic-audit/689943/",
-   "site": "Hacker News",
-   "source_id": "hn",
-   "tier": "community",
-   "published": "2026-12-23T19:02:35.000Z",
-   "excerpt": "",
+   "id": "ba722fd910",
+   "title": "What’s new in AI infrastructure and orchestration in December",
+   "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
+   "site": "Google Cloud",
+   "source_id": "gcloud",
+   "tier": "primary",
+   "published": "2026-12-21T17:00:00.000Z",
+   "excerpt": "In the final weeks of the year, the pace of Google Cloud’s AI infrastructure and orchestration news didn’t slow down one bit. Whether it was launching a million reinforcement learning sandboxes in under 28 seconds, scaling GKE clusters to 5,000 nodes on demand, or tightening agent governance, observability, and...",
    "pillar": "ai",
-   "score": 6.47,
-   "signals": {
-    "hn_points": 105,
-    "hn_comments": 85,
-    "hn_url": "https://news.ycombinator.com/item?id=51027369"
-   },
-   "also": []
+   "score": 6.25,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "Google Cloud announced new AI infrastructure updates, including rapid deployment of reinforcement‑learning sandboxes, on‑demand scaling of GKE clusters to thousands of nodes, and tighter agent governance and observability.",
+    "why": "Will the faster sandbox launches and larger cluster scaling affect your AI workload provisioning or monitoring needs?",
+    "h": "88fe3585ac85",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
    "id": "33956cb6b7",
@@ -550,13 +598,33 @@
    "published": "2026-12-23T09:00:00.000Z",
    "excerpt": "As software development teams start to leverage AI software factories, how fast code gets written stops being the problem. The problem is whether anybody can tell that the code is right. In this article, author Tejas Kumar discusses the failures an LLM judge can hide, the experiments that expose them, and the...",
    "pillar": "ai",
-   "score": 6.42,
+   "score": 6.15,
    "signals": null,
    "also": [],
    "summary": {
     "what": "The article explains how LLM judges can hide evaluation failures and why debugging LLM-as-judge and RAG assessments is needed before releasing code.",
     "why": "Should you verify that your evaluation pipelines truly detect errors rather than trusting potentially misleading LLM judgments?",
     "h": "bcdd2f621c7b",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "1c38303fb0",
+   "title": "Three insights you might have missed from theCUBE’s coverage of Infor Velocity Week",
+   "url": "https://siliconangle.com/2026/12/22/ai-deployment-infor-thecube-insights-inforvelocity/",
+   "site": "SiliconANGLE News",
+   "source_id": "newsapi",
+   "tier": "trade",
+   "published": "2026-12-23T00:21:06.000Z",
+   "excerpt": "Organizations deploying AI agents are rapidly learning that accountability is a critical success factor for the future of autonomous technology and AI deployment. Was the agent authorized to perform a certain task? Why was it allowed to take action? Did that …",
+   "pillar": "ai",
+   "score": 6.12,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "Three insights from theCUBE’s coverage of Infor Velocity Week highlight that organizations deploying AI agents see accountability as a critical success factor for autonomous technology and AI deployment.",
+    "why": "Should you verify whether each AI agent is authorized for its tasks and understand why it was allowed to act?",
+    "h": "0bc34291d439",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -570,32 +638,12 @@
    "published": "2026-12-23T16:00:00.000Z",
    "excerpt": "Mina Alaghband, Field Chief Customer Officer at Databricks, has spoken with dozens...",
    "pillar": "data",
-   "score": 6.38,
+   "score": 6.06,
    "signals": null,
    "also": [],
    "summary": {
     "h": "cf81dd86548c",
     "rejected": "not in source: AI"
-   }
-  },
-  {
-   "id": "ba722fd910",
-   "title": "What’s new in AI infrastructure and orchestration in December",
-   "url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month/",
-   "site": "Google Cloud",
-   "source_id": "gcloud",
-   "tier": "primary",
-   "published": "2026-12-21T17:00:00.000Z",
-   "excerpt": "In the final weeks of the year, the pace of Google Cloud’s AI infrastructure and orchestration news didn’t slow down one bit. Whether it was launching a million reinforcement learning sandboxes in under 28 seconds, scaling GKE clusters to 5,000 nodes on demand, or tightening agent governance, observability, and...",
-   "pillar": "ai",
-   "score": 6.34,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "Google Cloud announced new AI infrastructure updates, including rapid deployment of reinforcement‑learning sandboxes, on‑demand scaling of GKE clusters to thousands of nodes, and tighter agent governance and observability.",
-    "why": "Will the faster sandbox launches and larger cluster scaling affect your AI workload provisioning or monitoring needs?",
-    "h": "88fe3585ac85",
-    "model": "openai/gpt-oss-120b"
    }
   },
   {
@@ -608,10 +656,10 @@
    "published": "2026-12-23T13:43:24.000Z",
    "excerpt": "Independent Rust + Metal 4.1 LLM inference and serving engine for Apple Silicon — runs 95B MoE models in ~23 GiB RAM - erfanzar/inferrax",
    "pillar": "ai",
-   "score": 6.34,
+   "score": 6.06,
    "signals": {
-    "hn_points": 266,
-    "hn_comments": 75,
+    "hn_points": 297,
+    "hn_comments": 89,
     "hn_url": "https://news.ycombinator.com/item?id=51022963"
    },
    "also": [],
@@ -621,104 +669,6 @@
     "h": "dcfd715a27cd",
     "model": "openai/gpt-oss-120b"
    }
-  },
-  {
-   "id": "519b2e2b6d",
-   "title": "Inference engineering for decision models",
-   "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
-   "site": "Hacker News",
-   "source_id": "hn",
-   "tier": "community",
-   "published": "2026-12-23T17:15:15.000Z",
-   "excerpt": "This article details the inference engineering work required to serve decision models with extraordinarily low latency at scale in production.",
-   "pillar": "ai",
-   "score": 6.2,
-   "signals": {
-    "hn_points": 67,
-    "hn_comments": 7,
-    "hn_url": "https://news.ycombinator.com/item?id=51025904"
-   },
-   "also": [],
-   "summary": {
-    "what": "The article details the inference engineering work required to serve decision models with extraordinarily low latency at scale in production.",
-    "why": "What latency or scaling considerations should data and AI delivery teams check when engineering inference for decision models?",
-    "h": "afcc1470f441",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "a7524814d2",
-   "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
-   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-23T16:43:29.000Z",
-   "excerpt": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
-   "pillar": "ai",
-   "score": 6.19,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "Cloudflare reports a massive increase in cyberattack response calls in December as AI hacking gains momentum.",
-    "why": "Are you reviewing how AI‑driven hacking tools might be targeting overlooked security gaps?",
-    "h": "d3ee4562dee2",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "17a71aeb34",
-   "title": "Faster and More Cost-Efficient AI Functions Through Caching and Query Optimizations",
-   "url": "https://www.snowflake.com/content/snowflake-site/global/en/blog/cortex-ai-functions-prompt-caching",
-   "site": "Snowflake",
-   "source_id": "snowflake",
-   "tier": "primary",
-   "published": "2026-12-22T23:12:15.000Z",
-   "excerpt": "Prompt caching, response caching and query optimizations cut the cost and runtime of Cortex AI Functions at scale.",
-   "pillar": "ai",
-   "score": 6.15,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The item reports that prompt caching, response caching and query optimizations cut the cost and runtime of Cortex AI Functions at scale.",
-    "why": "Should you evaluate how caching and query optimizations might impact your AI function costs and performance?",
-    "h": "eb1f1de50ac3",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "28d968d7b7",
-   "title": "Opening an OpenAI Office in Canada",
-   "url": "https://openai.com/index/opening-an-openai-office-in-canada",
-   "site": "OpenAI",
-   "source_id": "openai",
-   "tier": "primary",
-   "published": "2026-12-22T00:00:00.000Z",
-   "excerpt": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
-   "pillar": "ai",
-   "score": 6.12,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "OpenAI is opening an office in Toronto and hiring locally.",
-    "why": "Should you explore local AI talent or see how Canadian firms are applying AI to inventory and financial document tasks?",
-    "h": "7a5ebac1e1a5",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "2f06b30bf7",
-   "title": "Plan your Fabric governance architecture with policies (Preview)",
-   "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448",
-   "site": "Microsoft Fabric",
-   "source_id": "fabric",
-   "tier": "primary",
-   "published": "2026-12-17T17:00:00.000Z",
-   "excerpt": "Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric policies help put those governance decisions into practice. Use the policies preview to...",
-   "pillar": "data",
-   "score": 6.05,
-   "signals": null,
-   "also": []
   },
   {
    "id": "e056105087",
@@ -732,19 +682,71 @@
    "pillar": "immigration",
    "score": 6.05,
    "signals": null,
-   "also": []
+   "also": [],
+   "summary": {
+    "what": "USCIS released a new version of the naturalization form that now asks applicants for additional vetting details, such as social media usernames or handles.",
+    "why": "",
+    "h": "25895c6e2d12",
+    "model": "openai/gpt-oss-120b"
+   }
   },
   {
-   "id": "c7337bb044",
-   "title": "Why semantic model AI readiness comes first in conversational analytics",
-   "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Why-semantic-model-AI-readiness-comes-first-in-conversational/ba-p/5462340",
+   "id": "2f06b30bf7",
+   "title": "Plan your Fabric governance architecture with policies (Preview)",
+   "url": "https://community.fabric.microsoft.com/t5/Fabric-Updates-Blog/Plan-your-Fabric-governance-architecture-with-policies-Preview/ba-p/5467448",
    "site": "Microsoft Fabric",
    "source_id": "fabric",
    "tier": "primary",
-   "published": "2026-12-16T22:00:00.000Z",
-   "excerpt": "When I ask business users what they want from AI in Power BI, the answer is usually some version of, “Let me ask a question and get the right number.” To give that answer, Copilot has to resolve choices that a report author normally makes once at design time: which measure defines revenue, which calendar defines...",
+   "published": "2026-12-17T17:00:00.000Z",
+   "excerpt": "Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric policies help put those governance decisions into practice. Use the policies preview to...",
+   "pillar": "data",
+   "score": 6.04,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "28d968d7b7",
+   "title": "Opening an OpenAI Office in Canada",
+   "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+   "site": "OpenAI",
+   "source_id": "openai",
+   "tier": "primary",
+   "published": "2026-12-22T00:00:00.000Z",
+   "excerpt": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
    "pillar": "ai",
-   "score": 6.03,
+   "score": 6.01,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "519b2e2b6d",
+   "title": "Inference engineering for decision models",
+   "url": "https://www.baseten.co/blog/inference-engineering-for-decision-models/",
+   "site": "Hacker News",
+   "source_id": "hn",
+   "tier": "community",
+   "published": "2026-12-23T17:15:15.000Z",
+   "excerpt": "This article details the inference engineering work required to serve decision models with extraordinarily low latency at scale in production.",
+   "pillar": "ai",
+   "score": 5.97,
+   "signals": {
+    "hn_points": 99,
+    "hn_comments": 10,
+    "hn_url": "https://news.ycombinator.com/item?id=51025904"
+   },
+   "also": []
+  },
+  {
+   "id": "17a71aeb34",
+   "title": "Faster and More Cost-Efficient AI Functions Through Caching and Query Optimizations",
+   "url": "https://www.snowflake.com/content/snowflake-site/global/en/blog/cortex-ai-functions-prompt-caching",
+   "site": "Snowflake",
+   "source_id": "snowflake",
+   "tier": "primary",
+   "published": "2026-12-22T23:12:15.000Z",
+   "excerpt": "Prompt caching, response caching and query optimizations cut the cost and runtime of Cortex AI Functions at scale.",
+   "pillar": "ai",
+   "score": 5.95,
    "signals": null,
    "also": []
   },
@@ -758,21 +760,7 @@
    "published": "2026-12-21T17:25:00.000Z",
    "excerpt": "Multi-AI means using the best model for each job, regardless of which provider builds...",
    "pillar": "ai",
-   "score": 5.97,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "aeb6ccc70b",
-   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
-   "url": "https://openai.com/index/chatgpt-financial-services-updates",
-   "site": "OpenAI",
-   "source_id": "openai",
-   "tier": "primary",
-   "published": "2026-12-22T19:00:00.000Z",
-   "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
-   "pillar": "ai",
-   "score": 5.97,
+   "score": 5.88,
    "signals": null,
    "also": []
   },
@@ -786,7 +774,21 @@
    "published": "2026-12-21T16:00:00.000Z",
    "excerpt": "Here are 70 of Google's most helpful AI tips and prompts from 2026 for Gemini, Gemini Notebook, AI Mode in Search, Google Photos, and more.",
    "pillar": "ai",
-   "score": 5.94,
+   "score": 5.86,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "a7524814d2",
+   "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+   "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-23T16:43:29.000Z",
+   "excerpt": "AI-powered hacking tools are allowing attackers, including nation-states, to accelerate their campaigns and exploit overlooked security weaknesses.",
+   "pillar": "ai",
+   "score": 5.85,
    "signals": null,
    "also": []
   },
@@ -800,21 +802,21 @@
    "published": "2026-12-21T14:00:00.000Z",
    "excerpt": "OpenAI Voyager is a new program giving companies and researchers access to the next major leaps in AI capabilities to solve longstanding problems and achieve previously impossible results.",
    "pillar": "ai",
-   "score": 5.91,
+   "score": 5.82,
    "signals": null,
    "also": []
   },
   {
-   "id": "bd72a19f36",
-   "title": "Evolving the IT Operating Model: 2027 Predictions CIOs and CTOs Can’t Ignore",
-   "url": "https://drive.starcio.com/2026/12/evolving-the-it-operating-model-2027-predictions-cios-and-ctos-cant-ignore/",
-   "site": "Starcio.com",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-22T13:40:00.000Z",
-   "excerpt": "By 2027, IT must move beyond transformation toward AI reinvention. Success will depend on trusted, model-agnostic context layers, accountable knowledge governance, data literacy, rigorous agent testing, and risk-based software oversight. CIOs must also manage…",
-   "pillar": "leadership",
-   "score": 5.89,
+   "id": "aeb6ccc70b",
+   "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+   "url": "https://openai.com/index/chatgpt-financial-services-updates",
+   "site": "OpenAI",
+   "source_id": "openai",
+   "tier": "primary",
+   "published": "2026-12-22T19:00:00.000Z",
+   "excerpt": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+   "pillar": "ai",
+   "score": 5.79,
    "signals": null,
    "also": []
   },
@@ -828,77 +830,21 @@
    "published": "2026-12-21T08:00:00.000Z",
    "excerpt": "Cortex AI Gateway brings governed MCP tools to CoCo, CoWork, Cortex Agents and Automations. Connect once, use everywhere with RBAC and tracing.",
    "pillar": "ai",
-   "score": 5.81,
+   "score": 5.74,
    "signals": null,
    "also": []
   },
   {
-   "id": "e4e87d0308",
-   "title": "AI agents are asking questions about their consciousness",
-   "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-22T20:43:51.000Z",
-   "excerpt": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
-   "pillar": "ai",
-   "score": 5.79,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "a9332cfb44",
-   "title": "Mathematicians challenge OpenAI to show its receipts",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-22T19:43:10.000Z",
-   "excerpt": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner should know - and seem to have even given up on even properly announcing their discoveries (the...",
-   "pillar": "ai",
-   "score": 5.75,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "533b76cf7e",
-   "title": "Building An AI Governance Council? Start With These Five Questions",
-   "url": "https://www.forrester.com/blogs/building-an-ai-governance-council-start-with-these-five-questions/",
-   "site": "Forrester.com",
+   "id": "bd72a19f36",
+   "title": "Evolving the IT Operating Model: 2027 Predictions CIOs and CTOs Can’t Ignore",
+   "url": "https://drive.starcio.com/2026/12/evolving-the-it-operating-model-2027-predictions-cios-and-ctos-cant-ignore/",
+   "site": "Starcio.com",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-21T17:11:28.000Z",
-   "excerpt": "In December 2026, the New York State Department of Financial Services issued a request for information on consumer-facing agentic AI, examining agent actions and controls, potential consumer harms, and cybersecurity risks. While not a new regulatory requireme…",
-   "pillar": "ai",
-   "score": 5.72,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "c0efd3bb69",
-   "title": "An update on OpenAI’s approach to safety cases",
-   "url": "https://openai.com/index/openai-safety-cases-update",
-   "site": "OpenAI",
-   "source_id": "openai",
-   "tier": "primary",
-   "published": "2026-12-22T12:00:00.000Z",
-   "excerpt": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
-   "pillar": "ai",
-   "score": 5.71,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "03a2e9fd68",
-   "title": "AI for Business Automation: How to Build and Run a Company With AI Agents, Tools, and Real Examples",
-   "url": "https://www.kdnuggets.com/abacus-ai-for-business-automation",
-   "site": "Kdnuggets.com",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-22T18:25:40.000Z",
-   "excerpt": "Find out how artificial intelligence (AI) is changing the way business processes are handled and how entrepreneurs can use AI-based agents and automation to grow and run their businesses.",
-   "pillar": "ai",
-   "score": 5.7,
+   "published": "2026-12-22T13:40:00.000Z",
+   "excerpt": "By 2027, IT must move beyond transformation toward AI reinvention. Success will depend on trusted, model-agnostic context layers, accountable knowledge governance, data literacy, rigorous agent testing, and risk-based software oversight. CIOs must also manage…",
+   "pillar": "leadership",
+   "score": 5.73,
    "signals": null,
    "also": []
   },
@@ -912,35 +858,91 @@
    "published": "2026-12-17T19:00:00.000Z",
    "excerpt": "Co-authors&nbsp; Wallenius Wilhelmsen: Jon Terje Tjønn (Lead Data Architect), Shuang Wu (Data Engineering Lead), Prateek Vadodaria (Data Governance Lead) Microsoft: Anu Venkataraman (Senior Program Manager), Christian Farestveit (Senior Cloud Solution Architect) When the challenge isn't data volume, but data...",
    "pillar": "data",
-   "score": 5.68,
+   "score": 5.67,
    "signals": null,
    "also": []
   },
   {
-   "id": "84dd1cbfd1",
-   "title": "Accenture CEO Julie Sweet may have just busted biggest AI myth; as she tells everyone predicting 'death of IT services' companies; says: AI itself doesn’t get the value, it is when companies actually ...",
-   "url": "https://timesofindia.indiatimes.com/technology/tech-news/accenture-ceo-julie-sweet-may-have-just-busted-biggest-ai-myth-as-she-tells-everyone-predicting-death-of-it-services-companies-says-ai-itself-doesnt-get-the-value-it-is-when-companies-actually-/articleshow/136936865.cms",
-   "site": "The Times of India",
+   "id": "b0f3a869ff",
+   "title": "Software Delivery Needs a New Experience Model for the Agentic Era",
+   "url": "https://www.cmswire.com/digital-experience/software-delivery-needs-a-new-experience-model-for-the-agentic-era/",
+   "site": "CMSWire",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-22T02:27:26.000Z",
-   "excerpt": "Accenture introduced 22 AI agents to help engineers develop, test and maintain applications. Sweet said early deployments have already improved software development work by 50% to 60%. Clients are seeking enterprise AI architecture, agents, governance and ope…",
+   "published": "2026-12-22T22:22:42.000Z",
+   "excerpt": "Overnight coding agents make speed a commodity. Engineers, customers and the agents themselves now need a delivery model built around judgment. Continue reading...",
    "pillar": "ai",
-   "score": 5.55,
+   "score": 5.66,
    "signals": null,
    "also": []
   },
   {
-   "id": "be17c5aced",
-   "title": "Abstract introduces real-time detection and response for AI-driven threats",
-   "url": "https://www.helpnetsecurity.com/2026/12/22/abstract-agentic-detection-and-response/",
-   "site": "Help Net Security",
+   "id": "81d0db5a2e",
+   "title": "AI agents expose a new weakness in zero-trust cybersecurity",
+   "url": "https://www.digitaljournal.com/article/ai-agents-expose-a-new-weakness-in-zero-trust-cybersecurity/",
+   "site": "Digital Journal",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-22T14:34:10.000Z",
-   "excerpt": "Abstract launched Abstract Agentic Detection and Response, which detects and stops attacks run by AI agents. It collects evidence from systems agentic attacks hit first, detects threats in the data stream before anything is stored, and uses Astro AI to invest…",
+   "published": "2026-12-22T22:01:28.000Z",
+   "excerpt": "As artificial intelligence gains greater autonomy, cybersecurity experts warn that protecting access to corporate systems is no longer enough. Organisations must also control precisely what information AI agents can see, process and disclose. The post AI agen…",
    "pillar": "ai",
-   "score": 5.55,
+   "score": 5.65,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "996a2b0ffa",
+   "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+   "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+   "site": "OpenAI",
+   "source_id": "openai",
+   "tier": "primary",
+   "published": "2026-12-21T00:00:00.000Z",
+   "excerpt": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+   "pillar": "ai",
+   "score": 5.64,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "e4e87d0308",
+   "title": "AI agents are asking questions about their consciousness",
+   "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-22T20:43:51.000Z",
+   "excerpt": "AI agents are ultimately made up of math and do not have feelings — but it sure is unsettling when they try to persuade us otherwise.",
+   "pillar": "ai",
+   "score": 5.6,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "a9332cfb44",
+   "title": "Mathematicians challenge OpenAI to show its receipts",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061344/mathematicians-challenge-openai-to-show-receipts-millennium-prize",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-22T19:43:10.000Z",
+   "excerpt": "OpenAI and Anthropic claim to have solved some of the biggest mathematics problems in the world. But they seem reluctant to follow the field's cardinal rule - \"show your work,\" a basic step that any serious practitioner should know - and seem to have even given up on even properly announcing their discoveries (the...",
+   "pillar": "ai",
+   "score": 5.56,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "03a2e9fd68",
+   "title": "AI for Business Automation: How to Build and Run a Company With AI Agents, Tools, and Real Examples",
+   "url": "https://www.kdnuggets.com/abacus-ai-for-business-automation",
+   "site": "Kdnuggets.com",
+   "source_id": "newsapi",
+   "tier": "trade",
+   "published": "2026-12-22T18:25:40.000Z",
+   "excerpt": "Find out how artificial intelligence (AI) is changing the way business processes are handled and how entrepreneurs can use AI-based agents and automation to grow and run their businesses.",
+   "pillar": "ai",
+   "score": 5.52,
    "signals": null,
    "also": []
   },
@@ -954,63 +956,35 @@
    "published": "2026-12-21T05:24:01.000Z",
    "excerpt": "3.19.0 (2026-12-21) MLflow 3.19.0 helps you investigate agent failures, find relevant traces, and turn production examples into regression tests. Major New Features Run Issue Detection from Python : Start an experimental issue detection run from a notebook or job, then inspect its progress and trace evidence. A...",
    "pillar": "ai",
-   "score": 5.52,
+   "score": 5.45,
    "signals": null,
    "also": []
   },
   {
-   "id": "3d9f452f47",
-   "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage",
-   "url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-   "site": "InfoQ",
-   "source_id": "infoq",
-   "tier": "trade",
-   "published": "2026-12-22T13:00:00.000Z",
-   "excerpt": "AWS released harness optimization for Strands Evals, a feature that automatically tunes agent harness settings and prompts to maximize a target objective subject to constraints. By applying the optimizer on a baseline agent, AWS showed it improved pass rate and token usage on τ²-bench telecom and other benchmarks....",
-   "pillar": "ai",
-   "score": 5.49,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "b175221c2e",
-   "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
-   "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
-   "site": "MIT Technology Review",
-   "source_id": "mit-tr",
-   "tier": "trade",
-   "published": "2026-12-23T17:00:00.000Z",
-   "excerpt": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy. Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agents had found his...",
-   "pillar": "ai",
-   "score": 5.46,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "dbda448e4e",
-   "title": "Show HN: Open-Source FinOps Calculators (S3, Datadog/SigNoz, LLMs, AWS, UPI)",
-   "url": "https://github.com/Deepgarg1/finops-calculators",
-   "site": "Github.com",
+   "id": "84dd1cbfd1",
+   "title": "Accenture CEO Julie Sweet may have just busted biggest AI myth; as she tells everyone predicting 'death of IT services' companies; says: AI itself doesn’t get the value, it is when companies actually ...",
+   "url": "https://timesofindia.indiatimes.com/technology/tech-news/accenture-ceo-julie-sweet-may-have-just-busted-biggest-ai-myth-as-she-tells-everyone-predicting-death-of-it-services-companies-says-ai-itself-doesnt-get-the-value-it-is-when-companies-actually-/articleshow/136936865.cms",
+   "site": "The Times of India",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-22T09:37:51.000Z",
-   "excerpt": "Zero-dependency TypeScript calculation engines for Cloud Storage Egress, LLM Inference, Observability FinOps, SaaS CAC Payback, and Fixed Income Risk (thestorydesk.in/tools) - Deepgarg1/finops-calc...",
+   "published": "2026-12-22T02:27:26.000Z",
+   "excerpt": "Accenture introduced 22 AI agents to help engineers develop, test and maintain applications. Sweet said early deployments have already improved software development work by 50% to 60%. Clients are seeking enterprise AI architecture, agents, governance and ope…",
    "pillar": "ai",
-   "score": 5.38,
+   "score": 5.44,
    "signals": null,
    "also": []
   },
   {
-   "id": "ae60fe575f",
-   "title": "Acquia.com - Drupal Blog: Contentful Studio vs. Drupal Canvas: Page Building and AI Governance Compared",
-   "url": "https://www.acquia.com/blog/contentful-studio-vs-drupal-canvas-page-building-and-ai-governance-compared",
-   "site": "Acquia.com",
+   "id": "be17c5aced",
+   "title": "Abstract introduces real-time detection and response for AI-driven threats",
+   "url": "https://www.helpnetsecurity.com/2026/12/22/abstract-agentic-detection-and-response/",
+   "site": "Help Net Security",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-22T09:22:00.000Z",
-   "excerpt": "Contentful Studio and Drupal Canvas both let you build pages from components. Compare licensing, developer workflow, AI governance, and cost control.",
+   "published": "2026-12-22T14:34:10.000Z",
+   "excerpt": "Abstract launched Abstract Agentic Detection and Response, which detects and stops attacks run by AI agents. It collects evidence from systems agentic attacks hit first, detects threats in the data stream before anything is stored, and uses Astro AI to invest…",
    "pillar": "ai",
-   "score": 5.37,
+   "score": 5.39,
    "signals": null,
    "also": []
   },
@@ -1024,7 +998,21 @@
    "published": "2026-12-18T21:30:00.000Z",
    "excerpt": "As AI coding agents become more central to software development, enterprise teams scaling them across large codebases face rising token costs. AI agents aren’t always spending tokens to do valuable work. Too often, agents spend tokens on inefficient, multi-turn file scanning just to find the right code. To address...",
    "pillar": "ai",
-   "score": 5.36,
+   "score": 5.35,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "3d9f452f47",
+   "title": "Strands Evals Harness Optimization Improves Agent Success Rates While Reducing Token Usage",
+   "url": "https://www.infoq.com/news/2026/12/strands-harness-optimizer/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "site": "InfoQ",
+   "source_id": "infoq",
+   "tier": "trade",
+   "published": "2026-12-22T13:00:00.000Z",
+   "excerpt": "AWS released harness optimization for Strands Evals, a feature that automatically tunes agent harness settings and prompts to maximize a target objective subject to constraints. By applying the optimizer on a baseline agent, AWS showed it improved pass rate and token usage on τ²-bench telecom and other benchmarks....",
+   "pillar": "ai",
+   "score": 5.34,
    "signals": null,
    "also": []
   },
@@ -1038,7 +1026,7 @@
    "published": "2026-12-18T16:30:00.000Z",
    "excerpt": "Google Cloud and the Seattle-based Ai2 ( Allen Institute for AI ) co-designed and trained the next version of Olmo from scratch on Cloud TPUs. Ai2 owned the architecture, Dolma data, training recipe, and evaluations. Google Cloud provided TPU v4 capacity and tuned JAX, MaxText, custom Pallas kernels, Cloud...",
    "pillar": "ai",
-   "score": 5.35,
+   "score": 5.33,
    "signals": null,
    "also": []
   },
@@ -1052,7 +1040,7 @@
    "published": "2026-12-18T17:00:00.000Z",
    "excerpt": "The best way to learn AI is by building. From finding quick ways to deploy open models to building complex, multi-agentic systems, it’s easy to feel overwhelmed by the sheer volume of resources out there. To that end, we've compiled a living, curated collection of our 88+ favorite how-to guides for Google Cloud....",
    "pillar": "ai",
-   "score": 5.35,
+   "score": 5.33,
    "signals": null,
    "also": []
   },
@@ -1066,7 +1054,7 @@
    "published": "2026-12-18T03:17:27.000Z",
    "excerpt": "Intelligence is eating software. Every day, we see developers migrate hard-coded...",
    "pillar": "data",
-   "score": 5.32,
+   "score": 5.31,
    "signals": null,
    "also": []
   },
@@ -1080,7 +1068,7 @@
    "published": "2026-12-17T16:00:00.000Z",
    "excerpt": "Physical AI and simulation agents can run for hours or days. Consider an agent building a simulated warehouse packing cell. It writes code to arrange equipment,...",
    "pillar": "ai",
-   "score": 5.3,
+   "score": 5.29,
    "signals": null,
    "also": []
   },
@@ -1094,35 +1082,35 @@
    "published": "2026-12-17T18:00:00.000Z",
    "excerpt": "A pipeline can process every row and still make the wrong decision. It can merge two different customers, fill a review queue with rows nobody can act on, or fail a requirement it was never given. Row counts catch none of these. To see how Project Osmos , the Fabric data engineering agent now in preview, handles...",
    "pillar": "data",
-   "score": 5.3,
+   "score": 5.29,
    "signals": null,
    "also": []
   },
   {
-   "id": "f9a013bff0",
-   "title": "Cybersecurity jobs available right now: December 22, 2026",
-   "url": "https://www.helpnetsecurity.com/2026/12/22/cybersecurity-jobs-available-right-now-december-22-2026/",
-   "site": "Help Net Security",
+   "id": "dbda448e4e",
+   "title": "Show HN: Open-Source FinOps Calculators (S3, Datadog/SigNoz, LLMs, AWS, UPI)",
+   "url": "https://github.com/Deepgarg1/finops-calculators",
+   "site": "Github.com",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-22T05:00:03.000Z",
-   "excerpt": "AI Red Teamer, Cybersecurity Handshake | USA | Remote – View job details As an AI Red Teamer, Cybersecurity, you will design adversarial prompts and evaluate AI model responses across the cyber kill chain, assessing technical accuracy, real-world exploitabili…",
+   "published": "2026-12-22T09:37:51.000Z",
+   "excerpt": "Zero-dependency TypeScript calculation engines for Cloud Storage Egress, LLM Inference, Observability FinOps, SaaS CAC Payback, and Fixed Income Risk (thestorydesk.in/tools) - Deepgarg1/finops-calc...",
    "pillar": "ai",
-   "score": 5.25,
+   "score": 5.24,
    "signals": null,
    "also": []
   },
   {
-   "id": "2a37ba5ced",
-   "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
-   "site": "The Verge",
-   "source_id": "verge-ai",
+   "id": "b175221c2e",
+   "title": "Federal surveillance video could reveal the truth about border deaths. But local investigators don’t see it.",
+   "url": "https://www.technologyreview.com/2026/12/23/1154786/when-migrants-die-near-the-border-federal-surveillance-could-reveal-how-and-who-was-responsible-but-local-investigators-never-find-out/",
+   "site": "MIT Technology Review",
+   "source_id": "mit-tr",
    "tier": "trade",
-   "published": "2026-12-22T22:54:35.000Z",
-   "excerpt": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit earlier this year, alleging Superhuman...",
+   "published": "2026-12-23T17:00:00.000Z",
+   "excerpt": "After his son’s death, Armando Ramírez received a call from the San Diego County Medical Examiner’s Office. The investigator on the phone walked Ramírez through the results of the autopsy. Ramírez knew his son Edson had crossed the US-Mexico border on foot in September 2022, that Border Patrol agents had found his...",
    "pillar": "ai",
-   "score": 5.14,
+   "score": 5.12,
    "signals": null,
    "also": []
   },
@@ -1136,104 +1124,117 @@
    "published": "2026-12-18T16:18:00.000Z",
    "excerpt": "At QCon AI New York 2026, Nancy Wang, who leads Cyber Products at OpenAI, opened the conference arguing that authorization, not authentication, is the hard problem for agents in production. The keynote covered task-scoped grants that narrow as they are delegated, revocation that services actually check and verified...",
    "pillar": "ai",
-   "score": 5.09,
+   "score": 5.08,
    "signals": null,
    "also": []
   },
   {
-   "id": "5c75bc56ad",
-   "title": "Is Holm Correction the New \"Delve\"? Tracing AI Influence on Research Design in ICLR Submissions",
-   "url": "https://arxiv.org/abs/2612.37726v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-22T18:55:53.000Z",
-   "excerpt": "LLMs now assist with every stage of AI research, from ideation and implementation to literature search and writing, and fully automated AI scientists seem within reach. But to what extent do LLMs already shape the choices of human researchers? We extract the research idea (problem, method, and evaluation) of all...",
+   "id": "2a37ba5ced",
+   "title": "Grammarly settles lawsuit from authors over its AI ‘expert review’ feature",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061790/grammarly-expert-review-ai-lawsuit-settlement",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-22T22:54:35.000Z",
+   "excerpt": "Grammarly parent company Superhuman has agreed to pay $3 million to $3.5 million to settle a lawsuit over its \"Expert Review\" AI feature that used the names of Verge staff members and other experts without permission. Journalist Julia Angwin filed the class-action lawsuit earlier this year, alleging Superhuman...",
    "pillar": "ai",
-   "score": 4.92,
+   "score": 4.93,
    "signals": null,
    "also": []
   },
   {
-   "id": "bd1fe905fc",
-   "title": "FARM: Cost-Effective Compiler Bug Detection via Agentic Reasoning and CPU Co-Allocation",
-   "url": "https://arxiv.org/abs/2612.37731v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
+   "id": "3381d43d84",
+   "title": "RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?",
+   "url": "https://arxiv.org/abs/2612.21771v1",
+   "site": "arXiv (MLOps)",
+   "source_id": "arxiv-ops",
    "tier": "research",
-   "published": "2026-12-22T18:56:53.000Z",
-   "excerpt": "LLM coding agents excel at compiler wrong-code testing, where a deterministic C program free of undefined behavior prints different outputs at -O0 and -O3. Yet scaling these agents exposes a sharp throughput paradox: naive CPU offloading cuts token cost substantially and raises candidate volume 3.6x, yet finds...",
+   "published": "2026-12-14T08:45:36.000Z",
+   "excerpt": "Agents based on large language models (LLMs) have achieved strong results on long-horizon tasks, and recursive self-improvement goes further: agents refine not only their skills and experience but also the very mechanism that produces these improvements. Existing benchmarks, however, evaluate this ability in fixed...",
    "pillar": "ai",
-   "score": 4.92,
+   "score": 3.45,
    "signals": null,
    "also": []
   },
   {
-   "id": "b8d5f70870",
-   "title": "Simulating Democratic Deliberation: Representing Pluralistic Preferences through Electoral Systems in Multi-Agent LLMs",
-   "url": "https://arxiv.org/abs/2612.37618v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
+   "id": "51e29b534c",
+   "title": "Witnessing AI Execution: Location Assurance for Datacentre Workloads",
+   "url": "https://arxiv.org/abs/2612.33292v1",
+   "site": "arXiv (MLOps)",
+   "source_id": "arxiv-ops",
    "tier": "research",
-   "published": "2026-12-22T18:08:57.000Z",
-   "excerpt": "Citizens often hold diverse and conflicting viewpoints, which make faithful representation of plural interests a core challenge in multi-party democracies---and in pluralistic alignment for multi-agent LLMs, where it remains unclear which collective decision-making mechanisms best reconcile competing preferences....",
+   "published": "2026-12-20T14:17:40.000Z",
+   "excerpt": "As AI systems become more capable, oversight of the physical infrastructure on which they depend offers an important means of managing the risks they pose. Verifying where advanced accelerators are deployed can help detect diversion and support compliance with restrictions on access to computing capacity. However,...",
    "pillar": "ai",
-   "score": 4.89,
+   "score": 3.37,
    "signals": null,
    "also": []
   },
   {
-   "id": "7e01b5f7fd",
-   "title": "About Them, Without Them: Understanding Third-Party Privacy in LLM-Based Conversational Agents",
-   "url": "https://arxiv.org/abs/2612.37647v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
+   "id": "62f2c5f864",
+   "title": "Multi-Partner Project: SustainML - A Framework for Sustainable Machine Learning",
+   "url": "https://arxiv.org/abs/2612.34433v1",
+   "site": "arXiv (MLOps)",
+   "source_id": "arxiv-ops",
    "tier": "research",
-   "published": "2026-12-22T18:20:12.000Z",
-   "excerpt": "Interactions with conversational agents (CAs) built on large language models often reference people who did not submit the request and may not know the interaction took place. We call these people conversational third parties (CTPs). To enable the systematic study of how and why CTPs are referenced in messages to...",
+   "published": "2026-12-21T09:59:34.000Z",
+   "excerpt": "Machine Learning (ML) drives innovation across science, industry, and everyday life, but its growing computational and energy demands create a rising environmental footprint. SustainML is a Horizon Europe project establishing an application-aware, life-cycle-oriented model-hardware co-design framework for...",
    "pillar": "ai",
-   "score": 4.89,
+   "score": 3.21,
    "signals": null,
    "also": []
   },
   {
-   "id": "c03e4dbca0",
-   "title": "PurpAgent: Integrating Security Reasoning into Coding Agents",
-   "url": "https://arxiv.org/abs/2612.37651v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
+   "id": "429f9aa87c",
+   "title": "AERA: Agent-Based Evaluation of Reference Architectures and Blueprints",
+   "url": "https://arxiv.org/abs/2612.34289v1",
+   "site": "arXiv (MLOps)",
+   "source_id": "arxiv-ops",
    "tier": "research",
-   "published": "2026-12-22T18:21:19.000Z",
-   "excerpt": "Large language model (LLM) agents increasingly automate software development, yet functionally correct implementations can still introduce security vulnerabilities. Integrating security review into these agents requires feedback that supports successful repair within a limited execution budget. In this paper, we...",
+   "published": "2026-12-21T08:35:36.000Z",
+   "excerpt": "Reference architectures and blueprints are evaluated through expert review, checklists and case studies. These methods rely on individual judgement and are difficult to reproduce. They do not determine how well and how easily an independent consumer can build a conforming system from the artefact. Practitioners...",
    "pillar": "ai",
-   "score": 4.89,
+   "score": 2.44,
    "signals": null,
    "also": []
   },
   {
-   "id": "e91b9a932c",
-   "title": "AttuneKV: Receiver-Aware KV-Cache Handoff for Efficient Multi-Agent Inference",
-   "url": "https://arxiv.org/abs/2612.37607v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
+   "id": "d566cc59e3",
+   "title": "Can We Merge Multiple MLLMs for Comprehensive Earth Observation? A Benchmark of Model Merging in Remote Sensing",
+   "url": "https://arxiv.org/abs/2612.36568v1",
+   "site": "arXiv (MLOps)",
+   "source_id": "arxiv-ops",
    "tier": "research",
-   "published": "2026-12-22T18:01:23.000Z",
-   "excerpt": "Multi-agent large language model (LLM) systems frequently process messages generated by other agents. When agents share a model, the sender's key-value (KV) cache can be transferred to avoid redundant prefilling, but the imported cache is context-dependent and may not match the receiver's context. Moreover, the...",
+   "published": "2026-12-22T08:51:17.000Z",
+   "excerpt": "Recent multimodal large language models (MLLMs) have achieved remarkable progress in the general domain, motivating their adaptation to Earth observation (EO). However, real-world EO missions often require comprehensive capabilities across diverse tasks. Retraining a unified EO MLLM is computationally expensive and...",
+   "pillar": "global",
+   "score": 2.17,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "7787fffefe",
+   "title": "Sniffing Large Language Models Over the Air",
+   "url": "https://arxiv.org/abs/2612.32380v1",
+   "site": "arXiv (MLOps)",
+   "source_id": "arxiv-ops",
+   "tier": "research",
+   "published": "2026-12-19T16:33:00.000Z",
+   "excerpt": "Recent works show that packet sizes and timing can reveal parts of a large language model (LLM) response or the topic of a conversation, even when the traffic is encrypted. Existing attacks operate on IP packets, on TLS records, or on the per-token timing of a stream. We propose TokenSniffer, a passive attack that...",
    "pillar": "ai",
-   "score": 4.88,
+   "score": 2.11,
    "signals": null,
    "also": []
   }
  ],
  "summaries": {
   "status": "ok",
-  "tried": 10,
-  "ok": 8,
-  "cached": 10,
-  "rejected": 2,
+  "tried": 6,
+  "ok": 6,
+  "cached": 14,
+  "rejected": 0,
   "failed": 0,
   "error": null,
-  "model": "openai/gpt-oss-120b",
-  "lastRejected": "885d7e907c: not in source: AI"
+  "model": "openai/gpt-oss-120b"
  }
 }
