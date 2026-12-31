@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated_at": "2026-12-30T23:38:30.045Z",
+ "generated_at": "2026-12-31T06:21:32.774Z",
  "stale": false,
  "enrich": {
-  "tried": 5,
-  "ok": 4
+  "tried": 7,
+  "ok": 5
  },
  "health": [
   {
@@ -15,7 +15,7 @@
    "fetched": 100,
    "usable": 0,
    "error": null,
-   "ms": 174
+   "ms": 178
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 3,
    "error": null,
-   "ms": 112
+   "ms": 105
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 0,
    "error": null,
-   "ms": 254
+   "ms": 404
   },
   {
    "id": "fabric",
@@ -45,7 +45,7 @@
    "fetched": 20,
    "usable": 1,
    "error": null,
-   "ms": 408
+   "ms": 681
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 3,
    "error": null,
-   "ms": 1596
+   "ms": 963
   },
   {
    "id": "aws-ml",
@@ -63,9 +63,9 @@
    "type": "rss",
    "status": "ok",
    "fetched": 20,
-   "usable": 11,
+   "usable": 9,
    "error": null,
-   "ms": 149
+   "ms": 227
   },
   {
    "id": "openai",
@@ -75,7 +75,7 @@
    "fetched": 1492,
    "usable": 0,
    "error": null,
-   "ms": 189
+   "ms": 218
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 3,
    "error": null,
-   "ms": 265
+   "ms": 477
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 1,
    "error": null,
-   "ms": 142
+   "ms": 164
   },
   {
    "id": "nvidia",
@@ -105,7 +105,7 @@
    "fetched": 100,
    "usable": 0,
    "error": null,
-   "ms": 244
+   "ms": 310
   },
   {
    "id": "techcrunch-ai",
@@ -115,7 +115,7 @@
    "fetched": 20,
    "usable": 18,
    "error": null,
-   "ms": 131
+   "ms": 260
   },
   {
    "id": "infoq-mlops",
@@ -125,7 +125,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 72
+   "ms": 312
   },
   {
    "id": "verge-ai",
@@ -135,7 +135,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 133
+   "ms": 349
   },
   {
    "id": "mit-tr",
@@ -145,7 +145,7 @@
    "fetched": 10,
    "usable": 1,
    "error": null,
-   "ms": 149
+   "ms": 352
   },
   {
    "id": "infoq",
@@ -155,7 +155,7 @@
    "fetched": 14,
    "usable": 8,
    "error": null,
-   "ms": 115
+   "ms": 389
   },
   {
    "id": "rel-mlflow",
@@ -165,7 +165,7 @@
    "fetched": 10,
    "usable": 1,
    "error": null,
-   "ms": 854
+   "ms": 1026
   },
   {
    "id": "rel-ray",
@@ -175,7 +175,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1221
+   "ms": 1346
   },
   {
    "id": "rel-dbt",
@@ -185,7 +185,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 645
+   "ms": 955
   },
   {
    "id": "rel-airflow",
@@ -195,7 +195,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 952
+   "ms": 1169
   },
   {
    "id": "arxiv",
@@ -205,7 +205,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 478
+   "ms": 707
   },
   {
    "id": "arxiv-ops",
@@ -213,19 +213,19 @@
    "type": "rss",
    "status": "ok",
    "fetched": 15,
-   "usable": 6,
+   "usable": 7,
    "error": null,
-   "ms": 538
+   "ms": 750
   },
   {
    "id": "hn",
    "name": "Hacker News",
    "type": "hn",
    "status": "ok",
-   "fetched": 19,
-   "usable": 19,
+   "fetched": 23,
+   "usable": 22,
    "error": null,
-   "ms": 321
+   "ms": 716
   },
   {
    "id": "uscis",
@@ -235,7 +235,7 @@
    "fetched": 250,
    "usable": 0,
    "error": null,
-   "ms": 198
+   "ms": 376
   },
   {
    "id": "newsapi",
@@ -243,12 +243,26 @@
    "type": "newsapi",
    "status": "ok",
    "fetched": 40,
-   "usable": 36,
+   "usable": 34,
    "error": null,
-   "ms": 634
+   "ms": 898
   }
  ],
  "items": [
+  {
+   "id": "4fde447e42",
+   "title": "MLflow Model Catalog",
+   "url": "https://github.com/mlflow/mlflow/releases/tag/model-catalog%2Flatest",
+   "site": "MLflow releases",
+   "source_id": "rel-mlflow",
+   "tier": "release",
+   "published": "2026-12-31T05:53:00.000Z",
+   "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
+   "pillar": "ai",
+   "score": 7.96,
+   "signals": null,
+   "also": []
+  },
   {
    "id": "d775942587",
    "title": "Amazon SageMaker Optimized Generative AI inference recommendations are now available on your Amazon SageMaker HyperPod clusters",
@@ -259,7 +273,7 @@
    "published": "2026-12-30T23:30:18.000Z",
    "excerpt": "Amazon SageMaker AI inference recommendations now run on your Amazon SageMaker HyperPod clusters. A recommendation job benchmarks candidate serving configurations on a node it adds to your cluster, against your own traffic, and returns a ranked, deployment-ready Kubernetes manifest for each one.",
    "pillar": "ai",
-   "score": 8.24,
+   "score": 7.73,
    "signals": null,
    "also": [],
    "summary": {
@@ -268,20 +282,6 @@
     "h": "0cd8b4fe287a",
     "model": "openai/gpt-oss-120b"
    }
-  },
-  {
-   "id": "4fde447e42",
-   "title": "MLflow Model Catalog",
-   "url": "https://github.com/mlflow/mlflow/releases/tag/model-catalog%2Flatest",
-   "site": "MLflow releases",
-   "source_id": "rel-mlflow",
-   "tier": "release",
-   "published": "2026-12-30T23:21:57.000Z",
-   "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
-   "pillar": "ai",
-   "score": 7.98,
-   "signals": null,
-   "also": []
   },
   {
    "id": "0185394110",
@@ -293,13 +293,55 @@
    "published": "2026-12-30T16:20:52.000Z",
    "excerpt": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows - Release providers/2026-12-29 · apache/airflow",
    "pillar": "data",
-   "score": 7.45,
+   "score": 7.03,
    "signals": null,
    "also": [],
    "summary": {
     "what": "A new release of Apache Airflow providers dated 2026-12-29 is announced.",
     "why": "Should you verify that your existing workflows are compatible with the updated providers?",
     "h": "51be2a846ee7",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "c6b54fbaf2",
+   "title": "Anthropic replaced the spyware Umber Finch with another: Glistening Summit",
+   "url": "https://www.reddit.com/r/Anthropic/comments/1yxbzbi/they_just_replaced_the_spyware_with_another/",
+   "site": "Hacker News",
+   "source_id": "hn",
+   "tier": "community",
+   "published": "2026-12-31T01:14:32.000Z",
+   "excerpt": "",
+   "pillar": "ai",
+   "score": 6.57,
+   "signals": {
+    "hn_points": 373,
+    "hn_comments": 90,
+    "hn_url": "https://news.ycombinator.com/item?id=51127182"
+   },
+   "also": []
+  },
+  {
+   "id": "c9994b9250",
+   "title": "Request Your Claude Data",
+   "url": "https://declauding.org/",
+   "site": "Hacker News",
+   "source_id": "hn",
+   "tier": "community",
+   "published": "2026-12-31T04:22:03.000Z",
+   "excerpt": "Get your request on record. Create an email to Anthropic based on where you live on your device.",
+   "pillar": "ai",
+   "score": 6.57,
+   "signals": {
+    "hn_points": 166,
+    "hn_comments": 17,
+    "hn_url": "https://news.ycombinator.com/item?id=51128612"
+   },
+   "also": [],
+   "summary": {
+    "what": "The item explains how to record a request and generate an email to Anthropic using your device’s location.",
+    "why": "Should you verify privacy implications of generating location‑based emails to Anthropic?",
+    "h": "b54cf6c107eb",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -313,7 +355,7 @@
    "published": "2026-12-30T16:30:52.000Z",
    "excerpt": "Recap of the first AWS Quick User Group meetup in India and the APAC region, held in Bengaluru on October 13, 2026. Ninety-nine attendees, most seeing agentic AI for the first time, each built a working app in one afternoon. See how a consultant uses AWS Quick each week, what beginners built, and how to start with...",
    "pillar": "ai",
-   "score": 6.96,
+   "score": 6.54,
    "signals": null,
    "also": [],
    "summary": {
@@ -333,77 +375,13 @@
    "published": "2026-12-29T20:22:38.000Z",
    "excerpt": "Migrating from a legacy data warehouse requires teams to navigate years of accumulated tables, views, stored procedures...",
    "pillar": "data",
-   "score": 6.66,
+   "score": 6.42,
    "signals": null,
    "also": [],
    "summary": {
     "what": "Genie Migrate Assessment is now generally available to help teams plan a migration from legacy data warehouses to the Databricks Lakehouse.",
     "why": "What legacy schema complexities and stored procedures should be reviewed before starting the migration?",
     "h": "943cd1887902",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "2621724d6d",
-   "title": "How LLMs work, an intuitive and visual guide",
-   "url": "https://www.jonathanlhuang.com/llms/",
-   "site": "Hacker News",
-   "source_id": "hn",
-   "tier": "community",
-   "published": "2026-12-30T16:38:29.000Z",
-   "excerpt": "How would you write a program that completes “The capital of France is”? Try sampling one token at a time.",
-   "pillar": "ai",
-   "score": 6.59,
-   "signals": {
-    "hn_points": 631,
-    "hn_comments": 134,
-    "hn_url": "https://news.ycombinator.com/item?id=51120884"
-   },
-   "also": [],
-   "summary": {
-    "what": "The piece explains how large language models operate using an intuitive visual guide and a token‑by‑token example.",
-    "why": "Should you review how token‑sampling behavior affects prompt design and output control?",
-    "h": "7397afe52c99",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "c4e853704f",
-   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
-   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-30T14:28:47.000Z",
-   "excerpt": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was...",
-   "pillar": "ai",
-   "score": 6.58,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The FBI is investigating a cyberattack that allowed hackers to steal code from two recently released Gemini AI models.",
-    "why": "Should data and AI teams review their model code protection and incident response processes?",
-    "h": "aa25679fcb74",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "b24021b6f9",
-   "title": "Reuse Layer: What compounds when AI engineers leave the room",
-   "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
-   "site": "AWS Machine Learning",
-   "source_id": "aws-ml",
-   "tier": "primary",
-   "published": "2026-12-29T16:52:04.000Z",
-   "excerpt": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, so both engineers and AI agents can find, trust, and reuse...",
-   "pillar": "ai",
-   "score": 6.53,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The article describes a Reuse Layer architecture that governs a catalog of prompts, pipelines and reviews to let engineers and AI agents discover and reuse validated building blocks.",
-    "why": "Consider how a governed catalog could be integrated into your workflow to preserve and share AI engineering artifacts when team members rotate.",
-    "h": "4d858628a787",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -417,13 +395,57 @@
    "published": "2026-12-29T16:50:05.000Z",
    "excerpt": "Coding agents increasingly run unattended, with no human present to complete a browser sign-in. This post shows how to give each agent its own short-lived, revocable machine identity and governed access to models through Amazon Bedrock AgentCore gateway inference targets, using the OAuth 2.0 client credentials grant.",
    "pillar": "ai",
-   "score": 6.52,
+   "score": 6.31,
    "signals": null,
    "also": [],
    "summary": {
     "what": "The post explains how to give coding agents short‑lived, revocable machine identities and governed model access via Amazon Bedrock AgentCore using OAuth 2.0 client credentials.",
     "why": "How will you manage and audit unattended agents’ identities and their access to Bedrock models?",
     "h": "ca551efbcae0",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "b24021b6f9",
+   "title": "Reuse Layer: What compounds when AI engineers leave the room",
+   "url": "https://aws.amazon.com/blogs/machine-learning/reuse-layer-what-compounds-when-ai-engineers-leave-the-room/",
+   "site": "AWS Machine Learning",
+   "source_id": "aws-ml",
+   "tier": "primary",
+   "published": "2026-12-29T16:52:04.000Z",
+   "excerpt": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, so both engineers and AI agents can find, trust, and reuse...",
+   "pillar": "ai",
+   "score": 6.31,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The article describes a Reuse Layer architecture that governs a catalog of prompts, pipelines and reviews to let engineers and AI agents discover and reuse validated building blocks.",
+    "why": "Consider how a governed catalog could be integrated into your workflow to preserve and share AI engineering artifacts when team members rotate.",
+    "h": "4d858628a787",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "2621724d6d",
+   "title": "How LLMs work, an intuitive and visual guide",
+   "url": "https://www.jonathanlhuang.com/llms/",
+   "site": "Hacker News",
+   "source_id": "hn",
+   "tier": "community",
+   "published": "2026-12-30T16:38:29.000Z",
+   "excerpt": "How would you write a program that completes “The capital of France is”? Try sampling one token at a time.",
+   "pillar": "ai",
+   "score": 6.27,
+   "signals": {
+    "hn_points": 907,
+    "hn_comments": 192,
+    "hn_url": "https://news.ycombinator.com/item?id=51120884"
+   },
+   "also": [],
+   "summary": {
+    "what": "The piece explains how large language models operate using an intuitive visual guide and a token‑by‑token example.",
+    "why": "Should you review how token‑sampling behavior affects prompt design and output control?",
+    "h": "7397afe52c99",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -437,7 +459,7 @@
    "published": "2026-12-29T15:00:00.000Z",
    "excerpt": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
    "pillar": "ai",
-   "score": 6.46,
+   "score": 6.26,
    "signals": null,
    "also": [],
    "summary": {
@@ -448,46 +470,22 @@
    }
   },
   {
-   "id": "040b37c7df",
-   "title": "The year AI hacked it all",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+   "id": "c4e853704f",
+   "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+   "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
    "site": "The Verge",
    "source_id": "verge-ai",
    "tier": "trade",
-   "published": "2026-12-30T12:00:00.000Z",
-   "excerpt": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or disclosure every...",
+   "published": "2026-12-30T14:28:47.000Z",
+   "excerpt": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was...",
    "pillar": "ai",
-   "score": 6.42,
+   "score": 6.18,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "The piece notes that 2026 was marked by numerous AI security incidents alongside cultural highlights like fibermaxxing and a Knicks championship.",
-    "why": "Should data and AI delivery teams keep an eye on emerging AI security vulnerabilities?",
-    "h": "d86a9165309e",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "6396aec831",
-   "title": "Shrooms.md – recreational drugs for your agent",
-   "url": "https://github.com/xraymemory/shrooms.md",
-   "site": "Hacker News",
-   "source_id": "hn",
-   "tier": "community",
-   "published": "2026-12-30T16:34:35.000Z",
-   "excerpt": "LOG IN, TURN ON, FREAK OUT. Contribute to xraymemory/shrooms.md development by creating an account on GitHub.",
-   "pillar": "ai",
-   "score": 6.41,
-   "signals": {
-    "hn_points": 342,
-    "hn_comments": 112,
-    "hn_url": "https://news.ycombinator.com/item?id=51120843"
-   },
-   "also": [],
-   "summary": {
-    "what": "Shrooms.md is a GitHub project described as recreational drugs for your agent, prompting users to log in, turn on, and contribute.",
-    "why": "Should you review the security and compliance impact of enabling such agent capabilities?",
-    "h": "9166384b8ca5",
+    "what": "The FBI is investigating a cyberattack that allowed hackers to steal code from two recently released Gemini AI models.",
+    "why": "Should data and AI teams review their model code protection and incident response processes?",
+    "h": "aa25679fcb74",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -501,13 +499,77 @@
    "published": "2026-12-28T14:36:33.000Z",
    "excerpt": "Co-author with Arunas Baubinas (Senior Consultant, Microsoft) Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric policies help put those...",
    "pillar": "data",
-   "score": 6.24,
+   "score": 6.14,
    "signals": null,
    "also": [],
    "summary": {
     "what": "The item explains how to plan a Microsoft Fabric governance architecture using policies.",
     "why": "What policy settings should you review to control feature access and workload availability for your data and AI teams?",
     "h": "9b74899afafe",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "6396aec831",
+   "title": "Shrooms.md – recreational drugs for your agent",
+   "url": "https://github.com/xraymemory/shrooms.md",
+   "site": "Hacker News",
+   "source_id": "hn",
+   "tier": "community",
+   "published": "2026-12-30T16:34:35.000Z",
+   "excerpt": "LOG IN, TURN ON, FREAK OUT. Contribute to xraymemory/shrooms.md development by creating an account on GitHub.",
+   "pillar": "ai",
+   "score": 6.08,
+   "signals": {
+    "hn_points": 480,
+    "hn_comments": 147,
+    "hn_url": "https://news.ycombinator.com/item?id=51120843"
+   },
+   "also": [],
+   "summary": {
+    "what": "Shrooms.md is a GitHub project described as recreational drugs for your agent, prompting users to log in, turn on, and contribute.",
+    "why": "Should you review the security and compliance impact of enabling such agent capabilities?",
+    "h": "9166384b8ca5",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "040b37c7df",
+   "title": "The year AI hacked it all",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-30T12:00:00.000Z",
+   "excerpt": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or disclosure every...",
+   "pillar": "ai",
+   "score": 6.05,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The piece notes that 2026 was marked by numerous AI security incidents alongside cultural highlights like fibermaxxing and a Knicks championship.",
+    "why": "Should data and AI delivery teams keep an eye on emerging AI security vulnerabilities?",
+    "h": "d86a9165309e",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "f861cb3fce",
+   "title": "What about Bob? The coding agent with governance baked in",
+   "url": "https://stackoverflow.blog/2026/12/29/what-about-bob-the-coding-agent-with-governance-baked-in/",
+   "site": "Stackoverflow.blog",
+   "source_id": "newsapi",
+   "tier": "trade",
+   "published": "2026-12-29T05:40:00.000Z",
+   "excerpt": "Ryan chats with Neel Sundaresan, GM of AI and Automation at IBM, about building enterprise-ready coding agents like Bob 2.0 with security and governance baked in from day one.",
+   "pillar": "ai",
+   "score": 5.78,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "Ryan discusses building enterprise-ready coding agents like Bob 2.0 with security and governance integrated from day one.",
+    "why": "Should you evaluate how built‑in governance affects your AI development pipelines?",
+    "h": "28cb10463173",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -521,7 +583,7 @@
    "published": "2026-12-29T19:07:27.000Z",
    "excerpt": "Hey Hacker News! We wanted to share a project we've been working on for the past few months that we recently officially open-sourced (AGPL-3.0).My colleague and I kept finding ourselves in the same couple of conversations regarding AI visibility, governance a…",
    "pillar": "ai",
-   "score": 5.98,
+   "score": 5.75,
    "signals": null,
    "also": [],
    "summary": {
@@ -541,7 +603,7 @@
    "published": "2026-12-29T18:06:00.000Z",
    "excerpt": "At QCon AI New York 2026, Peter Bell, Founder and CTO of Gather.dev, presented how AI coding agents are reshaping the software development lifecycle, organizational knowledge, team structures, and engineering careers. By Daniel Dominguez",
    "pillar": "ai",
-   "score": 5.95,
+   "score": 5.72,
    "signals": null,
    "also": [],
    "summary": {
@@ -552,102 +614,110 @@
    }
   },
   {
-   "id": "f861cb3fce",
-   "title": "What about Bob? The coding agent with governance baked in",
-   "url": "https://stackoverflow.blog/2026/12/29/what-about-bob-the-coding-agent-with-governance-baked-in/",
-   "site": "Stackoverflow.blog",
+   "id": "ad0e1f7fe1",
+   "title": "Claude Desktop privacy backlash tests Anthropic’s safety pitch",
+   "url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+   "site": "CNBC",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-29T05:40:00.000Z",
-   "excerpt": "Ryan chats with Neel Sundaresan, GM of AI and Automation at IBM, about building enterprise-ready coding agents like Bob 2.0 with security and governance baked in from day one.",
+   "published": "2026-12-30T03:26:36.000Z",
+   "excerpt": "Anthropic's undisclosed Claude Desktop test collected device data, prompting some users to question what else the app could access.",
    "pillar": "ai",
-   "score": 5.93,
+   "score": 5.67,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "Ryan discusses building enterprise-ready coding agents like Bob 2.0 with security and governance integrated from day one.",
-    "why": "Should you evaluate how built‑in governance affects your AI development pipelines?",
-    "h": "28cb10463173",
+    "h": "818b84b53831",
+    "rejected": "not in source: AI"
+   }
+  },
+  {
+   "id": "916cd66d0d",
+   "title": "Threat Protection Configuration for AI-Assisted Programming",
+   "url": "https://arxiv.org/abs/2612.49152v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-30T18:58:26.000Z",
+   "excerpt": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish the task at hand with little effort, even when...",
+   "pillar": "ai",
+   "score": 5.64,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The piece discusses how AI coding assistants can lower programming effort but may cause developers to skip critical thinking and judgment when relying on them.",
+    "why": "Should you review how reliance on AI assistants might affect code quality and developer oversight?",
+    "h": "2134abf3b779",
     "model": "openai/gpt-oss-120b"
    }
   },
   {
-   "id": "d415fc49f8",
-   "title": "How to get the AI pop-ups in your Google Docs to go away",
-   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-30T15:27:00.000Z",
-   "excerpt": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+   "id": "2688f4fd59",
+   "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
+   "url": "https://arxiv.org/abs/2612.49102v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-30T18:47:00.000Z",
+   "excerpt": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific information remain unclear. We study three same-model agents...",
    "pillar": "ai",
-   "score": 5.89,
+   "score": 5.63,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "The piece explains how to stop the “write with Gemini” pop‑ups from appearing in Google Docs.",
-    "why": "Should you verify whether similar AI assistance prompts could disrupt your document workflows?",
-    "h": "14aed915de9a",
+    "what": "The paper investigates how hidden states are divided into shared and private parts in multi‑agent LLMs and what information each part captures.",
+    "why": "Should you examine whether the private‑labeled features truly reflect agent‑specific information and how shared context reshapes representations?",
+    "h": "08ccc116f80d",
     "model": "openai/gpt-oss-120b"
    }
   },
   {
-   "id": "5290b11f27",
-   "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-29T22:44:41.000Z",
-   "excerpt": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times. In a recording obtained by the paper, he said, \"We're such retards. Humans...",
+   "id": "04c5358995",
+   "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
+   "url": "https://arxiv.org/abs/2612.49083v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-30T18:41:28.000Z",
+   "excerpt": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains...",
    "pillar": "ai",
-   "score": 5.75,
+   "score": 5.62,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "Meta’s AI chief said humans are “stupid” and warned that AI will eventually outpace human capabilities.",
-    "why": "Should data and AI teams consider how such outlooks might shape client expectations for AI adoption and workforce impact?",
-    "h": "7f6ea7b9db41",
+    "what": "The paper presents Meta‑Rubrics, a technique that learns to discover rubrics at deployment to enable efficient task adaptation for large language model agents.",
+    "why": "Should you explore how rubric discovery might change evaluation approaches for open‑ended LLM tasks?",
+    "h": "7226e633330c",
     "model": "openai/gpt-oss-120b"
    }
   },
   {
-   "id": "9821530a95",
-   "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-30T13:00:00.000Z",
-   "excerpt": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud,...",
+   "id": "59650becea",
+   "title": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
+   "url": "https://arxiv.org/abs/2612.49047v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-30T18:29:12.000Z",
+   "excerpt": "Deep reinforcement learning produces strong game players that are hard to audit or repair, while hand-written rules are inspectable yet bounded by manual authoring complexity. We study Return to the Rules as an offline decision-optimization paradigm in program space: building on pretrained priors, a coding agent...",
    "pillar": "ai",
-   "score": 5.73,
+   "score": 5.61,
    "signals": null,
-   "also": [],
-   "summary": {
-    "what": "Nvidia’s funding of neocloud providers has created a wave of AI companies that may face uncertainty ahead.",
-    "why": "Will a possible pull‑back from Nvidia affect the availability or cost of cloud compute for AI workloads?",
-    "h": "90bc742585ca",
-    "model": "openai/gpt-oss-120b"
-   }
+   "also": []
   },
   {
-   "id": "c47fdff204",
-   "title": "OWASP LLM v2.0 and NIST AI 600-1 vendor procurement kit and CLI",
-   "url": "https://github.com/Aligned-Institute/owasp-llm-procurement-checklist",
-   "site": "Github.com",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-28T20:15:36.000Z",
-   "excerpt": "Open-source OWASP LLM Top 10 v2.0, NIST AI 600-1 & Cyber Insurance AI vendor security procurement kit + Python CLI scorer. - Aligned-Institute/owasp-llm-procurement-checklist",
+   "id": "0d2ff4ba7a",
+   "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+   "url": "https://arxiv.org/abs/2612.49042v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-30T18:24:34.000Z",
+   "excerpt": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the...",
    "pillar": "ai",
-   "score": 5.72,
+   "score": 5.6,
    "signals": null,
-   "also": [],
-   "summary": {
-    "h": "aa9fe5c7da6e",
-    "rejected": "not in source: 600‑1"
-   }
+   "also": []
   },
   {
    "id": "5b47fd9501",
@@ -659,7 +729,49 @@
    "published": "2026-12-29T15:00:00.000Z",
    "excerpt": "Here are Google’s latest AI updates from December 2026",
    "pillar": "ai",
-   "score": 5.71,
+   "score": 5.51,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "5290b11f27",
+   "title": "Meta’s AI chief called humans ‘stupid’ and predicted a post-AI society where humans don’t work",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063402/meta-ai-alexandr-wang-recording",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-29T22:44:41.000Z",
+   "excerpt": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times. In a recording obtained by the paper, he said, \"We're such retards. Humans...",
+   "pillar": "ai",
+   "score": 5.5,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "d415fc49f8",
+   "title": "How to get the AI pop-ups in your Google Docs to go away",
+   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-30T15:27:00.000Z",
+   "excerpt": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+   "pillar": "ai",
+   "score": 5.48,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "da9bf04e46",
+   "title": "Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System",
+   "url": "https://arxiv.org/abs/2612.48596v1",
+   "site": "arXiv (MLOps)",
+   "source_id": "arxiv-ops",
+   "tier": "research",
+   "published": "2026-12-30T15:02:41.000Z",
+   "excerpt": "Agents now run long tasks in turns, one LLM reply after another, and every turn adds frontier-model tokens to the cost of a task. The frontier model alone solves the most tasks at the highest cost, and a small model alone is cheap but solves fewer of them. Our insight is that the two models should scale in opposite...",
+   "pillar": "ai",
+   "score": 5.41,
    "signals": null,
    "also": []
   },
@@ -673,15 +785,23 @@
    "published": "2026-12-29T18:51:37.000Z",
    "excerpt": "See 6 AI marketing case studies with real results from Microsoft, UiPath, Unilever and more, and what each team fixed first to make AI work.",
    "pillar": "ai",
-   "score": 5.6,
+   "score": 5.37,
    "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The item reports six AI marketing case studies from Microsoft, UiPath, Unilever and others, showing the first fixes each team made to get AI working.",
-    "why": "What initial steps should data or AI delivery teams verify when implementing AI in marketing projects?",
-    "h": "1df9e92f3740",
-    "model": "openai/gpt-oss-120b"
-   }
+   "also": []
+  },
+  {
+   "id": "9821530a95",
+   "title": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-30T13:00:00.000Z",
+   "excerpt": "Neoclouds, the companies that buy Nvidia chips and rent the compute to companies developing and running AI models, are poised for a tumultuous 2027. The industry was built with a great deal of support from Nvidia. The chipmaker has invested in neoclouds such as CoreWeave, Crusoe, Lambda, Nebius, Nscale, GMI Cloud,...",
+   "pillar": "ai",
+   "score": 5.35,
+   "signals": null,
+   "also": []
   },
   {
    "id": "6f15d55e03",
@@ -693,7 +813,7 @@
    "published": "2026-12-29T15:45:00.000Z",
    "excerpt": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
    "pillar": "ai",
-   "score": 5.49,
+   "score": 5.28,
    "signals": null,
    "also": []
   },
@@ -707,21 +827,7 @@
    "published": "2026-12-29T09:32:14.000Z",
    "excerpt": "Under the theme \"Advancing the Agentic World\", Huawei is exhibiting at GITEX GLOBAL 2026 from December 7 to 11. Its exhibition covers a new AI ...",
    "pillar": "ai",
-   "score": 5.29,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "674dbfc108",
-   "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
-   "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-30T00:02:26.000Z",
-   "excerpt": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
-   "pillar": "ai",
-   "score": 5.06,
+   "score": 5.11,
    "signals": null,
    "also": []
   },
@@ -735,7 +841,7 @@
    "published": "2026-12-24T09:45:30.000Z",
    "excerpt": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows - Release providers-snowflake/6.22.1 · apache/airflow",
    "pillar": "data",
-   "score": 5.04,
+   "score": 5.03,
    "signals": null,
    "also": []
   },
@@ -749,7 +855,21 @@
    "published": "2026-12-28T20:33:01.000Z",
    "excerpt": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
    "pillar": "ai",
-   "score": 4.98,
+   "score": 4.85,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "674dbfc108",
+   "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+   "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-30T00:02:26.000Z",
+   "excerpt": "If you think anything is private anymore, ask Alexandr Wang how his day is going.",
+   "pillar": "ai",
+   "score": 4.79,
    "signals": null,
    "also": []
   },
@@ -763,35 +883,7 @@
    "published": "2026-12-28T15:56:42.000Z",
    "excerpt": "Craft AI MLOps platform SDK",
    "pillar": "ai",
-   "score": 4.89,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "49500b5e97",
-   "title": "Could AI Replace Marketing Ops and Performance Marketers? | Diaflow",
-   "url": "https://www.diaflow.io/blog/could-ai-replace-marketing-ops-and-performance-marketers",
-   "site": "Diaflow.io",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-29T17:59:10.000Z",
-   "excerpt": "Explore why AI automates routine marketing ops tasks rather than strategic roles, and how lean teams build governed, supervised workflows with Diaflow.",
-   "pillar": "ai",
-   "score": 4.82,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "953ea3d9a9",
-   "title": "Trojan Workers in Decentralized LLM Inference",
-   "url": "https://arxiv.org/abs/2612.47153v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-29T18:47:22.000Z",
-   "excerpt": "Decentralized AI worms such as Akvan shard an open-weight large language model (LLM) across compromised edge and IoT devices to generate exploits without a central server or kill switch. Because the weights are public, a defender can join the swarm with a honeypot (Trojan) worker hosting one interior layer to...",
-   "pillar": "ai",
-   "score": 4.8,
+   "score": 4.78,
    "signals": null,
    "also": []
   },
@@ -805,91 +897,21 @@
    "published": "2026-12-29T04:37:35.000Z",
    "excerpt": "With senior executives increasingly engaging with its AI facilities, the IT services company is focusing on enterprise-wide transformation and production deployments",
    "pillar": "ai",
-   "score": 4.78,
+   "score": 4.63,
    "signals": null,
    "also": []
   },
   {
-   "id": "0cb3bbd7e3",
-   "title": "EchoCUA: Accelerating Computer-Use Agents with Lossless Speculation on Tokens and Screenshots",
-   "url": "https://arxiv.org/abs/2612.47105v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-29T18:18:49.000Z",
-   "excerpt": "Computer-use agents (CUAs) alternate between multimodal LLM calls and post-action waits for the graphical interface to update. Existing CUAs generate repetitive outputs during decoding and rely on fixed post-action delays, making them inefficient and leaving the GPU underutilized. To address these bottlenecks, we...",
-   "pillar": "ai",
-   "score": 4.78,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "584788a960",
-   "title": "Democratizing AI Safety Training: A Framework for Federated Inference Guardrail Deployed on Language Models",
-   "url": "https://arxiv.org/abs/2612.47121v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-29T18:27:29.000Z",
-   "excerpt": "Large Language Models (LLMs) are widely used for distributed inference, where separate instances of the model, each serving their own users, such as LLM-powered devices across a hospital's wards or agents from a multi-agent system. Ideally, each of these instances needs safety guardrails trained centrally on...",
-   "pillar": "ai",
-   "score": 4.78,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "783b303059",
-   "title": "DyBenchEval: A Comprehensive Evaluation Suite for Measuring LLM-as-Dynamic-Benchmarker",
-   "url": "https://arxiv.org/abs/2612.47046v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-29T17:53:27.000Z",
-   "excerpt": "Dynamic benchmarking is an essential research direction in the evaluation of large language models (LLMs) to avoid data contamination. Although existing works have proposed LLM-based methods for dynamic benchmarking, a unified paradigm for performance comparison among different LLMs remains lacking, which hinders...",
-   "pillar": "ai",
-   "score": 4.76,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "26ca2c9e87",
-   "title": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
-   "url": "https://arxiv.org/abs/2612.46990v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-29T17:22:08.000Z",
-   "excerpt": "Agents built on vision-language models (VLMs) can generate images by writing graphics code and interpret images produced by other agents. We analyse whether such agents can secretly communicate through images without a pre-agreed encoding scheme. Senders hid short natural phrases or random strings of matching...",
-   "pillar": "ai",
-   "score": 4.74,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "da51d87934",
-   "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
-   "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-   "site": "InfoQ",
-   "source_id": "infoq",
+   "id": "49500b5e97",
+   "title": "Could AI Replace Marketing Ops and Performance Marketers? | Diaflow",
+   "url": "https://www.diaflow.io/blog/could-ai-replace-marketing-ops-and-performance-marketers",
+   "site": "Diaflow.io",
+   "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-29T11:00:00.000Z",
-   "excerpt": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation. It details graph-aware crawling, ADF conversion, link rewriting, and incremental synchronization, followed by SQLite-based chunking and hybrid retrieval....",
+   "published": "2026-12-29T17:59:10.000Z",
+   "excerpt": "Explore why AI automates routine marketing ops tasks rather than strategic roles, and how lean teams build governed, supervised workflows with Diaflow.",
    "pillar": "ai",
-   "score": 4.58,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "3cdffb2d67",
-   "title": "Deconstructing Lakebase",
-   "url": "https://www.databricks.com/blog/deconstructing-lakebase",
-   "site": "Databricks",
-   "source_id": "databricks",
-   "tier": "primary",
-   "published": "2026-12-28T23:23:59.000Z",
-   "excerpt": "This post is adapted from this&nbsp;talk at PGConf.EU 2026.&nbsp;Databricks Lakebase is a fully...",
-   "pillar": "data",
-   "score": 4.54,
+   "score": 4.59,
    "signals": null,
    "also": []
   },
@@ -903,21 +925,35 @@
    "published": "2026-12-26T20:19:00.000Z",
    "excerpt": "At QCon AI New York 2026, Netflix's Rajat Shah and Fan Yang described five years of consolidating ML inference onto one platform that serves about one million requests per second across more than 300 models. They covered moving inference out of the JVM, replacing the Switchboard router with Lightbulb, and adding a...",
    "pillar": "ai",
-   "score": 4.44,
+   "score": 4.41,
    "signals": null,
    "also": []
   },
   {
-   "id": "1710eb37c6",
-   "title": "6 ways to stick to your 2027 resolutions with Search",
-   "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
-   "site": "Google AI",
-   "source_id": "gai",
+   "id": "3cdffb2d67",
+   "title": "Deconstructing Lakebase",
+   "url": "https://www.databricks.com/blog/deconstructing-lakebase",
+   "site": "Databricks",
+   "source_id": "databricks",
    "tier": "primary",
-   "published": "2026-12-28T16:00:00.000Z",
-   "excerpt": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+   "published": "2026-12-28T23:23:59.000Z",
+   "excerpt": "This post is adapted from this&nbsp;talk at PGConf.EU 2026.&nbsp;Databricks Lakebase is a fully...",
+   "pillar": "data",
+   "score": 4.4,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "da51d87934",
+   "title": "Article: Feeding Enterprise Knowledge Into RAG Systems: From Confluence to Markdown to AI Search",
+   "url": "https://www.infoq.com/articles/feeding-enterprise-knowledge-rag-systems/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "site": "InfoQ",
+   "source_id": "infoq",
+   "tier": "trade",
+   "published": "2026-12-29T11:00:00.000Z",
+   "excerpt": "This article presents a pipeline that turns enterprise Confluence content into an interlinked Markdown corpus for human search and retrieval-augmented generation. It details graph-aware crawling, ADF conversion, link rewriting, and incremental synchronization, followed by SQLite-based chunking and hybrid retrieval....",
    "pillar": "ai",
-   "score": 4.39,
+   "score": 4.4,
    "signals": null,
    "also": []
   },
@@ -931,7 +967,21 @@
    "published": "2026-12-26T10:00:00.000Z",
    "excerpt": "Cloudflare open-sourced Infire, a Rust-based LLM inference engine built for Workers AI with the aim to improve GPU utilization, reduce inference costs, and increase throughput without compromising latency. Although Infire does not support the latest LLM architectures, Cloudflare is open-sourcing it as a reference...",
    "pillar": "ai",
-   "score": 4.39,
+   "score": 4.37,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "1710eb37c6",
+   "title": "6 ways to stick to your 2027 resolutions with Search",
+   "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+   "site": "Google AI",
+   "source_id": "gai",
+   "tier": "primary",
+   "published": "2026-12-28T16:00:00.000Z",
+   "excerpt": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
+   "pillar": "ai",
+   "score": 4.28,
    "signals": null,
    "also": []
   },
@@ -945,7 +995,7 @@
    "published": "2026-12-24T10:00:00.000Z",
    "excerpt": "Last August, Louis Hyman, a professor of history at Johns Hopkins University, was at the beach in Ocean City, Maryland, playing with his son. While Hyman rested and enjoyed some quality time, Anthropic’s AI software Claude was toiling away, organizing what would turn out to be a more than 1,600-person conference on...",
    "pillar": "ai",
-   "score": 4.29,
+   "score": 4.28,
    "signals": null,
    "also": []
   },
@@ -959,7 +1009,7 @@
    "published": "2026-12-28T22:24:27.000Z",
    "excerpt": "When an AI answer engine composes an answer from several retrieved sources, the order in which those sources sit in the model's context may affect which ones it cites. For answer engine optimization (AEO) and generative engine optimization (GEO) this context slot is often confused with search rank. We measure the...",
    "pillar": "ai",
-   "score": 4.21,
+   "score": 4.08,
    "signals": null,
    "also": []
   },
@@ -973,7 +1023,7 @@
    "published": "2026-12-27T14:50:31.000Z",
    "excerpt": "",
    "pillar": "ai",
-   "score": 4.07,
+   "score": 4.01,
    "signals": null,
    "also": []
   },
@@ -1001,21 +1051,7 @@
    "published": "2026-12-21T09:59:34.000Z",
    "excerpt": "Machine Learning (ML) drives innovation across science, industry, and everyday life, but its growing computational and energy demands create a rising environmental footprint. SustainML is a Horizon Europe project establishing an application-aware, life-cycle-oriented model-hardware co-design framework for...",
    "pillar": "ai",
-   "score": 2.71,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "429f9aa87c",
-   "title": "AERA: Agent-Based Evaluation of Reference Architectures and Blueprints",
-   "url": "https://arxiv.org/abs/2612.34289v1",
-   "site": "arXiv (MLOps)",
-   "source_id": "arxiv-ops",
-   "tier": "research",
-   "published": "2026-12-21T08:35:36.000Z",
-   "excerpt": "Reference architectures and blueprints are evaluated through expert review, checklists and case studies. These methods rely on individual judgement and are difficult to reproduce. They do not determine how well and how easily an independent consumer can build a conforming system from the artefact. Practitioners...",
-   "pillar": "ai",
-   "score": 1.95,
+   "score": 2.7,
    "signals": null,
    "also": []
   }
@@ -1023,11 +1059,12 @@
  "summaries": {
   "status": "ok",
   "tried": 5,
-  "ok": 5,
+  "ok": 4,
   "cached": 15,
-  "rejected": 0,
+  "rejected": 1,
   "failed": 0,
   "error": null,
-  "model": "openai/gpt-oss-120b"
+  "model": "openai/gpt-oss-120b",
+  "lastRejected": "ad0e1f7fe1: not in source: AI"
  }
 }
