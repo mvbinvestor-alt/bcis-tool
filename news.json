@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated_at": "2026-12-31T23:36:51.481Z",
+ "generated_at": "2027-01-01T06:54:34.664Z",
  "stale": false,
  "enrich": {
-  "tried": 7,
-  "ok": 5
+  "tried": 5,
+  "ok": 3
  },
  "health": [
   {
@@ -15,7 +15,7 @@
    "fetched": 100,
    "usable": 1,
    "error": null,
-   "ms": 176
+   "ms": 150
   },
   {
    "id": "databricks",
@@ -25,7 +25,7 @@
    "fetched": 10,
    "usable": 3,
    "error": null,
-   "ms": 164
+   "ms": 140
   },
   {
    "id": "snowflake",
@@ -35,7 +35,7 @@
    "fetched": 20,
    "usable": 0,
    "error": null,
-   "ms": 822
+   "ms": 397
   },
   {
    "id": "fabric",
@@ -45,7 +45,7 @@
    "fetched": 20,
    "usable": 1,
    "error": null,
-   "ms": 1165
+   "ms": 811
   },
   {
    "id": "gcloud",
@@ -55,7 +55,7 @@
    "fetched": 20,
    "usable": 3,
    "error": null,
-   "ms": 1630
+   "ms": 1237
   },
   {
    "id": "aws-ml",
@@ -65,7 +65,7 @@
    "fetched": 20,
    "usable": 10,
    "error": null,
-   "ms": 319
+   "ms": 266
   },
   {
    "id": "openai",
@@ -75,7 +75,7 @@
    "fetched": 1492,
    "usable": 0,
    "error": null,
-   "ms": 270
+   "ms": 243
   },
   {
    "id": "gai",
@@ -85,7 +85,7 @@
    "fetched": 20,
    "usable": 3,
    "error": null,
-   "ms": 843
+   "ms": 462
   },
   {
    "id": "deepmind",
@@ -95,7 +95,7 @@
    "fetched": 100,
    "usable": 1,
    "error": null,
-   "ms": 465
+   "ms": 252
   },
   {
    "id": "nvidia",
@@ -105,7 +105,7 @@
    "fetched": 100,
    "usable": 0,
    "error": null,
-   "ms": 419
+   "ms": 433
   },
   {
    "id": "techcrunch-ai",
@@ -115,7 +115,7 @@
    "fetched": 20,
    "usable": 17,
    "error": null,
-   "ms": 348
+   "ms": 287
   },
   {
    "id": "infoq-mlops",
@@ -125,7 +125,7 @@
    "fetched": 1,
    "usable": 0,
    "error": null,
-   "ms": 705
+   "ms": 516
   },
   {
    "id": "verge-ai",
@@ -135,7 +135,7 @@
    "fetched": 10,
    "usable": 10,
    "error": null,
-   "ms": 403
+   "ms": 283
   },
   {
    "id": "mit-tr",
@@ -145,7 +145,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 440
+   "ms": 314
   },
   {
    "id": "infoq",
@@ -153,9 +153,9 @@
    "type": "rss",
    "status": "ok",
    "fetched": 15,
-   "usable": 10,
+   "usable": 9,
    "error": null,
-   "ms": 702
+   "ms": 518
   },
   {
    "id": "rel-mlflow",
@@ -165,7 +165,7 @@
    "fetched": 10,
    "usable": 1,
    "error": null,
-   "ms": 1536
+   "ms": 968
   },
   {
    "id": "rel-ray",
@@ -175,7 +175,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1575
+   "ms": 1250
   },
   {
    "id": "rel-dbt",
@@ -185,7 +185,7 @@
    "fetched": 10,
    "usable": 0,
    "error": null,
-   "ms": 1243
+   "ms": 748
   },
   {
    "id": "rel-airflow",
@@ -195,7 +195,7 @@
    "fetched": 10,
    "usable": 1,
    "error": null,
-   "ms": 1408
+   "ms": 1099
   },
   {
    "id": "arxiv",
@@ -205,7 +205,7 @@
    "fetched": 40,
    "usable": 40,
    "error": null,
-   "ms": 1012
+   "ms": 666
   },
   {
    "id": "arxiv-ops",
@@ -213,19 +213,19 @@
    "type": "rss",
    "status": "ok",
    "fetched": 15,
-   "usable": 5,
+   "usable": 6,
    "error": null,
-   "ms": 1168
+   "ms": 677
   },
   {
    "id": "hn",
    "name": "Hacker News",
    "type": "hn",
    "status": "ok",
-   "fetched": 16,
-   "usable": 15,
+   "fetched": 13,
+   "usable": 12,
    "error": null,
-   "ms": 1005
+   "ms": 557
   },
   {
    "id": "uscis",
@@ -235,7 +235,7 @@
    "fetched": 250,
    "usable": 0,
    "error": null,
-   "ms": 816
+   "ms": 344
   },
   {
    "id": "newsapi",
@@ -245,7 +245,7 @@
    "fetched": 40,
    "usable": 36,
    "error": null,
-   "ms": 1345
+   "ms": 632
   }
  ],
  "items": [
@@ -256,10 +256,10 @@
    "site": "MLflow releases",
    "source_id": "rel-mlflow",
    "tier": "release",
-   "published": "2026-12-31T22:21:23.000Z",
+   "published": "2027-01-01T03:25:27.000Z",
    "excerpt": "Per-provider model catalog files. Updated weekly by CI.",
    "pillar": "ai",
-   "score": 7.9,
+   "score": 7.72,
    "signals": null,
    "also": []
   },
@@ -273,33 +273,13 @@
    "published": "2026-12-31T17:56:15.000Z",
    "excerpt": "Amazon EBS Adaptive Volumes (gp3a and io2a) bill storage on the data you store, not the capacity you provision, so migrated volumes can keep their on-premises sizes without paying for empty space. AWS Transform recommends the right EBS volume type for each workload during a migration assessment and migrates it onto...",
    "pillar": "data",
-   "score": 7.81,
+   "score": 7.34,
    "signals": null,
    "also": [],
    "summary": {
     "what": "Amazon EBS Adaptive Volumes bill storage based on actual data stored, letting migrated volumes keep on‑premises sizes without paying for empty space, while AWS Transform suggests optimal volume types during migration assessment.",
     "why": "Should you review your migration plan to confirm the recommended EBS volume types align with your workload’s performance and cost requirements?",
     "h": "40a36c0c3852",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "41d836294a",
-   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
-   "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
-   "tier": "trade",
-   "published": "2026-12-31T18:30:00.000Z",
-   "excerpt": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
-   "pillar": "ai",
-   "score": 6.85,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The piece lists AI projects and startups that were shut down or fell short of expectations, including examples like Siri and OpenAI's super app.",
-    "why": "What similar project risks or performance gaps should teams monitor when planning AI initiatives?",
-    "h": "8072fe632151",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -313,7 +293,7 @@
    "published": "2026-12-30T23:30:18.000Z",
    "excerpt": "Amazon SageMaker AI inference recommendations now run on your Amazon SageMaker HyperPod clusters. A recommendation job benchmarks candidate serving configurations on a node it adds to your cluster, against your own traffic, and returns a ranked, deployment-ready Kubernetes manifest for each one.",
    "pillar": "ai",
-   "score": 6.79,
+   "score": 6.5,
    "signals": null,
    "also": [],
    "summary": {
@@ -324,22 +304,22 @@
    }
   },
   {
-   "id": "1aa630c944",
-   "title": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
-   "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
-   "site": "InfoQ",
-   "source_id": "infoq",
+   "id": "41d836294a",
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
    "tier": "trade",
-   "published": "2026-12-31T15:00:00.000Z",
-   "excerpt": "Google and the Harbor project released version 2.0 of ATIF, an open format for recording AI agent runs. It adds append-only event streaming, normalized tool calls, and linked subagent histories. OpenTelemetry mapping is unfinished, and only three agents convert natively. Harbor plans to default to v2.0 from April...",
+   "published": "2026-12-31T18:30:00.000Z",
+   "excerpt": "From Apple's repeatedly delayed Siri AI to OpenAI's messy \"super app\" launch, here's a look at the AI projects that shut down or missed expectations.",
    "pillar": "ai",
-   "score": 6.61,
+   "score": 6.38,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "Google and Harbor released ATIF v2.0, an open format for recording AI agent runs with append‑only streaming, normalized tool calls and linked sub‑agent histories.",
-    "why": "Will your agents work with the new format and how will the unfinished OpenTelemetry mapping affect your monitoring?",
-    "h": "7b8b2d07f2d0",
+    "what": "The piece lists AI projects and startups that were shut down or fell short of expectations, including examples like Siri and OpenAI's super app.",
+    "why": "What similar project risks or performance gaps should teams monitor when planning AI initiatives?",
+    "h": "8072fe632151",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -353,10 +333,10 @@
    "published": "2026-12-31T16:22:24.000Z",
    "excerpt": "Contribute to DavidBellamy/claude-sift-beacon-evidence development by creating an account on GitHub.",
    "pillar": "ai",
-   "score": 6.54,
+   "score": 6.19,
    "signals": {
-    "hn_points": 564,
-    "hn_comments": 522,
+    "hn_points": 813,
+    "hn_comments": 601,
     "hn_url": "https://news.ycombinator.com/item?id=51134890"
    },
    "also": [],
@@ -368,22 +348,22 @@
    }
   },
   {
-   "id": "3ce04dc8a9",
-   "title": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
-   "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "id": "1aa630c944",
+   "title": "Google and Harbor Converge on ATIF v2.0 to Record AI Agent Trajectories across Harnesses",
+   "url": "https://www.infoq.com/news/2026/12/google-harbor-atif-v20/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
    "site": "InfoQ",
    "source_id": "infoq",
    "tier": "trade",
-   "published": "2026-12-31T12:00:00.000Z",
-   "excerpt": "TestMu AI has introduced TestMu Embody, a hosted agent sandbox that gives AI coding and testing agents access to real iOS and Android devices, emulators, simulators, macOS and Linux desktops. By Craig Risi",
+   "published": "2026-12-31T15:00:00.000Z",
+   "excerpt": "Google and the Harbor project released version 2.0 of ATIF, an open format for recording AI agent runs. It adds append-only event streaming, normalized tool calls, and linked subagent histories. OpenTelemetry mapping is unfinished, and only three agents convert natively. Harbor plans to default to v2.0 from April...",
    "pillar": "ai",
-   "score": 6.42,
+   "score": 6.18,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "TestMu AI introduced TestMu Embody, a hosted sandbox that lets AI coding and testing agents use real iOS and Android devices, emulators, simulators, macOS and Linux desktops.",
-    "why": "Will the added access to real devices and desktops change how you design or run AI‑driven testing and development pipelines?",
-    "h": "e5a12ed1322b",
+    "what": "Google and Harbor released ATIF v2.0, an open format for recording AI agent runs with append‑only streaming, normalized tool calls and linked sub‑agent histories.",
+    "why": "Will your agents work with the new format and how will the unfinished OpenTelemetry mapping affect your monitoring?",
+    "h": "7b8b2d07f2d0",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -397,10 +377,10 @@
    "published": "2026-12-31T22:05:10.000Z",
    "excerpt": "",
    "pillar": "ai",
-   "score": 6.32,
+   "score": 6.1,
    "signals": {
-    "hn_points": 61,
-    "hn_comments": 27,
+    "hn_points": 176,
+    "hn_comments": 126,
     "hn_url": "https://news.ycombinator.com/item?id=51139415"
    },
    "also": []
@@ -415,7 +395,7 @@
    "published": "2026-12-30T16:20:52.000Z",
    "excerpt": "Apache Airflow - A platform to programmatically author, schedule, and monitor workflows - Release providers/2026-12-29 · apache/airflow",
    "pillar": "data",
-   "score": 6.26,
+   "score": 6.03,
    "signals": null,
    "also": [],
    "summary": {
@@ -435,7 +415,7 @@
    "published": "2026-12-30T16:06:07.000Z",
    "excerpt": "AI agents are changing how enterprises use their data, raising a practical architecture question: when does an AI agent need a lakehouse? This post presents a decision framework, working backward from a real insurance use case, for when an agent can read dire…",
    "pillar": "ai",
-   "score": 6.25,
+   "score": 6.02,
    "signals": null,
    "also": [],
    "summary": {
@@ -446,45 +426,23 @@
    }
   },
   {
-   "id": "c0d9030908",
-   "title": "AI is coming up with math that even experts find strange",
-   "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
-   "site": "TechCrunch",
-   "source_id": "techcrunch-ai",
+   "id": "3ce04dc8a9",
+   "title": "TestMu AI Introduces Embody, Giving AI Agents Access to Real Devices and Desktops",
+   "url": "https://www.infoq.com/news/2026/12/testmu-ai-embody/?utm_campaign=infoq_content&utm_source=infoq&utm_medium=feed&utm_term=AI%2C+ML+%26+Data+Engineering",
+   "site": "InfoQ",
+   "source_id": "infoq",
    "tier": "trade",
-   "published": "2026-12-31T19:27:58.000Z",
-   "excerpt": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+   "published": "2026-12-31T12:00:00.000Z",
+   "excerpt": "TestMu AI has introduced TestMu Embody, a hosted agent sandbox that gives AI coding and testing agents access to real iOS and Android devices, emulators, simulators, macOS and Linux desktops. By Craig Risi",
    "pillar": "ai",
-   "score": 6.17,
+   "score": 6.02,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "AI may be generating novel mathematical ideas that even experts find strange.",
-    "why": "Should you watch how AI‑generated math concepts are validated and understood?",
-    "h": "6e3829d9f824",
+    "what": "TestMu AI introduced TestMu Embody, a hosted sandbox that lets AI coding and testing agents use real iOS and Android devices, emulators, simulators, macOS and Linux desktops.",
+    "why": "Will the added access to real devices and desktops change how you design or run AI‑driven testing and development pipelines?",
+    "h": "e5a12ed1322b",
     "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "fd82ef929f",
-   "title": "\"Good Enough\" Local Inference on Mac",
-   "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
-   "site": "Hacker News",
-   "source_id": "hn",
-   "tier": "community",
-   "published": "2026-12-31T14:04:36.000Z",
-   "excerpt": "(See also our Feb 2026 post on this topic) TLDR Due to recent improvements in model and runtimes, using Splash desktop on consumer Mac hardware (M4 CPU, 24 GB RAM) with Qwen 3.6 and the Pi harness …",
-   "pillar": "ai",
-   "score": 6.13,
-   "signals": {
-    "hn_points": 236,
-    "hn_comments": 144,
-    "hn_url": "https://news.ycombinator.com/item?id=51132881"
-   },
-   "also": [],
-   "summary": {
-    "h": "25fcfff374d0",
-    "rejected": "not in source: Macs"
    }
   },
   {
@@ -497,32 +455,12 @@
    "published": "2026-12-30T11:24:00.000Z",
    "excerpt": "How to migrate your application's LLM inference off closed companies like OpenAI and Anthropic to an OpenAI-compatible inference cloud, covering the benefits, the drop-in code changes, how to architect for portability, and the trade-offs.",
    "pillar": "ai",
-   "score": 6.1,
+   "score": 5.9,
    "signals": null,
    "also": [],
    "summary": {
     "h": "e429f25b3767",
     "rejected": "not in source: OpenAI‑compatible"
-   }
-  },
-  {
-   "id": "1fb9eec9b8",
-   "title": "Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available",
-   "url": "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally",
-   "site": "Databricks",
-   "source_id": "databricks",
-   "tier": "primary",
-   "published": "2026-12-29T20:22:38.000Z",
-   "excerpt": "Migrating from a legacy data warehouse requires teams to navigate years of accumulated tables, views, stored procedures...",
-   "pillar": "data",
-   "score": 5.97,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "Genie Migrate Assessment is now generally available to help teams plan a migration from legacy data warehouses to the Databricks Lakehouse.",
-    "why": "What legacy schema complexities and stored procedures should be reviewed before starting the migration?",
-    "h": "943cd1887902",
-    "model": "openai/gpt-oss-120b"
    }
   },
   {
@@ -535,7 +473,7 @@
    "published": "2026-12-28T14:36:33.000Z",
    "excerpt": "Co-author with Arunas Baubinas (Senior Consultant, Microsoft) Microsoft Fabric brings data teams and business users together on one platform. As teams adopt its capabilities, administrators need to decide which features and workloads should be available, who can use them, and where. Fabric policies help put those...",
    "pillar": "data",
-   "score": 5.94,
+   "score": 5.88,
    "signals": null,
    "also": [],
    "summary": {
@@ -546,22 +484,22 @@
    }
   },
   {
-   "id": "1c94f3bb5a",
-   "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
-   "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
-   "site": "AWS Machine Learning",
-   "source_id": "aws-ml",
+   "id": "1fb9eec9b8",
+   "title": "Confidently plan your migration to the Databricks Lakehouse with Genie Migrate Assessment, now generally available",
+   "url": "https://www.databricks.com/blog/confidently-plan-your-migration-databricks-lakehouse-genie-migrate-assessment-now-generally",
+   "site": "Databricks",
+   "source_id": "databricks",
    "tier": "primary",
-   "published": "2026-12-29T16:50:05.000Z",
-   "excerpt": "Coding agents increasingly run unattended, with no human present to complete a browser sign-in. This post shows how to give each agent its own short-lived, revocable machine identity and governed access to models through Amazon Bedrock AgentCore gateway inference targets, using the OAuth 2.0 client credentials grant.",
-   "pillar": "ai",
-   "score": 5.91,
+   "published": "2026-12-29T20:22:38.000Z",
+   "excerpt": "Migrating from a legacy data warehouse requires teams to navigate years of accumulated tables, views, stored procedures...",
+   "pillar": "data",
+   "score": 5.84,
    "signals": null,
    "also": [],
    "summary": {
-    "what": "The post explains how to give coding agents short‑lived, revocable machine identities and governed model access via Amazon Bedrock AgentCore using OAuth 2.0 client credentials.",
-    "why": "How will you manage and audit unattended agents’ identities and their access to Bedrock models?",
-    "h": "ca551efbcae0",
+    "what": "Genie Migrate Assessment is now generally available to help teams plan a migration from legacy data warehouses to the Databricks Lakehouse.",
+    "why": "What legacy schema complexities and stored procedures should be reviewed before starting the migration?",
+    "h": "943cd1887902",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -575,13 +513,33 @@
    "published": "2026-12-29T16:52:04.000Z",
    "excerpt": "When forward-deployed AI engineers rotate off, the prompts, pipelines, and reviews they tuned leave with them. This post lays out the architecture of a Reuse Layer, a governed catalog that ingests, enriches, and surfaces validated building blocks by intent, so both engineers and AI agents can find, trust, and reuse...",
    "pillar": "ai",
-   "score": 5.91,
+   "score": 5.79,
    "signals": null,
    "also": [],
    "summary": {
     "what": "The piece describes a Reuse Layer architecture that creates a governed catalog of prompts, pipelines, and reviews to help engineers and AI agents locate and reuse validated building blocks.",
     "why": "How can teams ensure that critical AI artifacts are captured and governed for reuse when engineers rotate off projects?",
     "h": "4d858628a787",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "1c94f3bb5a",
+   "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
+   "url": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore/",
+   "site": "AWS Machine Learning",
+   "source_id": "aws-ml",
+   "tier": "primary",
+   "published": "2026-12-29T16:50:05.000Z",
+   "excerpt": "Coding agents increasingly run unattended, with no human present to complete a browser sign-in. This post shows how to give each agent its own short-lived, revocable machine identity and governed access to models through Amazon Bedrock AgentCore gateway inference targets, using the OAuth 2.0 client credentials grant.",
+   "pillar": "ai",
+   "score": 5.78,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The post explains how to give coding agents short‑lived, revocable machine identities and governed model access via Amazon Bedrock AgentCore using OAuth 2.0 client credentials.",
+    "why": "How will you manage and audit unattended agents’ identities and their access to Bedrock models?",
+    "h": "ca551efbcae0",
     "model": "openai/gpt-oss-120b"
    }
   },
@@ -595,7 +553,7 @@
    "published": "2026-12-29T15:00:00.000Z",
    "excerpt": "A month-by-month timeline of 60 of our top Google AI launches in 2026, including Gemini 4, Gemini Omni, Pixel 11, and more.",
    "pillar": "ai",
-   "score": 5.87,
+   "score": 5.76,
    "signals": null,
    "also": [],
    "summary": {
@@ -604,6 +562,154 @@
     "h": "28b898ef088a",
     "model": "openai/gpt-oss-120b"
    }
+  },
+  {
+   "id": "c0d9030908",
+   "title": "AI is coming up with math that even experts find strange",
+   "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+   "site": "TechCrunch",
+   "source_id": "techcrunch-ai",
+   "tier": "trade",
+   "published": "2026-12-31T19:27:58.000Z",
+   "excerpt": "AI may be coming up with ideas of its own now, including a strange new kind of math.",
+   "pillar": "ai",
+   "score": 5.68,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "AI may be generating novel mathematical ideas that even experts find strange.",
+    "why": "Should you watch how AI‑generated math concepts are validated and understood?",
+    "h": "6e3829d9f824",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "b558fb253a",
+   "title": "Show HN: Realdetector MCP – Reality check and injection firewall for AI agents",
+   "url": "https://realdetector.ai/agents",
+   "site": "Realdetector.ai",
+   "source_id": "newsapi",
+   "tier": "trade",
+   "published": "2026-12-31T04:04:47.000Z",
+   "excerpt": "Hi HN,We built Realdetector MCP (https://mcp.realdetector.ai, Official MCP Registry: ai.realdetector/mcp, open-source bridge & blueprints: https://github.com/jommas/realdetector-mcp) - a hosted Streamable HTTP MCP server and deterministic REST API that acts a…",
+   "pillar": "ai",
+   "score": 5.67,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The post announces Realdetector MCP, a hosted Streamable HTTP MCP server and deterministic REST API that provides a reality‑check and injection firewall for AI agents.",
+    "why": "Should you evaluate how this reality‑check and injection firewall could be integrated into your AI agent pipelines?",
+    "h": "27a4346d4062",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "1d6137d035",
+   "title": "Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior",
+   "url": "https://arxiv.org/abs/2612.51184v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-31T18:57:20.000Z",
+   "excerpt": "Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior. We investigate whether a minimal amount of inter-agent context is sufficient to produce such effects. We use evaluation as a controlled...",
+   "pillar": "ai",
+   "score": 5.6,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The paper studies how even a small amount of context from previous agent interactions can affect the behavior of language model agents.",
+    "why": "Should you monitor whether brief inter‑agent context is influencing your deployed LLM agents?",
+    "h": "72e60614edec",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "50dfe4e37d",
+   "title": "AI ambitions, harsh realities: Nigeria’s struggle to catch up",
+   "url": "https://punchng.com/ai-ambitions-harsh-realities-nigerias-struggle-to-catch-up/",
+   "site": "The Punch",
+   "source_id": "newsapi",
+   "tier": "trade",
+   "published": "2026-12-31T01:25:33.000Z",
+   "excerpt": "Nigeria AI ambitions meet harsh realities as startups battle costly computing, unreliable power and scarce talent despite national strategies and programme Read More: https://punchng.com/ai-ambitions-harsh-realities-nigerias-struggle-to-catch-up/",
+   "pillar": "ai",
+   "score": 5.57,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "Nigeria’s AI ambitions face harsh realities as startups struggle with costly computing, unreliable power and scarce talent despite national strategies.",
+    "why": "How will infrastructure costs and talent shortages affect AI project delivery in the region?",
+    "h": "d539271028ef",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "71f6978d85",
+   "title": "Understanding the Principles and Techniques of Efficient LLM Inference",
+   "url": "https://arxiv.org/abs/2612.51084v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-31T18:28:11.000Z",
+   "excerpt": "On the same phone, a language model can process a prompt faster on the GPU and generate subsequent tokens faster on the CPU. On a server, batch size offers a way to balance aggregate throughput and responsiveness for individual users. We analyze how computation and memory traffic shape large language model (LLM)...",
+   "pillar": "ai",
+   "score": 5.57,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The piece explains how efficient LLM inference works, covering GPU‑fast prompt processing, CPU‑fast token generation, and using batch size to balance throughput and responsiveness.",
+    "why": "How might you adjust batch sizes or hardware allocation to keep inference fast for both overall throughput and individual user latency?",
+    "h": "64b2f9cf5992",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "f7d063d873",
+   "title": "Fighting Goodhart's Law: Measuring Generalization Surprise in AI",
+   "url": "https://arxiv.org/abs/2612.51058v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-31T18:16:51.000Z",
+   "excerpt": "AI evaluation shapes users', researchers', and policymakers' expectations of AI systems, yet the evaluation literature often overlooks evaluating AI systems' difficult-to-predict generalization. To address this, we introduce generalization surprise, a metric approximating how surprised people would be by an AI...",
+   "pillar": "ai",
+   "score": 5.56,
+   "signals": null,
+   "also": [],
+   "summary": {
+    "what": "The paper introduces a metric called generalization surprise to assess how unexpected AI system behavior is on difficult-to-predict generalization tasks.",
+    "why": "Should you consider how this new metric might influence the way you evaluate and compare AI models?",
+    "h": "fa7e0de28167",
+    "model": "openai/gpt-oss-120b"
+   }
+  },
+  {
+   "id": "c9e97e9bd6",
+   "title": "Peacodec: Automatic Compressor Discovery with AI",
+   "url": "https://arxiv.org/abs/2612.51042v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-31T18:08:57.000Z",
+   "excerpt": "Scalable learning for AI and sensing poses new challenges for efficient storage and transfer that existing approaches fail to fully address. We present Peacodec, an open-source tool with which AI agents automatically discover compressors. Provided with representative data from a target modality, a rate-fidelity...",
+   "pillar": "ai",
+   "score": 5.55,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "9ecea2c2ec",
+   "title": "OmniPlex-RL: Context Compaction for Native Omni-Modal Agentic Reinforcement Learning",
+   "url": "https://arxiv.org/abs/2612.50992v1",
+   "site": "arXiv",
+   "source_id": "arxiv",
+   "tier": "research",
+   "published": "2026-12-31T17:49:27.000Z",
+   "excerpt": "Omni-modal agents answer questions from text corpora, knowledge bases, long documents and audio-video streams, reading their evidence natively as pixels, pages, frames and sound. Existing methods improve what such agents look at with active perception and reinforcement learning (RL) and what they keep with context...",
+   "pillar": "ai",
+   "score": 5.54,
+   "signals": null,
+   "also": []
   },
   {
    "id": "09da3bd3e4",
@@ -615,55 +721,9 @@
    "published": "2026-12-30T20:00:39.000Z",
    "excerpt": "ZainYoussef built an open-source Rust utility that watches coding agents through Windows ETW and severs their network access with crash-safe WFP rules.",
    "pillar": "ai",
-   "score": 5.64,
+   "score": 5.39,
    "signals": null,
-   "also": [],
-   "summary": {
-    "what": "Ephem adds a Windows tray panic switch that monitors AI coding agents via ETW and cuts their network access with crash‑safe WFP rules.",
-    "why": "Should you test how this utility reacts to runaway agents in your environment?",
-    "h": "43c3ce86a63b",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "e914c94af5",
-   "title": "AI everywhere, camera innovations, the future of filmmaking and more for 2027 – A PVC Roundtable Discussion",
-   "url": "https://www.provideocoalition.com/ai-cameras-storytelling-2027-pvc-roundtable-discussion/",
-   "site": "Provideocoalition.com",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-30T15:21:07.000Z",
-   "excerpt": "AI has been as a major theme in the industry for years now, but things really were different with it in 2026. What changes did it enable or even force across production and post? How has AI impacted the job market, and how much more important is storytelling …",
-   "pillar": "ai",
-   "score": 5.47,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The roundtable discusses how AI shaped production, post‑production, job roles and storytelling in filmmaking for 2027.",
-    "why": "What shifts in production workflows or talent needs should be monitored as AI influences filmmaking?",
-    "h": "77d1b9fda0db",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "497a13f0d7",
-   "title": "Model Context Protocol: How it connects AI to your CRM",
-   "url": "https://blog.hubspot.com/marketing/model-context-protocol",
-   "site": "Hubspot.com",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-30T14:50:02.000Z",
-   "excerpt": "Model Context Protocol (MCP) is an open standard that connects AI assistants to approved tools and data sources, such as customer relationship management (CRM) software. Instead of copying CRM data into a chat, a marketer can ask an AI assistant to retrieve i…",
-   "pillar": "ai",
-   "score": 5.46,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The Model Context Protocol is an open standard that lets AI assistants connect directly to approved tools and data sources such as CRM software, enabling on‑demand data retrieval.",
-    "why": "Should you evaluate how your AI workflows can use MCP to securely query CRM data without copying it?",
-    "h": "cceb138a132c",
-    "model": "openai/gpt-oss-120b"
-   }
+   "also": []
   },
   {
    "id": "c4e853704f",
@@ -675,55 +735,7 @@
    "published": "2026-12-30T14:28:47.000Z",
    "excerpt": "The FBI is reportedly investigating the cyberattack against Google that enabled hackers to steal code from two recently released Gemini AI models. Citing \"a person familiar with the matter,\" the Financial Times reports that Google is working with the agency to resolve the incident, though the extent of what was...",
    "pillar": "ai",
-   "score": 5.45,
-   "signals": null,
-   "also": [],
-   "summary": {
-    "what": "The FBI is investigating a cyberattack that allowed hackers to steal code from two recently released Gemini AI models.",
-    "why": "Should data and AI teams review their model code protection and incident response processes?",
-    "h": "aa25679fcb74",
-    "model": "openai/gpt-oss-120b"
-   }
-  },
-  {
-   "id": "040b37c7df",
-   "title": "The year AI hacked it all",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-30T12:00:00.000Z",
-   "excerpt": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or disclosure every...",
-   "pillar": "ai",
-   "score": 5.37,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "61f4c114d8",
-   "title": "craft-ai-sdk 0.75.0",
-   "url": "https://pypi.org/project/craft-ai-sdk/0.75.0/",
-   "site": "Pypi.org",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-30T10:34:26.000Z",
-   "excerpt": "Craft AI MLOps platform SDK",
-   "pillar": "ai",
-   "score": 5.32,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "5ad9c8e16b",
-   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-   "url": "https://huggingface.co/blog/agentic-resource-discovery",
-   "site": "Hugging Face",
-   "source_id": "hf-blog",
-   "tier": "primary",
-   "published": "2026-12-30T00:00:00.000Z",
-   "excerpt": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
-   "pillar": "ai",
-   "score": 5.3,
+   "score": 5.23,
    "signals": null,
    "also": []
   },
@@ -737,21 +749,49 @@
    "published": "2026-12-29T18:06:00.000Z",
    "excerpt": "At QCon AI New York 2026, Peter Bell, Founder and CTO of Gather.dev, presented how AI coding agents are reshaping the software development lifecycle, organizational knowledge, team structures, and engineering careers. By Daniel Dominguez",
    "pillar": "ai",
-   "score": 5.3,
+   "score": 5.18,
    "signals": null,
    "also": []
   },
   {
-   "id": "e6fdd02870",
-   "title": "Companies gave AI agents power they’re struggling to take back",
-   "url": "https://www.helpnetsecurity.com/2026/12/30/ai-agents-ai-agent-security-controls-reports/",
-   "site": "Help Net Security",
+   "id": "040b37c7df",
+   "title": "The year AI hacked it all",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-30T12:00:00.000Z",
+   "excerpt": "2026 was the year of fibermaxxing, Robert Pattinson's omnipresence, and the Knicks' historic championship run. It was also, undoubtedly, the year of AI security disasters - and the people trying to stop them. Starting in April, AI cybersecurity hiccups came fast and furious, with a new headline or disclosure every...",
+   "pillar": "ai",
+   "score": 5.16,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "5ad9c8e16b",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "site": "Hugging Face",
+   "source_id": "hf-blog",
+   "tier": "primary",
+   "published": "2026-12-30T00:00:00.000Z",
+   "excerpt": "We’re on a journey to advance and democratize artificial intelligence through open source and open science.",
+   "pillar": "ai",
+   "score": 5.15,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "61f4c114d8",
+   "title": "craft-ai-sdk 0.75.0",
+   "url": "https://pypi.org/project/craft-ai-sdk/0.75.0/",
+   "site": "Pypi.org",
    "source_id": "newsapi",
    "tier": "trade",
-   "published": "2026-12-30T06:30:40.000Z",
-   "excerpt": "AI agents write and modify code, access company data, and manage cloud infrastructure, leaving security teams struggling to track their actions, revoke access, and intervene when something goes wrong. Studies show that agents can bypass security controls, mis…",
+   "published": "2026-12-30T10:34:26.000Z",
+   "excerpt": "Craft AI MLOps platform SDK",
    "pillar": "ai",
-   "score": 5.21,
+   "score": 5.13,
    "signals": null,
    "also": []
   },
@@ -765,7 +805,21 @@
    "published": "2026-12-29T15:00:00.000Z",
    "excerpt": "Here are Google’s latest AI updates from December 2026",
    "pillar": "ai",
-   "score": 5.12,
+   "score": 5.01,
+   "signals": null,
+   "also": []
+  },
+  {
+   "id": "e5f392537e",
+   "title": "The identity security blind spots attackers are counting on",
+   "url": "https://www.helpnetsecurity.com/2026/12/31/identity-security-trends-2026-reports/",
+   "site": "Help Net Security",
+   "source_id": "newsapi",
+   "tier": "trade",
+   "published": "2026-12-31T05:30:46.000Z",
+   "excerpt": "What happens when a fraudulent job candidate gets access to company systems, an AI agent has more permissions than it needs, or stolen credentials go unnoticed for months? Over the past year, we’ve covered numerous reports looking at how identity-related thre…",
+   "pillar": "ai",
+   "score": 4.98,
    "signals": null,
    "also": []
   },
@@ -779,35 +833,7 @@
    "published": "2026-12-29T22:44:41.000Z",
    "excerpt": "Alexandr Wang, Meta's 29-year-old AI chief, told a room of startup founders at a private event this year that the AI his company and others are developing would \"obviously\" outrun their capabilities at some point, reports The New York Times. In a recording obtained by the paper, he said, \"We're such retards. Humans...",
    "pillar": "ai",
-   "score": 5.02,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "25582ed123",
-   "title": "Monotype Is Putting Brand Fonts Inside Figma, Webflow and AI Tools",
-   "url": "https://webdesignerdepot.com/monotype-brand-fonts-figma-webflow-ai/",
-   "site": "Webdesignerdepot.com",
-   "source_id": "newsapi",
-   "tier": "trade",
-   "published": "2026-12-30T21:30:00.000Z",
-   "excerpt": "Monotype says licensed brand fonts now reach more than 35 design tools and AI systems, with new Figma and Webflow integrations.",
-   "pillar": "ai",
-   "score": 4.95,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "79be26ee7c",
-   "title": "2026’s biggest power play",
-   "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
-   "site": "The Verge",
-   "source_id": "verge-ai",
-   "tier": "trade",
-   "published": "2026-12-31T12:00:00.000Z",
-   "excerpt": "At the start of the year, Meta's new AI data center in rural Louisiana was expected to consume triple the amount of electricity annually that the City of New Orleans uses. Local utility Entergy intended to build three new gas plants to meet the energy demands of the $27 billion project. These plans were more […]",
-   "pillar": "ai",
-   "score": 4.92,
+   "score": 4.88,
    "signals": null,
    "also": []
   },
@@ -821,91 +847,49 @@
    "published": "2026-12-29T15:45:00.000Z",
    "excerpt": "AI investors and founders predict cheaper intelligence, infrastructure consolidation, and pressure on frontier labs’ pricing power in 2027, reshaping how AI companies compete and where investors place their next bets.",
    "pillar": "ai",
-   "score": 4.89,
+   "score": 4.77,
    "signals": null,
    "also": []
   },
   {
-   "id": "2688f4fd59",
-   "title": "Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs",
-   "url": "https://arxiv.org/abs/2612.49102v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-30T18:47:00.000Z",
-   "excerpt": "Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents' internal representations differ, how shared context reshapes them, and whether private-labeled features capture agent-specific information remain unclear. We study three same-model agents...",
+   "id": "66c9181689",
+   "title": "Claude’s office suite is a logical step toward workplace slopification",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
+   "site": "The Verge",
+   "source_id": "verge-ai",
+   "tier": "trade",
+   "published": "2026-12-29T13:00:00.000Z",
+   "excerpt": "Claude's version of Google Docs makes perfect sense. If you spend a lot of time with Claude at work, and I know people who do, then why not have a handy place to build shareable documents right alongside the chatbot? But something slippery nagged at me as I tried using Claude's office suite over the […]",
    "pillar": "ai",
-   "score": 4.8,
+   "score": 4.73,
    "signals": null,
    "also": []
   },
   {
-   "id": "916cd66d0d",
-   "title": "Threat Protection Configuration for AI-Assisted Programming",
-   "url": "https://arxiv.org/abs/2612.49152v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-30T18:58:26.000Z",
-   "excerpt": "AI coding assistants reduce programming effort, but over-reliance on them can bypass the attention, understanding, and judgment that programmers would otherwise exercise when writing code themselves. A programmer prompting an AI may reasonably want to finish the task at hand with little effort, even when...",
+   "id": "25582ed123",
+   "title": "Monotype Is Putting Brand Fonts Inside Figma, Webflow and AI Tools",
+   "url": "https://webdesignerdepot.com/monotype-brand-fonts-figma-webflow-ai/",
+   "site": "Webdesignerdepot.com",
+   "source_id": "newsapi",
+   "tier": "trade",
+   "published": "2026-12-30T21:30:00.000Z",
+   "excerpt": "Monotype says licensed brand fonts now reach more than 35 design tools and AI systems, with new Figma and Webflow integrations.",
    "pillar": "ai",
-   "score": 4.8,
+   "score": 4.69,
    "signals": null,
    "also": []
   },
   {
-   "id": "59650becea",
-   "title": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
-   "url": "https://arxiv.org/abs/2612.49047v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-30T18:29:12.000Z",
-   "excerpt": "Deep reinforcement learning produces strong game players that are hard to audit or repair, while hand-written rules are inspectable yet bounded by manual authoring complexity. We study Return to the Rules as an offline decision-optimization paradigm in program space: building on pretrained priors, a coding agent...",
-   "pillar": "ai",
-   "score": 4.79,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "04c5358995",
-   "title": "Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation",
-   "url": "https://arxiv.org/abs/2612.49083v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-30T18:41:28.000Z",
-   "excerpt": "Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available. Reinforcement learning (RL) and inference-time search have driven major gains in verifiable domains such as math and coding, but these gains...",
-   "pillar": "ai",
-   "score": 4.79,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "0d2ff4ba7a",
-   "title": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
-   "url": "https://arxiv.org/abs/2612.49042v1",
-   "site": "arXiv",
-   "source_id": "arxiv",
-   "tier": "research",
-   "published": "2026-12-30T18:24:34.000Z",
-   "excerpt": "AI agents built on large language models (LLMs) stop to ask clarifying questions when a request is underspecified. Often the question is a multiple-choice menu. The agent writes the options itself, usually puts its favourite first, and may mark it as recommended. So is the agent asking or confirming? We study the...",
-   "pillar": "ai",
-   "score": 4.78,
-   "signals": null,
-   "also": []
-  },
-  {
-   "id": "d415fc49f8",
-   "title": "How to get the AI pop-ups in your Google Docs to go away",
-   "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+   "id": "85c63f7564",
+   "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
+   "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
    "site": "TechCrunch",
    "source_id": "techcrunch-ai",
    "tier": "trade",
-   "published": "2026-12-30T15:27:00.000Z",
-   "excerpt": "Here's what you need to do to get those pesky \"write with Gemini\" pop-ups to go away.",
+   "published": "2026-12-28T20:33:01.000Z",
+   "excerpt": "As OpenAI and Anthropic expand into new markets, a venture capitalist and two tech executives share five lessons for AI startup founders looking to stay competitive and succeed in 2027.",
    "pillar": "ai",
-   "score": 4.73,
+   "score": 4.55,
    "signals": null,
    "also": []
   },
@@ -919,7 +903,7 @@
    "published": "2026-12-30T15:02:41.000Z",
    "excerpt": "Agents now run long tasks in turns, one LLM reply after another, and every turn adds frontier-model tokens to the cost of a task. The frontier model alone solves the most tasks at the highest cost, and a small model alone is cheap but solves fewer of them. Our insight is that the two models should scale in opposite...",
    "pillar": "ai",
-   "score": 4.66,
+   "score": 4.44,
    "signals": null,
    "also": []
   },
@@ -933,26 +917,8 @@
    "published": "2026-12-26T20:19:00.000Z",
    "excerpt": "At QCon AI New York 2026, Netflix's Rajat Shah and Fan Yang described five years of consolidating ML inference onto one platform that serves about one million requests per second across more than 300 models. They covered moving inference out of the JVM, replacing the Switchboard router with Lightbulb, and adding a...",
    "pillar": "ai",
-   "score": 4.35,
+   "score": 4.33,
    "signals": null,
-   "also": []
-  },
-  {
-   "id": "c68b4577a5",
-   "title": "Researcher Used an iPhone Camera and AI to Reconstruct Sound from a Vinyl Record",
-   "url": "https://petapixel.com/2026/12/28/researcher-used-an-iphone-camera-and-ai-to-reconstruct-sound-from-a-vinyl-record/",
-   "site": "Hacker News",
-   "source_id": "hn",
-   "tier": "community",
-   "published": "2026-12-29T13:33:18.000Z",
-   "excerpt": "The idea of reconstructing sound from photos of the grooves in a vinyl record is not new, but with AI, it's possible to achieve with just an iPhone and some software.",
-   "pillar": "ai",
-   "score": 4.25,
-   "signals": {
-    "hn_points": 126,
-    "hn_comments": 91,
-    "hn_url": "https://news.ycombinator.com/item?id=51103500"
-   },
    "also": []
   },
   {
@@ -965,7 +931,7 @@
    "published": "2026-12-28T23:23:59.000Z",
    "excerpt": "This post is adapted from this&nbsp;talk at PGConf.EU 2026.&nbsp;Databricks Lakebase is a fully...",
    "pillar": "data",
-   "score": 4.15,
+   "score": 4.08,
    "signals": null,
    "also": []
   },
@@ -979,7 +945,7 @@
    "published": "2026-12-28T16:00:00.000Z",
    "excerpt": "See how AI Mode, Search Live, Personal Intelligence and Google Flights can help you tackle New Year’s resolutions in 2027.",
    "pillar": "ai",
-   "score": 4.08,
+   "score": 4.02,
    "signals": null,
    "also": []
   },
@@ -993,7 +959,7 @@
    "published": "2026-12-27T14:50:31.000Z",
    "excerpt": "",
    "pillar": "ai",
-   "score": 3.91,
+   "score": 3.88,
    "signals": null,
    "also": []
   },
@@ -1007,7 +973,7 @@
    "published": "2026-12-28T22:24:27.000Z",
    "excerpt": "When an AI answer engine composes an answer from several retrieved sources, the order in which those sources sit in the model's context may affect which ones it cites. For answer engine optimization (AEO) and generative engine optimization (GEO) this context slot is often confused with search rank. We measure the...",
    "pillar": "ai",
-   "score": 3.84,
+   "score": 3.77,
    "signals": null,
    "also": []
   },
@@ -1026,16 +992,16 @@
    "also": []
   },
   {
-   "id": "0d28a318d6",
-   "title": "Data-Efficient Forecasting for Compressed Air Systems: Retraining Instead of More Data",
-   "url": "https://arxiv.org/abs/2612.45444v1",
+   "id": "d300a845bd",
+   "title": "P-SpikeDTA: A Photonic Neuromorphic Spiking Graph Framework for Drug-Target Affinity Prediction",
+   "url": "https://arxiv.org/abs/2612.50174v1",
    "site": "arXiv (MLOps)",
    "source_id": "arxiv-ops",
    "tier": "research",
-   "published": "2026-12-28T19:03:08.000Z",
-   "excerpt": "Compressed air is a widely used but energy-intensive utility in industry, making demand forecasting an important lever for energy efficiency and intelligent system control. In addition to enabling smarter compressor scheduling, short-term forecasts support the integration of compressed air energy storage as a...",
+   "published": "2026-12-31T10:11:40.000Z",
+   "excerpt": "Drug-target affinity (DTA) prediction is a core computational task that accelerates early-stage drug discovery by quantifying binding affinity between small-molecule candidates and target proteins, helping reduce the cost and time of experimental screening. As large-scale virtual screening continues to expand,...",
    "pillar": "global",
-   "score": 1.56,
+   "score": 2.89,
    "signals": null,
    "also": []
   }
